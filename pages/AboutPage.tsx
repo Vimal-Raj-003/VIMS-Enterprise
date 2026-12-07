@@ -40,7 +40,7 @@ const VALUES = [
   {
     icon: <Handshake size={19} />,
     title: 'Direct Leadership',
-    description: 'Collaborate directly with our CEO, CTO & Project Manager end-to-end.',
+    description: 'Collaborate directly with our CEO & Project Manager end-to-end.',
   },
 ];
 
@@ -97,7 +97,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-8 lg:gap-12">
             {TEAM_MEMBERS.map((member) => (
               <div
                 key={member.id}
@@ -181,7 +181,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
       {/* Verified Celebrity & TN Digital Summit Gallery */}
       <section id="gallery" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 editorial-section-alt">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-12">
+          <div className="text-center max-w-3xl mx-auto mb-12">
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#B45309] dark:text-amber-300 font-semibold mb-2">
               <Award size={14} />
               <span>Authentic Summit &amp; Celebrity Connects</span>
@@ -194,7 +194,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto gap-8 lg:gap-10">
             {SUMMIT_GALLERY.map((photo, idx) => (
               <button
                 key={photo.id}

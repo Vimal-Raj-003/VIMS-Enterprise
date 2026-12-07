@@ -40,9 +40,9 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
       'VIMS Enterprise focuses strictly on **Voice AI (Jill-Jill)**, **Custom Web Creation**, **AI Automations**, **MediCore HMS**, and **Academy (Embedded Skills & FDE)**. We do not offer hosting services or NFC cards.'
     );
   }
-  if (/(award|social eagle|summit|ceo|cto|founder|gowtham|vimal|guru|team|about|who)/i.test(q)) {
+  if (/(award|social eagle|summit|ceo|gowtham|guru|team|about|who)/i.test(q)) {
     sections.push(
-      'VIMS Enterprise is led by **Gowtham Raj M (CEO · 15+ yrs automotive/enterprise engineering)**, **Vimal Raj (Founder & CTO)**, and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
+      'VIMS Enterprise is led by **Gowtham Raj M (CEO · 15+ yrs automotive/enterprise engineering)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
     );
     suggestedPage = { label: 'About Leadership & Summit', page: Page.About };
   }
@@ -78,7 +78,7 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
   }
   if (/(price|pricing|cost|rate|fee|budget|package|how much|rupee|inr|\$|₹)/i.test(q)) {
     sections.push(
-      'Every VIMS Enterprise engagement is tailored around your exact workflows, modules, or cohort goals—so we never publish fixed price tags.\n\nTap **Book a Call** below to meet Founder & CTO **Vimal Raj** for a custom scope.'
+      'Every VIMS Enterprise engagement is tailored around your exact workflows, modules, or cohort goals—so we never publish fixed price tags.\n\nTap **Book a Call** below to meet the **VIMS Enterprise leadership team** for a custom scope.'
     );
   }
 
@@ -314,7 +314,7 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
                 className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0F766E] dark:text-teal-400 hover:underline"
               >
                 <MessageSquare size={12} />
-                <span>WhatsApp Vimal (CTO)</span>
+                <span>WhatsApp VIMS Team</span>
               </a>
             </div>
 

@@ -16,15 +16,12 @@ export const GROUP_PLATFORMS = {
 export const COMPANY_CONTACT = {
   companyName: 'VIMS Enterprise',
   ceoName: 'Gowtham Raj M',
-  founderName: 'Vimal Raj',
-  ctoName: 'Vimal Raj',
   pmName: 'GuruPrasath S',
-  email: 'vimal@vimsenterprise.com',
-  phone: '9940660868',
-  phoneFormatted: '+91 99406 60868',
-  secondaryPhoneFormatted: '+91 97896 92447',
+  email: 'gowtham@vimsenterprise.com',
+  phone: '9789692447',
+  phoneFormatted: '+91 97896 92447',
   whatsappUrl:
-    'https://wa.me/919940660868?text=Hi%20Vimal%2C%20I%20visited%20vimsenterprise.com%20and%20would%20like%20to%20schedule%20a%20discovery%20call.',
+    'https://wa.me/919789692447?text=Hi%20VIMS%20Enterprise%2C%20I%20visited%20vimsenterprise.com%20and%20would%20like%20to%20schedule%20a%20discovery%20call.',
   bookingUrl: 'https://cal.com/vims-003/vims-enterprise',
   gstin: '33BSRPS0448G1ZH',
   udyam: 'UDYAM-TN-04-0082183',
@@ -212,30 +209,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
     linkedin: 'https://linkedin.com/in/gowthamraj-m',
   },
   {
-    id: 'vimal',
-    name: 'Vimal Raj',
-    role: 'Founder & Chief Technology Officer (CTO)',
-    badge: 'Founder & CTO',
-    imageUrl: '/images/brand/vimal-ceo.webp',
-    shortBio:
-      'Systems architect leading applied AI, Jill-Jill Voice AI, MediCore HMS, custom web systems, and FDE mentorship.',
-    description:
-      'Vimal Raj founded VIMS Enterprise in 2022 to make industrial-grade AI and full-stack software feel effortlessly human. Architecting across conversational voice agents (Jill-Jill), multi-tenant healthcare platforms (MediCore HMS), custom B2B web systems, and MATLAB MBD / Forward Deployed Engineer cohorts (Embedded Skills), he works directly with clients from blueprint to live production.',
-    expertise: [
-      'Conversational Voice AI (Jill-Jill)',
-      'Multi-Agent LLM & CRM Architectures',
-      'MediCore Hospital OS Engineering',
-      'MATLAB MBD & Forward Deployed AI',
-      'Full-Stack B2B Web Systems',
-    ],
-    experience:
-      'Honored on stage by Social Eagle at the TN Digital Summit for Digital Presence & Growth, Vimal has architected systems for 30+ organizations while mentoring aspiring MATLAB and Forward Deployed AI engineers.',
-    email: 'vimal@vimsenterprise.com',
-    phone: '+91 99406 60868',
-    whatsappUrl:
-      'https://wa.me/919940660868?text=Hi%20Vimal%2C%20I%20would%20like%20to%20discuss%20a%20project%20with%20VIMS%20Enterprise.',
-  },
-  {
     id: 'guru',
     name: 'GuruPrasath S',
     role: 'Project Manager',
@@ -261,18 +234,11 @@ export const TEAM_MEMBERS: TeamMember[] = [
 
 export const SUMMIT_GALLERY: SummitPhoto[] = [
   {
-    id: 'social-eagle-trophy',
-    src: '/images/brand/social-eagle-award-stage.webp',
-    badge: 'TN Digital Summit · Stage Honour',
-    title: 'Social Eagle Award — Digital Presence & Growth',
-    caption: 'VIMS Enterprise team honored on stage with the Social Eagle trophy at the TN Digital Summit.',
-  },
-  {
     id: 'dr-velumani',
     src: '/images/brand/summit-dr-velumani.webp',
     badge: 'Industry Leadership Connect',
     title: 'With Dr. A. Velumani · Founder, Thyrocare',
-    caption: 'Vimal Raj and VIMS leadership connecting with healthcare & business icon Dr. A. Velumani.',
+    caption: 'VIMS Enterprise leadership connecting with healthcare & business icon Dr. A. Velumani.',
   },
   {
     id: 'irfan-view',
@@ -280,27 +246,6 @@ export const SUMMIT_GALLERY: SummitPhoto[] = [
     badge: 'Creator & Digital Presence',
     title: "With Irfan (Irfan's View) · Digital Creator",
     caption: "Behind the scenes with prominent YouTube creator Irfan at the TN Digital Summit.",
-  },
-  {
-    id: 'actor-karunakaran',
-    src: '/images/brand/summit-karunakaran.webp',
-    badge: 'Summit Spotlight',
-    title: 'With Actor Karunakaran · Gowtham & Vimal',
-    caption: 'CEO Gowtham Raj and Founder & CTO Vimal Raj meeting Actor Karunakaran at the summit.',
-  },
-  {
-    id: 'blue-carpet',
-    src: '/images/brand/summit-blue-carpet.webp',
-    badge: 'Social Eagle Blue Carpet',
-    title: 'VIMS Leadership on the Blue Carpet',
-    caption: 'Gowtham Raj and Vimal Raj representing VIMS Enterprise Group at the TN Digital Summit.',
-  },
-  {
-    id: 'ai-delegation',
-    src: '/images/brand/tn-summit-ai-automation.jpg',
-    badge: 'AI Automation Practice',
-    title: 'VIMS Enterprise AI Automation Delegation',
-    caption: 'Showcasing applied conversational AI, automations, and B2B engineering solutions.',
   },
 ];
 
@@ -338,12 +283,12 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
   [Page.About]: {
     title: 'About VIMS Enterprise — Leadership, Story & Summit Recognition',
     description:
-      'Meet CEO Gowtham Raj M, Founder & CTO Vimal Raj, Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
+      'Meet CEO Gowtham Raj M, Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
   },
   [Page.Contact]: {
     title: 'Contact VIMS Enterprise — Book a Strategy Call',
     description:
-      'Schedule a 30-minute discovery call or message Vimal Raj directly on WhatsApp (+91 99406 60868) or at vimal@vimsenterprise.com.',
+      'Schedule a 30-minute discovery call or message VIMS Enterprise directly on WhatsApp (+91 97896 92447) or at gowtham@vimsenterprise.com.',
   },
   [Page.TeamProfile]: {
     title: 'Executive Leadership Profile | VIMS Enterprise',

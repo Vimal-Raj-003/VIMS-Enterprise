@@ -187,7 +187,7 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
 
             <div className="border-t-2 border-[#1D4ED8] pt-4 space-y-2">
               <div className="text-sm font-display font-bold text-slate-900 dark:text-white">Ready to Scope?</div>
-              <p className="text-sm text-slate-600 dark:text-slate-400">Map your site &amp; timeline with Vimal Raj.</p>
+              <p className="text-sm text-slate-600 dark:text-slate-400">Map your site &amp; timeline with our engineering team.</p>
               <button
                 type="button"
                 onClick={() => onOpenBooking('Website Build Scope')}

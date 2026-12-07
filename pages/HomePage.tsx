@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Page } from '../types';
 import {
-  COMPANY_CONTACT,
   CORE_PILLARS,
   GROUP_PLATFORMS,
   SUMMIT_GALLERY,
@@ -14,9 +13,7 @@ import {
   ArrowRight,
   Award,
   CheckCircle2,
-  MessageSquare,
   ExternalLink,
-  Phone,
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -265,16 +262,8 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
 
       {/* 4. AUTHENTIC SOCIAL EAGLE RECOGNITION & SUMMIT GALLERY TEASER */}
       <section id="awards" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 editorial-section-alt">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7">
-            <img
-              src="/images/brand/social-eagle-award-stage.webp"
-              alt="VIMS Enterprise team receiving the Social Eagle Award at TN Digital Summit"
-              className="w-full h-72 sm:h-[400px] rounded-2xl object-cover object-top shadow-md"
-            />
-          </div>
-
-          <div className="lg:col-span-5 space-y-5">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="lg:col-span-6 space-y-5">
             <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#B45309] dark:text-amber-300 font-semibold">
               <Award size={14} />
               <span>Verified TN Digital Summit Milestones</span>
@@ -284,31 +273,9 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
               Recognized on Stage by Social Eagle
             </h2>
 
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              From Digital Presence recognition by Social Eagle to summit conversations with Dr. A. Velumani, Irfan, and Actor Karunakaran—VIMS Enterprise builds with real people in front of the brand.
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+              From Digital Presence recognition by Social Eagle to summit conversations with Dr. A. Velumani and Irfan—VIMS Enterprise builds with real people in front of the brand.
             </p>
-
-            {/* Clean Frameless Photo Thumbnails */}
-            <div className="grid grid-cols-3 gap-3 pt-1">
-              {SUMMIT_GALLERY.slice(1, 4).map((photo) => (
-                <button
-                  key={photo.id}
-                  type="button"
-                  onClick={() => onNavigate(Page.About)}
-                  className="group text-left space-y-1.5"
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.title}
-                    className="w-full aspect-square rounded-xl object-cover object-top group-hover:opacity-90 transition-opacity"
-                    loading="lazy"
-                  />
-                  <span className="block text-[11px] font-medium text-slate-700 dark:text-slate-300 truncate group-hover:text-[#1D4ED8]">
-                    {photo.title.replace('With ', '')}
-                  </span>
-                </button>
-              ))}
-            </div>
 
             <button
               type="button"
@@ -319,88 +286,84 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
               <ArrowRight size={15} />
             </button>
           </div>
+
+          {/* Clean Frameless 2-Column Photo Grid */}
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            {SUMMIT_GALLERY.slice(0, 2).map((photo) => (
+              <button
+                key={photo.id}
+                type="button"
+                onClick={() => onNavigate(Page.About)}
+                className="group text-left space-y-2.5"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  className="w-full aspect-square rounded-2xl object-cover object-top shadow-sm group-hover:opacity-90 transition-opacity"
+                  loading="lazy"
+                />
+                <span className="block text-xs font-medium text-slate-700 dark:text-slate-300 truncate group-hover:text-[#1D4ED8]">
+                  {photo.title.replace('With ', '')}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* 5. OPEN HUMAN LEADERSHIP DIRECTORY (ZERO HEAVY BOXES) */}
       <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0B0F19]">
         <div className="max-w-7xl mx-auto">
-          <div className="max-w-2xl mb-12">
+          <div className="text-center max-w-4xl mx-auto mb-14">
             <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-blue-400 font-semibold">
               Accountable Leadership
             </p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
+            <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 dark:text-white tracking-tight lg:whitespace-nowrap">
               Real Leaders Behind Every Deployment
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {TEAM_MEMBERS.map((member) => {
-              const isVimal = member.id === 'vimal';
-              return (
-                <div key={member.id} className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-8 lg:gap-12">
+            {TEAM_MEMBERS.map((member) => (
+              <div key={member.id} className="space-y-4">
+                <button
+                  type="button"
+                  onClick={() => (onViewLeader ? onViewLeader(member.id) : onNavigate(Page.About))}
+                  className="block w-full overflow-hidden rounded-2xl text-left group"
+                >
+                  <img
+                    src={member.imageUrl}
+                    alt={`${member.name} — ${member.role}`}
+                    className="w-full aspect-[4/4.2] object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </button>
+
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                    {member.badge}
+                  </div>
+                  <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">
+                    {member.name}
+                  </h3>
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{member.role}</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
+                    {member.shortBio}
+                  </p>
+                </div>
+
+                <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
                   <button
                     type="button"
                     onClick={() => (onViewLeader ? onViewLeader(member.id) : onNavigate(Page.About))}
-                    className="block w-full overflow-hidden rounded-2xl text-left group"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[#1D4ED8]"
                   >
-                    <img
-                      src={member.imageUrl}
-                      alt={`${member.name} — ${member.role}`}
-                      className="w-full aspect-[4/4.2] object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                      loading="lazy"
-                    />
+                    <span>View Executive Profile</span>
+                    <ArrowRight size={13} />
                   </button>
-
-                  <div className="space-y-1.5">
-                    <div className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
-                      {member.badge}
-                    </div>
-                    <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">
-                      {member.name}
-                    </h3>
-                    <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{member.role}</p>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
-                      {member.shortBio}
-                    </p>
-                  </div>
-
-                  {isVimal ? (
-                    <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
-                      <a
-                        href={member.whatsappUrl || COMPANY_CONTACT.whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F766E] dark:text-teal-400 hover:underline"
-                      >
-                        <MessageSquare size={14} />
-                        <span>{COMPANY_CONTACT.phoneFormatted}</span>
-                      </a>
-                      <span className="text-slate-300 dark:text-slate-700">&middot;</span>
-                      <button
-                        type="button"
-                        onClick={() => onOpenBooking('Direct Consultation with Vimal Raj (CTO)')}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline"
-                      >
-                        <Phone size={12} />
-                        <span>Book Call</span>
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
-                      <button
-                        type="button"
-                        onClick={() => (onViewLeader ? onViewLeader(member.id) : onNavigate(Page.About))}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[#1D4ED8]"
-                      >
-                        <span>View Executive Profile</span>
-                        <ArrowRight size={13} />
-                      </button>
-                    </div>
-                  )}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </section>

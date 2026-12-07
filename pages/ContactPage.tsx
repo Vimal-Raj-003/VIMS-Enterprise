@@ -42,7 +42,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
   };
 
   const whatsappPrefilled = `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(
-    `Hi Vimal, I'm ${formData.name || 'reaching out'} (${formData.company || 'Business Enquiry'}) regarding ${formData.service}. ${formData.message}`
+    `Hi VIMS Enterprise Team, I'm ${formData.name || 'reaching out'} (${formData.company || 'Business Enquiry'}) regarding ${formData.service}. ${formData.message}`
   )}`;
 
   return (
@@ -68,7 +68,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                 Send a Project or Training Brief
               </h2>
               <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Routed directly to Founder &amp; CTO Vimal Raj and CEO Gowtham Raj&apos;s delivery desk.
+                Routed directly to CEO Gowtham Raj M and the VIMS Enterprise delivery desk.
               </p>
             </div>
 
@@ -79,7 +79,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                   <span className="font-bold text-base">Brief Logged Successfully</span>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Thank you! Vimal Raj (Founder &amp; CTO) and the VIMS engineering team will respond within one business day.
+                  Thank you! CEO Gowtham Raj M and the VIMS Enterprise engineering team will respond within one business day.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <button
@@ -145,7 +145,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                       required
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+91 99406 60868"
+                      placeholder="+91 97896 92447"
                       className="w-full px-4 py-3 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
                     />
                   </div>
@@ -217,14 +217,14 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
             <div className="space-y-5">
               <div className="flex items-center gap-3.5">
                 <img
-                  src="/images/brand/vimal-ceo.webp"
-                  alt="Vimal Raj — Founder & CTO"
+                  src="/images/brand/gowtham-ceo.webp"
+                  alt="Gowtham Raj M — Chief Executive Officer"
                   className="w-14 h-14 rounded-2xl object-cover object-top"
                 />
                 <div>
-                  <div className="text-lg font-display font-bold text-slate-900 dark:text-white">Vimal Raj</div>
+                  <div className="text-lg font-display font-bold text-slate-900 dark:text-white">Gowtham Raj M</div>
                   <div className="text-xs font-mono text-[#1D4ED8] dark:text-blue-400 font-semibold">
-                    Founder &amp; CTO &middot; Direct Desk
+                    Chief Executive Officer (CEO) &middot; Direct Desk
                   </div>
                 </div>
               </div>
@@ -242,9 +242,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                   className="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-[#1D4ED8]"
                 >
                   <Phone size={16} className="text-slate-500 shrink-0" />
-                  <span>
-                    {COMPANY_CONTACT.phoneFormatted} / {COMPANY_CONTACT.secondaryPhoneFormatted}
-                  </span>
+                  <span>{COMPANY_CONTACT.phoneFormatted}</span>
                 </a>
                 <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                   <Clock size={15} className="text-slate-400 shrink-0" />

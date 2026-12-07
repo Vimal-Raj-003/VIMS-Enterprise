@@ -50,7 +50,7 @@ const getPageFromLocation = (): Page => {
 
 const App = () => {
   const [activePage, setActivePage] = useState<Page>(() => getPageFromLocation());
-  const [selectedMemberId, setSelectedMemberId] = useState<string>('vimal');
+  const [selectedMemberId, setSelectedMemberId] = useState<string>('gowtham');
   const [bookingOpen, setBookingOpen] = useState<boolean>(false);
   const [bookingTopic, setBookingTopic] = useState<string>('');
 

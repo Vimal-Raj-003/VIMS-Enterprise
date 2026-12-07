@@ -20,7 +20,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({ onOpenBooking }) => {
           </h2>
 
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
-            Speak directly with Founder &amp; CTO Vimal Raj and CEO Gowtham Raj&apos;s delivery team to map your Voice AI, Website, Automation, HMS, or Academy roadmap.
+            Speak directly with CEO Gowtham Raj M and the VIMS Enterprise engineering team to map your Voice AI, Website, Automation, HMS, or Academy roadmap.
           </p>
 
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400 pt-1">
@@ -31,7 +31,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({ onOpenBooking }) => {
               <CheckCircle2 size={14} className="text-[#0F766E] dark:text-teal-400" /> Clear Scope Walkthrough
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-[#0F766E] dark:text-teal-400" /> Direct CTO WhatsApp
+              <CheckCircle2 size={14} className="text-[#0F766E] dark:text-teal-400" /> Direct Executive WhatsApp
             </span>
           </div>
         </div>

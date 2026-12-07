@@ -134,7 +134,7 @@ const DataDeletionPage: React.FC<DataDeletionPageProps> = ({ onNavigate }) => {
           </div>
           <div className="border-l-2 border-[#1D4ED8] pl-5 space-y-2 text-sm">
             <p className="font-bold text-slate-900 dark:text-white">
-              VIMS Enterprise &middot; Privacy Desk (Vimal Raj)
+              VIMS Enterprise &middot; Privacy Desk (Gowtham Raj M)
             </p>
             <div className="flex flex-wrap gap-6">
               <a

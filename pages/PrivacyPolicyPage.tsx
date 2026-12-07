@@ -232,7 +232,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                   'Information you voluntarily submit in Facebook or Instagram Instant Lead Forms (such as name, phone number, email address, city, or service interest) is securely transmitted to VIMS Enterprise solely to follow up on your specific request.',
                   'We may use the Meta Pixel, Conversions API, and cookie-controlled campaign parameters on our website solely when analytics/marketing preferences allow, in order to measure ad campaign effectiveness and understand which services visitors find helpful.',
                   'We strictly NEVER sell, rent, broker, or distribute Meta/Facebook Lead Ads contact lists or user data to any external marketers or unaffiliated third parties.',
-                  'You can opt out of interest-based advertising or modify your Meta ad preferences anytime at Facebook Ad Preferences or withdraw consent directly by emailing vimal@vimsenterprise.com.',
+                  `You can opt out of interest-based advertising or modify your Meta ad preferences anytime at Facebook Ad Preferences or withdraw consent directly by emailing ${COMPANY_CONTACT.email}.`,
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5 text-sm sm:text-base">
                     <CheckCircle2 size={17} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-1" />
@@ -426,7 +426,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
               <div className="pt-2 space-y-2.5 text-sm border-l-2 border-[#1D4ED8] pl-5">
                 <p className="font-bold text-slate-900 dark:text-white text-base">
-                  VIMS Enterprise &mdash; Attention: Vimal Raj (Founder, CTO &amp; Privacy Officer)
+                  VIMS Enterprise &mdash; Attention: Gowtham Raj M (CEO &amp; Privacy Officer)
                 </p>
                 <p className="text-slate-600 dark:text-slate-400">
                   MSME: {COMPANY_CONTACT.udyam} &middot; GSTIN: {COMPANY_CONTACT.gstin} &middot; Tamil Nadu, India

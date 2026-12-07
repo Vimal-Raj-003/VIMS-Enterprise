@@ -1,20 +1,20 @@
 import React from 'react';
-import { Mail, Phone, MessageSquare, Calendar, ShieldCheck, Award, ExternalLink } from 'lucide-react';
+import { ShieldCheck, Award, ExternalLink } from 'lucide-react';
 import { Page } from '../types';
 import { COMPANY_CONTACT, CORE_PILLARS, GROUP_PLATFORMS } from '../constants';
 
 interface FooterProps {
   onNavigate: (page: Page) => void;
-  onOpenBooking: (topic?: string) => void;
+  onOpenBooking?: (topic?: string) => void;
 }
 
-const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => {
+const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer className="bg-[#F8F7F4] dark:bg-[#080C14] border-t border-slate-200/80 dark:border-slate-800">
       <div className="max-w-7xl mx-auto py-14 px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-10">
           {/* Brand */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-5 space-y-4">
             <button
               type="button"
               onClick={() => onNavigate(Page.Home)}
@@ -50,7 +50,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => {
           </div>
 
           {/* 5 Specialized Niches */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-3">
             <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
               Solutions
             </h4>
@@ -70,7 +70,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => {
           </div>
 
           {/* VIMS Group & Legal */}
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-4">
             <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
               Group &amp; Compliance
             </h4>
@@ -134,49 +134,6 @@ const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => {
                 </a>
               </li>
             </ul>
-          </div>
-
-          {/* Direct Desk */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
-              Direct Desk
-            </h4>
-            <div className="space-y-2.5 text-sm text-slate-600 dark:text-slate-400 pt-1">
-              <a
-                href={`mailto:${COMPANY_CONTACT.email}`}
-                className="flex items-center gap-2.5 hover:text-[#1D4ED8] dark:hover:text-white transition-colors"
-              >
-                <Mail size={15} className="text-[#1D4ED8] dark:text-blue-400 shrink-0" />
-                <span>{COMPANY_CONTACT.email}</span>
-              </a>
-              <a
-                href={`tel:+91${COMPANY_CONTACT.phone}`}
-                className="flex items-center gap-2.5 hover:text-[#1D4ED8] dark:hover:text-white transition-colors"
-              >
-                <Phone size={15} className="text-slate-500 shrink-0" />
-                <span>{COMPANY_CONTACT.phoneFormatted}</span>
-              </a>
-              <a
-                href={COMPANY_CONTACT.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 hover:text-[#0F766E] transition-colors"
-              >
-                <MessageSquare size={15} className="text-[#0F766E] dark:text-teal-400 shrink-0" />
-                <span>WhatsApp Vimal Raj (CTO)</span>
-              </a>
-            </div>
-
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => onOpenBooking()}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold transition-all shadow-sm"
-              >
-                <Calendar size={14} />
-                <span>Book a Strategy Call</span>
-              </button>
-            </div>
           </div>
         </div>
 

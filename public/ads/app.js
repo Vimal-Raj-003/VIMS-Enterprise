@@ -95,7 +95,7 @@ function handleCloudFallback(url, options = {}) {
     return {
       needsInitialSetup: false,
       authenticated: true,
-      user: { id: 'vims_admin_1', username: 'vims2023@gmail.com', displayName: 'Vimal Raj M (VIMS Admin)', role: 'Admin' }
+      user: { id: 'vims_admin_1', username: 'vims2023@gmail.com', displayName: 'VIMS Admin', role: 'Admin' }
     };
   }
 

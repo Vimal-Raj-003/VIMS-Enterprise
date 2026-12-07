@@ -72,7 +72,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
   };
 
   const whatsappDirectHref = `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(
-    `Hi Vimal, I'm ${form.name || 'reaching out'} from ${form.company || 'our team'}. Interested in discussing: ${form.topic}. ${form.notes}`
+    `Hi VIMS Enterprise Team, I'm ${form.name || 'reaching out'} from ${form.company || 'our team'}. Interested in discussing: ${form.topic}. ${form.notes}`
   )}`;
 
   return (
@@ -101,17 +101,17 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
             <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-[#F8F7F4] dark:bg-[#0B0F19]">
               <div className="flex items-center gap-3.5">
                 <img
-                  src="/images/brand/vimal-ceo.webp"
-                  alt="Vimal Raj — Founder & CTO"
-                  className="w-11 h-11 rounded-full object-cover border border-slate-300 dark:border-slate-700"
+                  src="/images/brand/gowtham-ceo.webp"
+                  alt="Gowtham Raj M — Chief Executive Officer"
+                  className="w-11 h-11 rounded-full object-cover object-top border border-slate-300 dark:border-slate-700"
                 />
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-base sm:text-lg font-display font-bold text-slate-900 dark:text-white">
-                      Book a Discovery Call with Vimal Raj
+                      Book a Discovery Call with VIMS Enterprise
                     </h3>
                     <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-teal-50 dark:bg-teal-500/15 text-[#0F766E] dark:text-teal-300">
-                      Founder &amp; CTO
+                      Executive Desk
                     </span>
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-3 mt-0.5">
@@ -227,7 +227,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                           Brief Received — We&apos;ll Reach Out Shortly
                         </h4>
                         <p className="text-sm text-slate-600 dark:text-slate-300">
-                          Thank you! Founder &amp; CTO Vimal Raj and the VIMS engineering team have logged your brief.
+                          Thank you! CEO Gowtham Raj M and the VIMS Enterprise engineering team have logged your brief.
                         </p>
                         <div className="flex flex-wrap gap-3 pt-2">
                           <a
@@ -372,7 +372,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                       <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                         <li className="flex items-start gap-2">
                           <CheckCircle2 size={15} className="text-[#1D4ED8] shrink-0 mt-0.5" />
-                          <span>Direct architecture review with Founder &amp; CTO Vimal Raj.</span>
+                          <span>Direct architecture review with VIMS Enterprise leadership.</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle2 size={15} className="text-[#1D4ED8] shrink-0 mt-0.5" />
@@ -392,8 +392,6 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                         <a href={`tel:+91${COMPANY_CONTACT.phone}`} className="hover:underline">
                           {COMPANY_CONTACT.phoneFormatted}
                         </a>
-                        <span className="text-slate-400">·</span>
-                        <span>{COMPANY_CONTACT.secondaryPhoneFormatted}</span>
                       </div>
                       <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
                         <Mail size={14} className="text-slate-500" />

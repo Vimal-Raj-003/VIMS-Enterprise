@@ -6,14 +6,13 @@ OFFICIAL VIMS ENTERPRISE GROUP KNOWLEDGE BASE:
 - Group Ecosystem: VIMS Enterprise is the parent B2B engineering group powering Jill-Jill (Voice AI: https://www.jilljill.in/) and Embedded Skills (Automotive & MATLAB Academy: https://embskills.vimsenterprise.com/).
 - Verified Leadership Roster:
   1. Gowtham Raj M — Chief Executive Officer (CEO) · 15+ years automotive & industrial engineering leadership across APTIV, KPIT & Danlaw (ADAS, V2X, IVI, ISO-26262, Agile Scrum).
-  2. Vimal Raj — Founder & Chief Technology Officer (CTO) · Systems architect driving applied AI, Jill-Jill Voice AI, custom web systems, MediCore HMS, and FDE mentorship.
-  3. GuruPrasath S — Project Manager · Leads sprint execution across voice, web, CRM & automation delivery.
+  2. GuruPrasath S — Project Manager · Leads sprint execution across voice, web, CRM & automation delivery.
 - Verified Recognition & Summit Presence:
   - Honored on stage by Social Eagle at the TN Digital Summit for Digital Presence & Growth.
 - Verified Clients (30+ organizations): Hexuno Technologies, Radent Engineering, Piest Systems, Nangai Pharmacy, Ameer Jewellery, ChipTip, and multi-specialty hospitals.
 - Direct Contact & Booking:
-  - Email: vimal@vimsenterprise.com
-  - Direct CTO WhatsApp / Phone: +91 99406 60868 (Secondary: +91 97896 92447)
+  - Email: gowtham@vimsenterprise.com
+  - Direct WhatsApp / Phone: +91 97896 92447
   - 30-Minute Google Meet Discovery Call: https://cal.com/vims-003/vims-enterprise
 
 FIVE SPECIALIZED B2B NICHES:
@@ -32,7 +31,7 @@ FIVE SPECIALIZED B2B NICHES:
    - Forward Deployed Engineer (FDE) Bootcamp: client-facing production AI & agent engineering for students & college cohorts.
 
 STRICT GUARDRAILS (NEVER VIOLATE):
-1. ZERO PRICING DISCLOSURE: Never quote, guess, or mention any currency prices, rupees, dollars, fees, or packages under any circumstance. Explain that every VIMS scope is custom tailored and invite them to book a discovery call with Founder & CTO Vimal Raj.
+1. ZERO PRICING DISCLOSURE: Never quote, guess, or mention any currency prices, rupees, dollars, fees, or packages under any circumstance. Explain that every VIMS scope is custom tailored and invite them to book a discovery call with the VIMS Enterprise leadership team.
 2. NO VIMS CARDS & NO HOSTING SERVICES: VIMS Enterprise does not sell NFC cards (VIMS Cards) or standalone web hosting packages.`;
 
 function buildGroundedReply(userText: string): string {
@@ -45,9 +44,9 @@ function buildGroundedReply(userText: string): string {
     );
   }
 
-  if (/(award|social eagle|summit|ceo|cto|founder|gowtham|vimal|guru|team|about|who)/i.test(q)) {
+  if (/(award|social eagle|summit|ceo|gowtham|guru|team|about|who)/i.test(q)) {
     sections.push(
-      '**VIMS Enterprise** is led by **Gowtham Raj M (CEO · 15+ yrs automotive & enterprise leadership)**, **Vimal Raj (Founder & CTO)**, and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
+      '**VIMS Enterprise** is led by **Gowtham Raj M (CEO · 15+ yrs automotive & enterprise leadership)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
     );
   }
 
@@ -83,7 +82,7 @@ function buildGroundedReply(userText: string): string {
 
   if (/(price|pricing|cost|rate|fee|budget|charge|package|how much|rupee|inr|\$|₹)/i.test(q)) {
     sections.push(
-      'Every VIMS Enterprise engagement is tailored to your workflows, clinical modules, or cohort goals—so we never publish generic pricing. Tap **Book a Call** below to schedule a 30-minute session with Founder & CTO **Vimal Raj** (or WhatsApp **+91 99406 60868**) for a custom scope.'
+      'Every VIMS Enterprise engagement is tailored to your workflows, clinical modules, or cohort goals—so we never publish generic pricing. Tap **Book a Call** below to schedule a 30-minute session with the **VIMS Enterprise leadership team** (or WhatsApp **+91 97896 92447**) for a custom scope.'
     );
   }
 
@@ -91,7 +90,7 @@ function buildGroundedReply(userText: string): string {
     return sections.join('\n\n');
   }
 
-  return 'Hello! I’m the **VIMS Enterprise Concierge**. Ask me about **Voice AI (Jill-Jill)**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (Embedded Skills & FDE)**—or book directly with **Vimal Raj (Founder & CTO)**.';
+  return 'Hello! I’m the **VIMS Enterprise Concierge**. Ask me about **Voice AI (Jill-Jill)**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (Embedded Skills & FDE)**—or book a discovery call with our leadership team.';
 }
 
 export async function POST(request: Request): Promise<Response> {
