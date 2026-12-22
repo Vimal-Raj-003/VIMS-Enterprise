@@ -16,8 +16,20 @@ import {
   Layers,
   CheckCircle2,
   HelpCircle,
+  Loader2,
+  Lock,
+  ExternalLink,
 } from 'lucide-react';
 import { COMPANY_CONTACT } from '../constants';
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => {
+      open: () => void;
+      on: (event: string, callback: (resp: unknown) => void) => void;
+    };
+  }
+}
 
 interface PricingPageProps {
   onOpenBooking: (topic?: string) => void;
@@ -632,11 +644,22 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({
 const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>('INR');
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
+  const [customer, setCustomer] = useState({ name: '', phone: '', email: '' });
+  const [paying, setPaying] = useState(false);
+  const [paymentError, setPaymentError] = useState('');
+  const [paymentSuccess, setPaymentSuccess] = useState<{
+    paymentId: string;
+    orderId: string;
+    planName: string;
+    amountDisplay: string;
+  } | null>(null);
 
   const currency = CURRENCIES[selectedCurrency];
 
   const handleSelectPlan = (plan: PricingPlan) => {
     setSelectedPlan(plan);
+    setPaymentError('');
+    setPaymentSuccess(null);
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -644,6 +667,8 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
 
   const handleBackToPlans = () => {
     setSelectedPlan(null);
+    setPaymentError('');
+    setPaymentSuccess(null);
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -653,6 +678,131 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
     if (!selectedPlan) return null;
     return formatCurrencyPrice(selectedPlan.baseInr, currency);
   }, [selectedPlan, currency]);
+
+  const selectedAdvancePricing = useMemo(() => {
+    if (!selectedPlan) return null;
+    return formatCurrencyPrice(Math.round(selectedPlan.baseInr * 0.4), currency);
+  }, [selectedPlan, currency]);
+
+  const handlePayInitialAdvance = async (plan: PricingPlan) => {
+    setPaymentError('');
+    const name = customer.name.trim();
+    const phone = customer.phone.trim();
+    const email = customer.email.trim();
+
+    if (!name || !phone || !email) {
+      setPaymentError('Please enter your name, WhatsApp/phone number, and email to continue.');
+      return;
+    }
+
+    if (typeof window === 'undefined' || !window.Razorpay) {
+      setPaymentError('Razorpay checkout is still loading. Please wait a second and try again.');
+      return;
+    }
+
+    const advanceDisplay = formatCurrencyPrice(Math.round(plan.baseInr * 0.4), currency).main;
+    setPaying(true);
+
+    try {
+      const orderRes = await fetch('/api/razorpay-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          planId: plan.id,
+          currency: currency.code,
+          customerName: name,
+          customerEmail: email,
+          customerPhone: phone,
+        }),
+      });
+      const orderData = await orderRes.json().catch(() => ({}));
+
+      if (!orderRes.ok || !orderData?.ok || !orderData?.orderId) {
+        setPaymentError(orderData?.error || 'Could not initiate payment. Please try again.');
+        setPaying(false);
+        return;
+      }
+
+      const options: Record<string, unknown> = {
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: 'VIMS Enterprise',
+        description: `${plan.name} — 40% Initial Kickoff Payment`,
+        order_id: orderData.orderId,
+        image: '/images/brand/vims-logo.webp',
+        prefill: {
+          name,
+          email,
+          contact: phone,
+        },
+        theme: {
+          color: '#1D4ED8',
+        },
+        modal: {
+          ondismiss: () => setPaying(false),
+        },
+        handler: async (response: {
+          razorpay_order_id: string;
+          razorpay_payment_id: string;
+          razorpay_signature: string;
+        }) => {
+          try {
+            const verifyRes = await fetch('/api/razorpay-verify', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                ...response,
+                planId: plan.id,
+                planName: plan.name,
+                amountPaidDisplay: advanceDisplay,
+                customerName: name,
+                customerEmail: email,
+                customerPhone: phone,
+              }),
+            });
+            const verifyData = await verifyRes.json().catch(() => ({}));
+
+            if (!verifyRes.ok || !verifyData?.verified) {
+              setPaymentError(
+                'Payment received, but verification failed. Please message us on WhatsApp with ID: ' +
+                  response.razorpay_payment_id
+              );
+              setPaying(false);
+              return;
+            }
+
+            setPaymentSuccess({
+              paymentId: response.razorpay_payment_id,
+              orderId: response.razorpay_order_id,
+              planName: plan.name,
+              amountDisplay: advanceDisplay,
+            });
+            setPaying(false);
+            if (typeof window !== 'undefined') {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          } catch {
+            setPaymentError(
+              'Network error while verifying payment. Please share Payment ID on WhatsApp: ' +
+                response.razorpay_payment_id
+            );
+            setPaying(false);
+          }
+        },
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on('payment.failed', () => {
+        setPaymentError('Payment was declined or cancelled. You can retry anytime.');
+        setPaying(false);
+      });
+      rzp.open();
+    } catch {
+      setPaymentError('Unable to reach payment server. Please try again.');
+      setPaying(false);
+    }
+  };
 
   const buildWhatsAppHref = (plan: PricingPlan) => {
     const price = formatCurrencyPrice(plan.baseInr, currency);
@@ -769,89 +919,212 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                 </div>
               </div>
 
-              {/* Right Column: Sticky Investment Summary & Instant Booking */}
+              {/* Right Column: Sticky Razorpay Initial Payment → Auto Meeting Scheduler */}
               <div className="lg:col-span-5 lg:sticky lg:top-28">
-                <div className="rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1D4ED8]/80 shadow-xl shadow-blue-900/5 dark:shadow-blue-900/20 p-6 sm:p-8 space-y-6">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
-                        Estimated Investment
+                {paymentSuccess ? (
+                  <div className="rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#0F766E] shadow-xl shadow-teal-900/10 p-6 sm:p-8 space-y-5">
+                    <div className="flex items-start gap-3">
+                      <span className="w-10 h-10 rounded-full bg-teal-100 dark:bg-teal-500/20 flex items-center justify-center shrink-0">
+                        <CheckCircle2 size={22} className="text-[#0F766E] dark:text-teal-400" />
                       </span>
-                      <span className="text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">
-                        {currency.flag} {currency.region}
-                      </span>
+                      <div>
+                        <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">
+                          Payment Confirmed!
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                          {paymentSuccess.planName} &middot; Paid{' '}
+                          <strong className="text-slate-900 dark:text-white">
+                            {paymentSuccess.amountDisplay}
+                          </strong>
+                        </p>
+                        <p className="text-[11px] font-mono text-slate-400 mt-1">
+                          ID: {paymentSuccess.paymentId}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="flex items-baseline gap-2.5 flex-wrap">
-                      <span className="text-4xl sm:text-5xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
-                        {selectedPlanPricing.main}
-                      </span>
-                      <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-                        {selectedPlanPricing.note}
-                      </span>
-                    </div>
+                    <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
+                      <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                        <Calendar size={13} />
+                        <span>Step 2: Schedule Your Kickoff Meeting</span>
+                      </div>
 
-                    {currency.isInternational ? (
-                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                        Multi-currency invoice provided in {currency.code} for {currency.region} clients.
-                      </p>
-                    ) : (
-                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                        Official GST invoice provided (GSTIN: <span className="font-mono">{COMPANY_CONTACT.gstin}</span>).
-                      </p>
-                    )}
+                      <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white h-[430px]">
+                        <iframe
+                          src={`${COMPANY_CONTACT.bookingUrl}?name=${encodeURIComponent(customer.name)}&email=${encodeURIComponent(customer.email)}`}
+                          title="Schedule VIMS Enterprise Kickoff Meeting"
+                          className="w-full h-full border-0"
+                        />
+                      </div>
+
+                      <a
+                        href={`${COMPANY_CONTACT.bookingUrl}?name=${encodeURIComponent(customer.name)}&email=${encodeURIComponent(customer.email)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-3 px-4 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
+                      >
+                        <Calendar size={15} />
+                        <span>Open Scheduler in Full Screen</span>
+                        <ExternalLink size={14} />
+                      </a>
+
+                      <a
+                        href={`https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(
+                          `Hi VIMS Enterprise! I just paid the initial kickoff payment (${paymentSuccess.amountDisplay}) for *${paymentSuccess.planName}*. Payment ID: ${paymentSuccess.paymentId}. Name: ${customer.name}. Please confirm our kickoff meeting!`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-3 px-4 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
+                      >
+                        <MessageSquare size={15} />
+                        <span>Send Confirmation on WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
+                ) : (
+                  <div className="rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1D4ED8]/80 shadow-xl shadow-blue-900/5 dark:shadow-blue-900/20 p-6 sm:p-8 space-y-5">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                          Full Package Price
+                        </span>
+                        <span className="text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">
+                          {currency.flag} {currency.region}
+                        </span>
+                      </div>
 
-                  {/* Milestone Summary */}
-                  <div className="space-y-2.5 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <div className="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                      <CreditCard size={13} /> Payment Milestones
-                    </div>
-                    <div className="grid grid-cols-3 gap-2">
-                      {MILESTONE_STEPS.map((m) => (
-                        <div
-                          key={m.step}
-                          className="rounded-xl bg-[#F8F7F4] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-2.5 text-center"
-                        >
-                          <div className="text-xs font-display font-bold text-slate-900 dark:text-white">
-                            {m.title}
+                      <div className="flex items-baseline gap-2.5 flex-wrap">
+                        <span className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
+                          {selectedPlanPricing.main}
+                        </span>
+                        <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                          {selectedPlanPricing.note}
+                        </span>
+                      </div>
+
+                      {/* Initial Kickoff Advance Callout */}
+                      {selectedAdvancePricing && (
+                        <div className="mt-4 rounded-2xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200/80 dark:border-blue-500/25 p-3.5 flex items-center justify-between gap-3">
+                          <div>
+                            <div className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                              Initial Kickoff Advance (40%)
+                            </div>
+                            <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                              Pay now &amp; schedule your meeting instantly
+                            </div>
+                          </div>
+                          <div className="text-2xl font-display font-bold text-[#1D4ED8] dark:text-blue-300 shrink-0">
+                            {selectedAdvancePricing.main}
                           </div>
                         </div>
-                      ))}
+                      )}
                     </div>
+
+                    {/* Customer Details for Razorpay Checkout */}
+                    <div className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+                      <input
+                        type="text"
+                        placeholder="Your Full Name *"
+                        value={customer.name}
+                        onChange={(e) => setCustomer((p) => ({ ...p, name: e.target.value }))}
+                        className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/50"
+                      />
+                      <input
+                        type="tel"
+                        placeholder="WhatsApp / Phone Number *"
+                        value={customer.phone}
+                        onChange={(e) => setCustomer((p) => ({ ...p, phone: e.target.value }))}
+                        className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/50"
+                      />
+                      <input
+                        type="email"
+                        placeholder="Email Address *"
+                        value={customer.email}
+                        onChange={(e) => setCustomer((p) => ({ ...p, email: e.target.value }))}
+                        className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/50"
+                      />
+                    </div>
+
+                    {paymentError && (
+                      <p className="text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 rounded-xl px-3 py-2">
+                        {paymentError}
+                      </p>
+                    )}
+
+                    {/* Action Buttons */}
+                    <div className="space-y-2.5">
+                      <button
+                        type="button"
+                        disabled={paying}
+                        onClick={() => handlePayInitialAdvance(selectedPlan)}
+                        className="w-full py-3.5 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-60 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all"
+                      >
+                        {paying ? (
+                          <>
+                            <Loader2 size={16} className="animate-spin" />
+                            <span>Opening Razorpay...</span>
+                          </>
+                        ) : (
+                          <>
+                            <Lock size={15} />
+                            <span>
+                              Pay {selectedAdvancePricing?.main || selectedPlanPricing.main} &amp; Schedule Call
+                            </span>
+                            <ArrowRight size={15} />
+                          </>
+                        )}
+                      </button>
+
+                      <div className="grid grid-cols-2 gap-2.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onOpenBooking(
+                              `${selectedPlan.name} — ${selectedPlanPricing.main} ${selectedPlanPricing.note} (${currency.code})`
+                            )
+                          }
+                          className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
+                        >
+                          <Calendar size={14} />
+                          <span>Book Call First</span>
+                        </button>
+
+                        <a
+                          href={buildWhatsAppHref(selectedPlan)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="py-2.5 px-3 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
+                        >
+                          <MessageSquare size={14} />
+                          <span>WhatsApp Quote</span>
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Milestone Summary */}
+                    <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                        <CreditCard size={12} /> Payment Milestones
+                      </div>
+                      <div className="grid grid-cols-3 gap-2">
+                        {MILESTONE_STEPS.map((m) => (
+                          <div
+                            key={m.step}
+                            className="rounded-xl bg-[#F8F7F4] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-2 text-center"
+                          >
+                            <div className="text-[11px] font-display font-bold text-slate-900 dark:text-white">
+                              {m.title}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <p className="text-[11px] text-center text-slate-400">
+                      Secured by Razorpay &middot; 100% source code ownership
+                    </p>
                   </div>
-
-                  {/* Action Buttons */}
-                  <div className="space-y-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onOpenBooking(
-                          `${selectedPlan.name} — ${selectedPlanPricing.main} ${selectedPlanPricing.note} (${currency.code})`
-                        )
-                      }
-                      className="w-full py-3.5 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all"
-                    >
-                      <Calendar size={16} />
-                      <span>Book Call &amp; Confirm Plan</span>
-                      <ArrowRight size={15} />
-                    </button>
-
-                    <a
-                      href={buildWhatsAppHref(selectedPlan)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full py-3.5 px-5 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
-                    >
-                      <MessageSquare size={16} />
-                      <span>Get Quote on WhatsApp</span>
-                    </a>
-                  </div>
-
-                  <p className="text-[11px] text-center text-slate-400">
-                    Fixed scope &middot; No hidden charges &middot; 100% source code ownership
-                  </p>
-                </div>
+                )}
               </div>
             </div>
             </div>
