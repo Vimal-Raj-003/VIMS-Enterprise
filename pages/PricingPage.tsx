@@ -311,7 +311,7 @@ interface PricingPlan {
 const PRICING_PLANS: PricingPlan[] = [
   {
     id: 'static-website',
-    name: 'Static Website',
+    name: 'Basic Website',
     tagline: 'Launch Online Fast',
     description:
       'Clean, responsive business website ideal for startups, portfolios, clinics, and local brands.',
@@ -319,7 +319,7 @@ const PRICING_PLANS: PricingPlan[] = [
     priceSuffix: '+ GST',
     supportBadge: '2 Months Support',
     timeline: '5–7 Days',
-    ctaLabel: 'Select Static Plan',
+    ctaLabel: 'Select Basic Plan',
     bestFor: 'Startups, portfolios, local service businesses & consultants',
     features: [
       'Up to 5 Custom Designed Pages',
@@ -489,8 +489,8 @@ const FAQS = [
     a: 'Yes. We support multi-currency invoicing and secure international payments in USD, AED, and AUD for global clients across the US, UAE, Australia, and beyond.',
   },
   {
-    q: 'What does Free Support cover on Static & E-Commerce plans?',
-    a: 'We cover bug fixes, minor text/image updates, SSL/deployment assistance, and technical troubleshooting free for 2 months on Static Website plans and 4 months on E-Commerce Website plans after launch.',
+    q: 'What does Free Support cover on Basic & E-Commerce plans?',
+    a: 'We cover bug fixes, minor text/image updates, SSL/deployment assistance, and technical troubleshooting free for 2 months on Basic Website plans and 4 months on E-Commerce Website plans after launch.',
   },
   {
     q: 'Do I own 100% of the source code and domain?',
