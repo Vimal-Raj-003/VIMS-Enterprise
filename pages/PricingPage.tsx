@@ -1141,23 +1141,22 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
             transition={{ duration: 0.2 }}
           >
             {/* Hero Header */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 text-center">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400 border border-blue-200/70 dark:border-blue-500/25 mb-5">
-                <Sparkles size={13} />
-                Transparent Pricing &middot; Zero Hidden Fees
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-4 text-center">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400 border border-blue-200/70 dark:border-blue-500/25 mb-3">
+                <Sparkles size={12} />
+                Pricing
               </span>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-[1.1]">
-                Simple, Clear Pricing for{' '}
-                <span className="text-[#1D4ED8] dark:text-blue-400">Every Business Stage.</span>
+              <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-slate-900 dark:text-white max-w-3xl mx-auto leading-tight">
+                Simple, Clear <span className="text-[#1D4ED8] dark:text-blue-400">Pricing.</span>
               </h1>
 
-              <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                From fast static websites to full e-commerce stores, custom web applications, mobile apps, and enterprise software systems.
+              <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
+                Websites, E-Commerce, Apps &amp; Custom Solutions.
               </p>
 
               {/* Compact Globe Currency Switcher — Right Aligned, Opens Upward */}
-              <div className="mt-8 flex justify-end">
+              <div className="mt-4 flex justify-end">
                 <CurrencyGlobeMenu
                   selectedCurrency={selectedCurrency}
                   onChange={setSelectedCurrency}
