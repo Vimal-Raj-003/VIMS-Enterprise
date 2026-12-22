@@ -425,10 +425,11 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
               <button
                 type="button"
                 onClick={handleBackToPlans}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+                aria-label="Back to all plans"
+                title="Back"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-full text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
               >
-                <ArrowLeft size={16} />
-                <span>Back to All Plans</span>
+                <ArrowLeft size={18} />
               </button>
 
               <CurrencyGlobeMenu
