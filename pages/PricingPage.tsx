@@ -272,11 +272,11 @@ const MILESTONE_STEPS = [
 const FAQS = [
   {
     q: 'Is GST included in the listed prices?',
-    a: 'All Indian prices are displayed as Base Price + GST (18% GST invoice provided with our registered GSTIN). International rates are shown with a +20% adjustment above base INR rates.',
+    a: 'All Indian prices are displayed as Base Price + GST (18% GST invoice provided with our registered GSTIN). International prices are displayed exclusive of any applicable local taxes.',
   },
   {
-    q: 'Why is international pricing 20% higher than Indian pricing?',
-    a: 'International projects (USA, Dubai/UAE, Australia & Global) include +20% above our Indian base pricing to cover cross-border time-zone coordination, global payment/compliance support, and extended handover hours.',
+    q: 'Do you accept international payments for USA, Dubai & Australia clients?',
+    a: 'Yes. We support multi-currency invoicing and secure international payments in USD, AED, and AUD for global clients across the US, UAE, Australia, and beyond.',
   },
   {
     q: 'What does "2 Months Support" cover on Static & E-Commerce plans?',
@@ -316,7 +316,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
   const buildWhatsAppHref = (plan: PricingPlan) => {
     const price = formatCurrencyPrice(plan.baseInr, currency);
     const regionLabel = currency.isInternational
-      ? `${currency.region} (${currency.code} · +20% international rate)`
+      ? `${currency.region} (${currency.code})`
       : 'India (INR)';
     const message = `Hi VIMS Enterprise, I'm interested in the *${plan.name}* plan (${price.main} ${price.note}) for ${regionLabel}. Please share the next steps and timeline.`;
     return `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(message)}`;
@@ -465,9 +465,8 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                     </div>
 
                     {currency.isInternational ? (
-                      <p className="mt-2 text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/20 rounded-xl px-3 py-2">
-                        Includes <strong>+20% international pricing</strong> above Indian base rate (₹
-                        {formatInr(selectedPlan.baseInr)} → ₹{formatInr(selectedPlanPricing.adjustedInr)} equiv.).
+                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                        Multi-currency invoice provided in {currency.code} for {currency.region} clients.
                       </p>
                     ) : (
                       <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
@@ -584,13 +583,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                 </div>
 
                 {currency.isInternational ? (
-                  <p className="inline-flex items-center gap-2 text-xs font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 px-3.5 py-1.5 rounded-full">
-                    <Globe size={13} />
-                    International rate active: <strong>+20% above Indian base pricing</strong> ({currency.code} indicative conversion)
+                  <p className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 rounded-full">
+                    <Globe size={13} className="text-[#1D4ED8] dark:text-blue-400" />
+                    Showing prices in <strong>{currency.code}</strong> for {currency.region} clients.
                   </p>
                 ) : (
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Indian pricing shown in INR (<strong>+ GST</strong>). International clients can switch currency above (<strong>+20%</strong>).
+                    Indian pricing shown in INR (<strong>+ GST</strong>). Switch region above to view prices in USD, AED, or AUD.
                   </p>
                 )}
               </div>
@@ -607,8 +606,6 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                       plan={plan}
                       priceMain={price.main}
                       priceNote={price.note}
-                      baseInr={plan.baseInr}
-                      isInternational={currency.isInternational}
                       onSelect={() => handleSelectPlan(plan)}
                     />
                   );
@@ -627,8 +624,6 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                       plan={plan}
                       priceMain={price.main}
                       priceNote={price.note}
-                      baseInr={plan.baseInr}
-                      isInternational={currency.isInternational}
                       onSelect={() => handleSelectPlan(plan)}
                     />
                   );
@@ -704,8 +699,6 @@ interface PricingCardProps {
   plan: PricingPlan;
   priceMain: string;
   priceNote: string;
-  baseInr: number;
-  isInternational: boolean;
   onSelect: () => void;
 }
 
@@ -713,8 +706,6 @@ const PricingCard: React.FC<PricingCardProps> = ({
   plan,
   priceMain,
   priceNote,
-  baseInr,
-  isInternational,
   onSelect,
 }) => {
   const isPopular = Boolean(plan.popular);
@@ -768,12 +759,6 @@ const PricingCard: React.FC<PricingCardProps> = ({
             <Clock size={11} /> {plan.timeline}
           </span>
         </div>
-
-        {isInternational && (
-          <p className="mt-2 text-[11px] text-amber-700 dark:text-amber-300 font-medium">
-            +20% above ₹{formatInr(baseInr)} Indian base price
-          </p>
-        )}
       </div>
 
       {/* Checkmark Feature List */}
