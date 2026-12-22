@@ -400,7 +400,7 @@ const PRICING_PLANS: PricingPlan[] = [
     tagline: 'Web & Mobile Unified',
     description:
       'Complete brand ecosystem pairing a high-converting website with dedicated Android & iOS mobile apps.',
-    baseInr: 50000,
+    baseInr: 49999,
     priceSuffix: '+ GST',
     supportBadge: 'Web + Mobile Bundle',
     timeline: '4–6 Weeks',
