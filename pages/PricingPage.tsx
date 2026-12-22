@@ -333,7 +333,7 @@ const PRICING_PLANS: PricingPlan[] = [
       'Sub-second online storefront with product catalog, secure payment gateway, and order management.',
     baseInr: 15000,
     priceSuffix: '+ GST',
-    supportBadge: '2 Months Support',
+    supportBadge: '4 Months Support',
     popular: true,
     timeline: '10–15 Days',
     ctaLabel: 'Select E-Commerce Plan',
@@ -344,14 +344,14 @@ const PRICING_PLANS: PricingPlan[] = [
       'Razorpay / Payment Gateway Integration',
       'Cart, Checkout & Order Management Panel',
       'WhatsApp Order Alerts & Notifications',
-      '2 Months Free Technical Support',
+      '4 Months Free Technical Support',
     ],
     deliverables: [
       'Full storefront with unlimited categories & variant pricing',
       'Secure UPI, Card & NetBanking checkout integration',
       'Admin panel to add products, track stock & manage orders',
       'Automated customer order confirmations & WhatsApp alerts',
-      '2 months complimentary post-launch support & training',
+      '4 months complimentary post-launch support & training',
     ],
   },
   {
@@ -477,8 +477,8 @@ const FAQS = [
     a: 'Yes. We support multi-currency invoicing and secure international payments in USD, AED, and AUD for global clients across the US, UAE, Australia, and beyond.',
   },
   {
-    q: 'What does "2 Months Support" cover on Static & E-Commerce plans?',
-    a: 'We cover bug fixes, minor text/image updates, SSL/deployment assistance, and technical troubleshooting free for 60 days after your website goes live.',
+    q: 'What does Free Support cover on Static & E-Commerce plans?',
+    a: 'We cover bug fixes, minor text/image updates, SSL/deployment assistance, and technical troubleshooting free for 2 months on Static Website plans and 4 months on E-Commerce Website plans after launch.',
   },
   {
     q: 'Do I own 100% of the source code and domain?',
