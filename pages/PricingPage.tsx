@@ -8,6 +8,7 @@ import {
   MessageSquare,
   Globe,
   ChevronDown,
+  Search,
   ShieldCheck,
   Sparkles,
   Clock,
@@ -22,7 +23,27 @@ interface PricingPageProps {
   onOpenBooking: (topic?: string) => void;
 }
 
-type CurrencyCode = 'INR' | 'USD' | 'AED' | 'AUD';
+type CurrencyCode =
+  | 'INR'
+  | 'USD'
+  | 'AED'
+  | 'AUD'
+  | 'GBP'
+  | 'EUR'
+  | 'SGD'
+  | 'CAD'
+  | 'SAR'
+  | 'QAR'
+  | 'KWD'
+  | 'OMR'
+  | 'BHD'
+  | 'MYR'
+  | 'NZD'
+  | 'JPY'
+  | 'CHF'
+  | 'ZAR'
+  | 'HKD'
+  | 'LKR';
 
 interface CurrencyConfig {
   code: CurrencyCode;
@@ -39,9 +60,9 @@ interface CurrencyConfig {
 const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
   INR: {
     code: 'INR',
-    label: 'India (INR ₹)',
+    label: 'India',
     region: 'India',
-    flag: '🇮🇳',
+    flag: 'IN',
     symbol: '₹',
     inrPerUnit: 1,
     markup: 1.0,
@@ -50,9 +71,9 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
   },
   USD: {
     code: 'USD',
-    label: 'USA (USD $)',
+    label: 'USA / Global',
     region: 'United States / Global',
-    flag: '🇺🇸',
+    flag: 'US',
     symbol: '$',
     inrPerUnit: 84,
     markup: 1.2,
@@ -61,9 +82,9 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
   },
   AED: {
     code: 'AED',
-    label: 'Dubai (AED)',
-    region: 'UAE / Middle East',
-    flag: '🇦🇪',
+    label: 'UAE / Dubai',
+    region: 'UAE / Dubai',
+    flag: 'AE',
     symbol: 'AED ',
     inrPerUnit: 22.87,
     markup: 1.2,
@@ -72,11 +93,187 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
   },
   AUD: {
     code: 'AUD',
-    label: 'Australia (AUD)',
+    label: 'Australia',
     region: 'Australia',
-    flag: '🇦🇺',
+    flag: 'AU',
     symbol: 'A$',
     inrPerUnit: 55,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  GBP: {
+    code: 'GBP',
+    label: 'United Kingdom',
+    region: 'United Kingdom',
+    flag: 'GB',
+    symbol: '£',
+    inrPerUnit: 106,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  EUR: {
+    code: 'EUR',
+    label: 'Europe (EU)',
+    region: 'Europe',
+    flag: 'EU',
+    symbol: '€',
+    inrPerUnit: 91,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  SGD: {
+    code: 'SGD',
+    label: 'Singapore',
+    region: 'Singapore',
+    flag: 'SG',
+    symbol: 'S$',
+    inrPerUnit: 63,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  CAD: {
+    code: 'CAD',
+    label: 'Canada',
+    region: 'Canada',
+    flag: 'CA',
+    symbol: 'C$',
+    inrPerUnit: 61,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  SAR: {
+    code: 'SAR',
+    label: 'Saudi Arabia',
+    region: 'Saudi Arabia',
+    flag: 'SA',
+    symbol: 'SAR ',
+    inrPerUnit: 22.4,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  QAR: {
+    code: 'QAR',
+    label: 'Qatar',
+    region: 'Qatar',
+    flag: 'QA',
+    symbol: 'QAR ',
+    inrPerUnit: 23.07,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  KWD: {
+    code: 'KWD',
+    label: 'Kuwait',
+    region: 'Kuwait',
+    flag: 'KW',
+    symbol: 'KWD ',
+    inrPerUnit: 274,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  OMR: {
+    code: 'OMR',
+    label: 'Oman',
+    region: 'Oman',
+    flag: 'OM',
+    symbol: 'OMR ',
+    inrPerUnit: 218,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  BHD: {
+    code: 'BHD',
+    label: 'Bahrain',
+    region: 'Bahrain',
+    flag: 'BH',
+    symbol: 'BHD ',
+    inrPerUnit: 223,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  MYR: {
+    code: 'MYR',
+    label: 'Malaysia',
+    region: 'Malaysia',
+    flag: 'MY',
+    symbol: 'RM ',
+    inrPerUnit: 19,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  NZD: {
+    code: 'NZD',
+    label: 'New Zealand',
+    region: 'New Zealand',
+    flag: 'NZ',
+    symbol: 'NZ$',
+    inrPerUnit: 50,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  CHF: {
+    code: 'CHF',
+    label: 'Switzerland',
+    region: 'Switzerland',
+    flag: 'CH',
+    symbol: 'CHF ',
+    inrPerUnit: 96,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  JPY: {
+    code: 'JPY',
+    label: 'Japan',
+    region: 'Japan',
+    flag: 'JP',
+    symbol: '¥',
+    inrPerUnit: 0.56,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  HKD: {
+    code: 'HKD',
+    label: 'Hong Kong',
+    region: 'Hong Kong',
+    flag: 'HK',
+    symbol: 'HK$',
+    inrPerUnit: 10.8,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  ZAR: {
+    code: 'ZAR',
+    label: 'South Africa',
+    region: 'South Africa',
+    flag: 'ZA',
+    symbol: 'R',
+    inrPerUnit: 4.6,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  LKR: {
+    code: 'LKR',
+    label: 'Sri Lanka',
+    region: 'Sri Lanka',
+    flag: 'LK',
+    symbol: 'LKR ',
+    inrPerUnit: 0.28,
     markup: 1.2,
     taxNote: '+ Taxes',
     isInternational: true,
@@ -296,6 +493,7 @@ interface CurrencyGlobeMenuProps {
 
 const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({ selectedCurrency, onChange }) => {
   const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
   const menuRef = useRef<HTMLDivElement>(null);
   const current = CURRENCIES[selectedCurrency];
 
@@ -309,11 +507,28 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({ selectedCurrency,
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
 
+  const filteredCodes = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const all = Object.keys(CURRENCIES) as CurrencyCode[];
+    if (!q) return all;
+    return all.filter((code) => {
+      const cfg = CURRENCIES[code];
+      return (
+        cfg.label.toLowerCase().includes(q) ||
+        cfg.region.toLowerCase().includes(q) ||
+        cfg.code.toLowerCase().includes(q)
+      );
+    });
+  }, [query]);
+
   return (
     <div ref={menuRef} className="relative inline-block text-left">
       <button
         type="button"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() => {
+          setOpen((prev) => !prev);
+          setQuery('');
+        }}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label="Change currency"
@@ -335,35 +550,71 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({ selectedCurrency,
             exit={{ opacity: 0, y: 4, scale: 0.97 }}
             transition={{ duration: 0.14 }}
             role="listbox"
-            className="absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-xl py-1.5 z-40"
+            className="absolute left-1/2 -translate-x-1/2 mt-2 w-64 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50"
           >
-            {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
-              const cfg = CURRENCIES[code];
-              const isActive = code === selectedCurrency;
-              return (
+            {/* Search Input */}
+            <div className="p-2 border-b border-slate-200 dark:border-slate-800">
+              <div className="relative">
+                <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Search country or currency..."
+                  autoFocus
+                  className="w-full pl-8 pr-2.5 py-1.5 rounded-xl text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/50"
+                />
+              </div>
+            </div>
+
+            {/* Scrollable Country List */}
+            <div className="max-h-64 overflow-y-auto py-1">
+              {filteredCodes.length === 0 ? (
                 <button
-                  key={code}
                   type="button"
-                  role="option"
-                  aria-selected={isActive}
                   onClick={() => {
-                    onChange(code);
+                    onChange('USD');
                     setOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors ${
-                    isActive
-                      ? 'bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400 font-semibold'
-                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
-                  }`}
+                  className="w-full px-3.5 py-2.5 text-left text-xs text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
-                  <span className="flex items-center gap-2">
-                    <span>{cfg.flag}</span>
-                    <span>{cfg.label}</span>
-                  </span>
-                  {isActive && <Check size={14} className="shrink-0" />}
+                  Other country? Switch to <strong className="text-[#1D4ED8] dark:text-blue-400">USD ($) Global</strong>
                 </button>
-              );
-            })}
+              ) : (
+                filteredCodes.map((code) => {
+                  const cfg = CURRENCIES[code];
+                  const isActive = code === selectedCurrency;
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      role="option"
+                      aria-selected={isActive}
+                      onClick={() => {
+                        onChange(code);
+                        setOpen(false);
+                      }}
+                      className={`w-full flex items-center justify-between px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400 font-semibold'
+                          : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      }`}
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span className="inline-flex items-center justify-center w-7 h-5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                          {cfg.flag}
+                        </span>
+                        <span className="truncate">{cfg.label}</span>
+                      </span>
+                      <span className="flex items-center gap-1.5 shrink-0 ml-2">
+                        <span className="text-[11px] font-mono text-slate-400">{cfg.code}</span>
+                        {isActive && <Check size={14} className="shrink-0" />}
+                      </span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
