@@ -215,7 +215,7 @@ const PRICING_PLANS: PricingPlan[] = [
   },
   {
     id: 'enterprise-custom',
-    name: 'Enterprise Level Custom',
+    name: 'Enterprise Custom Solutions',
     tagline: 'Scale Without Limits',
     description:
       'Bespoke multi-tenant enterprise software, AI automation suites, Voice AI, and custom ERP platforms.',
