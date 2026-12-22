@@ -669,10 +669,10 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.24 }}
-            className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20"
+            className="w-full pt-4 pb-20"
           >
-            {/* Top Bar: Back + Currency Switcher */}
-            <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+            {/* Full-Width Top Bar: Back Arrow far top-left + Currency Switcher top-right */}
+            <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 mb-6">
               <button
                 type="button"
                 onClick={handleBackToPlans}
@@ -689,6 +689,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
               />
             </div>
 
+            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left Column: Selected Plan Details */}
               <div className="lg:col-span-7 space-y-6">
@@ -845,6 +846,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                   </p>
                 </div>
               </div>
+            </div>
             </div>
           </motion.section>
         ) : (
