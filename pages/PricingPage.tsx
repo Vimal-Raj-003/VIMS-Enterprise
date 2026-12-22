@@ -489,9 +489,14 @@ const FAQS = [
 interface CurrencyGlobeMenuProps {
   selectedCurrency: CurrencyCode;
   onChange: (code: CurrencyCode) => void;
+  placement?: 'up' | 'down';
 }
 
-const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({ selectedCurrency, onChange }) => {
+const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({
+  selectedCurrency,
+  onChange,
+  placement = 'down',
+}) => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const menuRef = useRef<HTMLDivElement>(null);
@@ -545,12 +550,14 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({ selectedCurrency,
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: 6, scale: 0.97 }}
+            initial={{ opacity: 0, y: placement === 'up' ? 8 : -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 4, scale: 0.97 }}
+            exit={{ opacity: 0, y: placement === 'up' ? 6 : -4, scale: 0.97 }}
             transition={{ duration: 0.14 }}
             role="listbox"
-            className="absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50"
+            className={`absolute right-0 w-64 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50 ${
+              placement === 'up' ? 'bottom-full mb-2' : 'top-full mt-2'
+            }`}
           >
             {/* Search Input */}
             <div className="p-2 border-b border-slate-200 dark:border-slate-800">
@@ -876,11 +883,12 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                 From fast static websites to full e-commerce stores, custom web applications, mobile apps, and enterprise software systems.
               </p>
 
-              {/* Compact Globe Currency Switcher — Right Aligned */}
+              {/* Compact Globe Currency Switcher — Right Aligned, Opens Upward */}
               <div className="mt-8 flex justify-end">
                 <CurrencyGlobeMenu
                   selectedCurrency={selectedCurrency}
                   onChange={setSelectedCurrency}
+                  placement="up"
                 />
               </div>
             </section>
