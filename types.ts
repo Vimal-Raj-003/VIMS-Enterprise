@@ -8,6 +8,7 @@ export enum Page {
   HospitalManagement = 'HMS',
   MatlabAcademy = 'Academy',
   About = 'About',
+  Pricing = 'Pricing',
   Contact = 'Contact',
   TeamProfile = 'Leadership Profile',
   PrivacyPolicy = 'Privacy Policy',

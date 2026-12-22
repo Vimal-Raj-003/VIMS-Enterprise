@@ -66,6 +66,15 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   </button>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate(Page.Pricing)}
+                  className="text-sm font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline transition-colors text-left"
+                >
+                  Pricing &amp; Packages
+                </button>
+              </li>
             </ul>
           </div>
 

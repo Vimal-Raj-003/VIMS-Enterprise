@@ -18,6 +18,7 @@ import AiAutomationPage from './pages/AiAutomationPage';
 import HospitalManagementPage from './pages/HospitalManagementPage';
 import MatlabAcademyPage from './pages/MatlabAcademyPage';
 import AboutPage from './pages/AboutPage';
+import PricingPage from './pages/PricingPage';
 import ContactPage from './pages/ContactPage';
 import TeamProfilePage from './pages/TeamProfilePage';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
@@ -43,6 +44,7 @@ const getPageFromLocation = (): Page => {
   if (hash === 'website-creation') return Page.WebsiteCreation;
   if (hash === 'matlab-fde-academy') return Page.MatlabAcademy;
   if (hash === 'about') return Page.About;
+  if (hash === 'pricing') return Page.Pricing;
   if (hash === 'contact') return Page.Contact;
 
   return Page.Home;
@@ -124,6 +126,8 @@ const App = () => {
         return <MatlabAcademyPage onOpenBooking={handleOpenBooking} />;
       case Page.About:
         return <AboutPage onProfileClick={handleViewProfile} onOpenBooking={handleOpenBooking} />;
+      case Page.Pricing:
+        return <PricingPage onOpenBooking={handleOpenBooking} />;
       case Page.Contact:
         return <ContactPage onOpenBooking={handleOpenBooking} />;
       case Page.TeamProfile:

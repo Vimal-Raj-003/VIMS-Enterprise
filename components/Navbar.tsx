@@ -28,6 +28,7 @@ const PILLAR_SHORT_TAGS: Record<Page, string> = {
   [Page.HospitalManagement]: '40+ Modules · MediCore OS',
   [Page.MatlabAcademy]: 'Embedded Skills & FDE Cohort',
   [Page.About]: '',
+  [Page.Pricing]: '',
   [Page.Contact]: '',
   [Page.TeamProfile]: '',
   [Page.PrivacyPolicy]: '',
@@ -222,6 +223,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
               { page: Page.VoiceAgents, label: 'Voice AI' },
               { page: Page.HospitalManagement, label: 'HMS' },
               { page: Page.MatlabAcademy, label: 'Academy' },
+              { page: Page.Pricing, label: 'Pricing' },
               { page: Page.About, label: 'About' },
               { page: Page.Contact, label: 'Contact' },
             ].map((item) => {
@@ -328,6 +330,15 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
               ))}
 
               <div className="border-t border-slate-200 dark:border-slate-800 pt-2 mt-2 space-y-1">
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick(Page.Pricing)}
+                  className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium ${
+                    activePage === Page.Pricing ? 'bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8]' : 'text-slate-700 dark:text-slate-200'
+                  }`}
+                >
+                  Pricing
+                </button>
                 <button
                   type="button"
                   onClick={() => handleLinkClick(Page.About)}

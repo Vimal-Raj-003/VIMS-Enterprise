@@ -1,0 +1,812 @@
+import React, { useState, useMemo } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
+import {
+  Check,
+  ArrowRight,
+  ArrowLeft,
+  Calendar,
+  MessageSquare,
+  Globe,
+  ShieldCheck,
+  Sparkles,
+  Clock,
+  CreditCard,
+  Layers,
+  CheckCircle2,
+  HelpCircle,
+} from 'lucide-react';
+import { COMPANY_CONTACT } from '../constants';
+
+interface PricingPageProps {
+  onOpenBooking: (topic?: string) => void;
+}
+
+type CurrencyCode = 'INR' | 'USD' | 'AED' | 'AUD';
+
+interface CurrencyConfig {
+  code: CurrencyCode;
+  label: string;
+  region: string;
+  flag: string;
+  symbol: string;
+  inrPerUnit: number;
+  markup: number; // 1.0 for INR, 1.20 (+20%) for foreign clients
+  taxNote: string;
+  isInternational: boolean;
+}
+
+const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
+  INR: {
+    code: 'INR',
+    label: 'India (INR ₹)',
+    region: 'India',
+    flag: '🇮🇳',
+    symbol: '₹',
+    inrPerUnit: 1,
+    markup: 1.0,
+    taxNote: '+ GST',
+    isInternational: false,
+  },
+  USD: {
+    code: 'USD',
+    label: 'USA (USD $)',
+    region: 'United States / Global',
+    flag: '🇺🇸',
+    symbol: '$',
+    inrPerUnit: 84,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  AED: {
+    code: 'AED',
+    label: 'Dubai (AED)',
+    region: 'UAE / Middle East',
+    flag: '🇦🇪',
+    symbol: 'AED ',
+    inrPerUnit: 22.87,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+  AUD: {
+    code: 'AUD',
+    label: 'Australia (AUD)',
+    region: 'Australia',
+    flag: '🇦🇺',
+    symbol: 'A$',
+    inrPerUnit: 55,
+    markup: 1.2,
+    taxNote: '+ Taxes',
+    isInternational: true,
+  },
+};
+
+interface PricingPlan {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  baseInr: number;
+  priceSuffix: string;
+  supportBadge?: string;
+  popular?: boolean;
+  timeline: string;
+  ctaLabel: string;
+  features: string[];
+  deliverables: string[];
+  bestFor: string;
+}
+
+const PRICING_PLANS: PricingPlan[] = [
+  {
+    id: 'static-website',
+    name: 'Static Website',
+    tagline: 'Launch Online Fast',
+    description:
+      'Clean, responsive business website ideal for startups, portfolios, clinics, and local brands.',
+    baseInr: 7000,
+    priceSuffix: '+ GST',
+    supportBadge: '2 Months Support',
+    timeline: '5–7 Days',
+    ctaLabel: 'Select Static Plan',
+    bestFor: 'Startups, portfolios, local service businesses & consultants',
+    features: [
+      'Up to 5 Custom Designed Pages',
+      'Mobile-First Responsive Layout',
+      'Contact Form & WhatsApp Lead Sync',
+      'Basic Technical SEO & Google Indexing',
+      'SSL Ready & Fast Cloud Deployment',
+      '2 Months Free Technical Support',
+    ],
+    deliverables: [
+      'Custom UI matching your brand colors & typography',
+      'Responsive QA across mobile, tablet & desktop',
+      'Click-to-call & WhatsApp floating integration',
+      '2 months complimentary post-launch maintenance & bug fixes',
+      'Complete domain & hosting deployment guidance',
+    ],
+  },
+  {
+    id: 'ecommerce',
+    name: 'E-Commerce Website',
+    tagline: 'Sell Online 24/7',
+    description:
+      'Sub-second online storefront with product catalog, secure payment gateway, and order management.',
+    baseInr: 15000,
+    priceSuffix: '+ GST',
+    supportBadge: '2 Months Support',
+    popular: true,
+    timeline: '10–15 Days',
+    ctaLabel: 'Select E-Commerce Plan',
+    bestFor: 'D2C brands, retail stores, pharmacies, jewellery & fashion sellers',
+    features: [
+      'Complete Online Store & Category Pages',
+      'Product Variants, Search & Filters',
+      'Razorpay / Payment Gateway Integration',
+      'Cart, Checkout & Order Management Panel',
+      'WhatsApp Order Alerts & Notifications',
+      '2 Months Free Technical Support',
+    ],
+    deliverables: [
+      'Full storefront with unlimited categories & variant pricing',
+      'Secure UPI, Card & NetBanking checkout integration',
+      'Admin panel to add products, track stock & manage orders',
+      'Automated customer order confirmations & WhatsApp alerts',
+      '2 months complimentary post-launch support & training',
+    ],
+  },
+  {
+    id: 'web-application',
+    name: 'Web Application',
+    tagline: 'Power Operations',
+    description:
+      'Full-stack custom web software engineered for dashboards, bookings, CRMs, and team workflows.',
+    baseInr: 25000,
+    priceSuffix: '+ GST',
+    supportBadge: 'Full-Stack Portal',
+    timeline: '2–4 Weeks',
+    ctaLabel: 'Select Web App Plan',
+    bestFor: 'Growing companies, SaaS MVPs, agencies & internal operations teams',
+    features: [
+      'Custom React / TypeScript Architecture',
+      'User Authentication & Role Permissions',
+      'Database Design & Admin Dashboard',
+      'Custom REST API & Webhook Integrations',
+      'Automated Email & WhatsApp Workflows',
+      '100% Source Code Handover & QA',
+    ],
+    deliverables: [
+      'Role-based access control for admins, staff & customers',
+      'Structured relational database with secure API endpoints',
+      'Live analytics, search, filtering & CSV/PDF exports',
+      'End-to-end testing & cloud deployment pipeline',
+      'Full Git repository handover & team walkthrough',
+    ],
+  },
+  {
+    id: 'website-plus-app',
+    name: 'Website + App',
+    tagline: 'Web & Mobile Unified',
+    description:
+      'Complete brand ecosystem pairing a high-converting website with dedicated Android & iOS mobile apps.',
+    baseInr: 50000,
+    priceSuffix: '+ GST',
+    supportBadge: 'Web + Mobile Bundle',
+    timeline: '4–6 Weeks',
+    ctaLabel: 'Select Website + App',
+    bestFor: 'E-commerce brands, delivery platforms, academies & booking networks',
+    features: [
+      'Custom Website + Android & iOS App',
+      'Single Unified Backend & Admin Console',
+      'Payment Gateway & Wallet Integration',
+      'Push Notifications & Real-Time Sync',
+      'Play Store / App Store Launch Support',
+      'Priority QA Testing & Code Handover',
+    ],
+    deliverables: [
+      'Synced web storefront/portal and mobile app experience',
+      'Central admin dashboard managing web & mobile orders/users',
+      'Push notification triggers for offers, updates & alerts',
+      'Store listing preparation & submission assistance',
+      'Full source code ownership & onboarding session',
+    ],
+  },
+  {
+    id: 'enterprise-custom',
+    name: 'Enterprise Level Custom',
+    tagline: 'Scale Without Limits',
+    description:
+      'Bespoke multi-tenant enterprise software, AI automation suites, Voice AI, and custom ERP platforms.',
+    baseInr: 150000,
+    priceSuffix: '+ GST',
+    supportBadge: 'Dedicated Team',
+    timeline: '6–12 Weeks',
+    ctaLabel: 'Select Enterprise Plan',
+    bestFor: 'Enterprises, hospitals, large multi-branch businesses & funded startups',
+    features: [
+      'Scalable Multi-Tenant Cloud Architecture',
+      'AI Automation, Voice AI & CRM Bridges',
+      'Custom ERP, Billing & API Ecosystems',
+      'Advanced Security & Audit Controls',
+      'Dedicated Project Manager & Sprint Team',
+      'Post-Launch SLA & Priority Support',
+    ],
+    deliverables: [
+      'Architecture blueprint & sprint-by-sprint milestone delivery',
+      'Custom integrations (Zoho, HubSpot, ERP, WhatsApp, Voice AI)',
+      'Enterprise security hardening, backups & monitoring setup',
+      'Staff training workshops & executive documentation',
+      'Dedicated post-launch SLA & roadmap retainer options',
+    ],
+  },
+];
+
+const formatInr = (amount: number) =>
+  new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(amount));
+
+const formatCurrencyPrice = (baseInr: number, currency: CurrencyConfig) => {
+  const adjustedInr = Math.round(baseInr * currency.markup);
+  if (currency.code === 'INR') {
+    return {
+      main: `${currency.symbol}${formatInr(adjustedInr)}`,
+      adjustedInr,
+      note: '+ GST',
+    };
+  }
+  const converted = Math.round(adjustedInr / currency.inrPerUnit);
+  const formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(converted);
+  return {
+    main: `${currency.symbol}${formatted}`,
+    adjustedInr,
+    note: currency.taxNote,
+  };
+};
+
+const MILESTONE_STEPS = [
+  { step: '01', title: '40% Kickoff', detail: 'Scope lock, UI design & project sprint start.' },
+  { step: '02', title: '30% Staging Demo', detail: 'Working preview link for review & feedback.' },
+  { step: '03', title: '30% Go-Live', detail: 'Final QA, domain launch & full handover.' },
+];
+
+const FAQS = [
+  {
+    q: 'Is GST included in the listed prices?',
+    a: 'All Indian prices are displayed as Base Price + GST (18% GST invoice provided with our registered GSTIN). International rates are shown with a +20% adjustment above base INR rates.',
+  },
+  {
+    q: 'Why is international pricing 20% higher than Indian pricing?',
+    a: 'International projects (USA, Dubai/UAE, Australia & Global) include +20% above our Indian base pricing to cover cross-border time-zone coordination, global payment/compliance support, and extended handover hours.',
+  },
+  {
+    q: 'What does "2 Months Support" cover on Static & E-Commerce plans?',
+    a: 'We cover bug fixes, minor text/image updates, SSL/deployment assistance, and technical troubleshooting free for 60 days after your website goes live.',
+  },
+  {
+    q: 'Do I own 100% of the source code and domain?',
+    a: 'Yes. Upon final milestone completion, your domain, website/app codebase, and admin accounts are completely owned by you.',
+  },
+];
+
+const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
+  const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>('INR');
+  const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
+
+  const currency = CURRENCIES[selectedCurrency];
+
+  const handleSelectPlan = (plan: PricingPlan) => {
+    setSelectedPlan(plan);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleBackToPlans = () => {
+    setSelectedPlan(null);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const selectedPlanPricing = useMemo(() => {
+    if (!selectedPlan) return null;
+    return formatCurrencyPrice(selectedPlan.baseInr, currency);
+  }, [selectedPlan, currency]);
+
+  const buildWhatsAppHref = (plan: PricingPlan) => {
+    const price = formatCurrencyPrice(plan.baseInr, currency);
+    const regionLabel = currency.isInternational
+      ? `${currency.region} (${currency.code} · +20% international rate)`
+      : 'India (INR)';
+    const message = `Hi VIMS Enterprise, I'm interested in the *${plan.name}* plan (${price.main} ${price.note}) for ${regionLabel}. Please share the next steps and timeline.`;
+    return `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(message)}`;
+  };
+
+  return (
+    <div className="bg-white dark:bg-[#0B0F19] min-h-screen">
+      <AnimatePresence mode="wait">
+        {selectedPlan && selectedPlanPricing ? (
+          /* ------------------------------------------------------------- */
+          /* Dedicated Next-Page View when user clicks any Plan Card CTA   */
+          /* ------------------------------------------------------------- */
+          <motion.section
+            key={`plan-detail-${selectedPlan.id}`}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.24 }}
+            className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20"
+          >
+            {/* Top Bar: Back + Currency Switcher */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
+              <button
+                type="button"
+                onClick={handleBackToPlans}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+              >
+                <ArrowLeft size={16} />
+                <span>Back to All Plans</span>
+              </button>
+
+              <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
+                  const cfg = CURRENCIES[code];
+                  const active = selectedCurrency === code;
+                  return (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setSelectedCurrency(code)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+                        active
+                          ? 'bg-[#1D4ED8] text-white shadow-sm'
+                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      {cfg.flag} {cfg.code}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Left Column: Selected Plan Details */}
+              <div className="lg:col-span-7 space-y-6">
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400">
+                      <Layers size={13} />
+                      <span>{selectedPlan.tagline}</span>
+                    </span>
+                    {selectedPlan.popular && (
+                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1D4ED8] text-white">
+                        <Sparkles size={12} /> Most Popular
+                      </span>
+                    )}
+                    {selectedPlan.supportBadge && (
+                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-500/15 text-[#0F766E] dark:text-teal-400">
+                        <ShieldCheck size={13} /> {selectedPlan.supportBadge}
+                      </span>
+                    )}
+                  </div>
+
+                  <h1 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
+                    {selectedPlan.name}
+                  </h1>
+                  <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {selectedPlan.description}
+                  </p>
+                </div>
+
+                {/* Included Features Card */}
+                <div className="rounded-3xl bg-[#F8F7F4] dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+                  <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white mb-5">
+                    What&apos;s Included in This Package
+                  </h2>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {selectedPlan.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200">
+                        <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-teal-100 dark:bg-teal-500/20 flex items-center justify-center">
+                          <Check size={12} className="text-[#0F766E] dark:text-teal-400 stroke-[3]" />
+                        </span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Key Deliverables */}
+                <div className="rounded-3xl bg-white dark:bg-[#111827]/70 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+                  <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white mb-4">
+                    Delivery &amp; Engineering Scope
+                  </h2>
+                  <ul className="space-y-3">
+                    {selectedPlan.deliverables.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
+                        <CheckCircle2 size={17} className="text-[#1D4ED8] dark:text-blue-400 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-6 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="inline-flex items-center gap-1.5 font-semibold">
+                      <Clock size={14} className="text-[#1D4ED8] dark:text-blue-400" />
+                      Est. Delivery: <strong className="text-slate-900 dark:text-white">{selectedPlan.timeline}</strong>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <ShieldCheck size={14} className="text-[#0F766E] dark:text-teal-400" />
+                      Best for: <strong className="text-slate-800 dark:text-slate-200">{selectedPlan.bestFor}</strong>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: Sticky Investment Summary & Instant Booking */}
+              <div className="lg:col-span-5 lg:sticky lg:top-28">
+                <div className="rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1D4ED8]/80 shadow-xl shadow-blue-900/5 dark:shadow-blue-900/20 p-6 sm:p-8 space-y-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                        Estimated Investment
+                      </span>
+                      <span className="text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">
+                        {currency.flag} {currency.region}
+                      </span>
+                    </div>
+
+                    <div className="flex items-baseline gap-2.5 flex-wrap">
+                      <span className="text-4xl sm:text-5xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
+                        {selectedPlanPricing.main}
+                      </span>
+                      <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                        {selectedPlanPricing.note}
+                      </span>
+                    </div>
+
+                    {currency.isInternational ? (
+                      <p className="mt-2 text-xs text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/20 rounded-xl px-3 py-2">
+                        Includes <strong>+20% international pricing</strong> above Indian base rate (₹
+                        {formatInr(selectedPlan.baseInr)} → ₹{formatInr(selectedPlanPricing.adjustedInr)} equiv.).
+                      </p>
+                    ) : (
+                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                        Official GST invoice provided (GSTIN: <span className="font-mono">{COMPANY_CONTACT.gstin}</span>).
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Milestone Summary */}
+                  <div className="space-y-2.5 pt-4 border-t border-slate-200 dark:border-slate-800">
+                    <div className="text-xs font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                      <CreditCard size={13} /> Payment Milestones
+                    </div>
+                    <div className="grid grid-cols-3 gap-2">
+                      {MILESTONE_STEPS.map((m) => (
+                        <div
+                          key={m.step}
+                          className="rounded-xl bg-[#F8F7F4] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-2.5 text-center"
+                        >
+                          <div className="text-xs font-display font-bold text-slate-900 dark:text-white">
+                            {m.title}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="space-y-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenBooking(
+                          `${selectedPlan.name} — ${selectedPlanPricing.main} ${selectedPlanPricing.note} (${currency.code})`
+                        )
+                      }
+                      className="w-full py-3.5 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all"
+                    >
+                      <Calendar size={16} />
+                      <span>Book Call &amp; Confirm Plan</span>
+                      <ArrowRight size={15} />
+                    </button>
+
+                    <a
+                      href={buildWhatsAppHref(selectedPlan)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full py-3.5 px-5 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
+                    >
+                      <MessageSquare size={16} />
+                      <span>Get Quote on WhatsApp</span>
+                    </a>
+                  </div>
+
+                  <p className="text-[11px] text-center text-slate-400">
+                    Fixed scope &middot; No hidden charges &middot; 100% source code ownership
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.section>
+        ) : (
+          /* ------------------------------------------------------------- */
+          /* Main Pricing Grid View (styled like PrakharTech + VIMS theme) */
+          /* ------------------------------------------------------------- */
+          <motion.div
+            key="pricing-grid"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          >
+            {/* Hero Header */}
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 text-center">
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold uppercase tracking-wider bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400 border border-blue-200/70 dark:border-blue-500/25 mb-5">
+                <Sparkles size={13} />
+                Transparent Pricing &middot; Zero Hidden Fees
+              </span>
+
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-[1.1]">
+                Simple, Clear Pricing for{' '}
+                <span className="text-[#1D4ED8] dark:text-blue-400">Every Business Stage.</span>
+              </h1>
+
+              <p className="mt-5 text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                From fast static websites to full e-commerce stores, custom web applications, mobile apps, and enterprise software systems.
+              </p>
+
+              {/* Currency / Region Switcher */}
+              <div className="mt-9 flex flex-col items-center gap-3">
+                <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-[#F8F7F4] dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
+                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 text-xs font-mono text-slate-400">
+                    <Globe size={13} />
+                    Region:
+                  </span>
+                  {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
+                    const cfg = CURRENCIES[code];
+                    const isActive = selectedCurrency === code;
+                    return (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => setSelectedCurrency(code)}
+                        className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+                          isActive
+                            ? 'bg-[#1D4ED8] text-white shadow-sm'
+                            : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                      >
+                        {cfg.flag} {cfg.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {currency.isInternational ? (
+                  <p className="inline-flex items-center gap-2 text-xs font-medium text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-200/80 dark:border-amber-500/25 px-3.5 py-1.5 rounded-full">
+                    <Globe size={13} />
+                    International rate active: <strong>+20% above Indian base pricing</strong> ({currency.code} indicative conversion)
+                  </p>
+                ) : (
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Indian pricing shown in INR (<strong>+ GST</strong>). International clients can switch currency above (<strong>+20%</strong>).
+                  </p>
+                )}
+              </div>
+            </section>
+
+            {/* Primary Row: First 3 Plans (Static / E-Commerce / Web Application) */}
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+                {PRICING_PLANS.slice(0, 3).map((plan) => {
+                  const price = formatCurrencyPrice(plan.baseInr, currency);
+                  return (
+                    <PricingCard
+                      key={plan.id}
+                      plan={plan}
+                      priceMain={price.main}
+                      priceNote={price.note}
+                      baseInr={plan.baseInr}
+                      isInternational={currency.isInternational}
+                      onSelect={() => handleSelectPlan(plan)}
+                    />
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Secondary Row: Website + App & Enterprise Custom (Centered 2-column grid) */}
+            <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                {PRICING_PLANS.slice(3).map((plan) => {
+                  const price = formatCurrencyPrice(plan.baseInr, currency);
+                  return (
+                    <PricingCard
+                      key={plan.id}
+                      plan={plan}
+                      priceMain={price.main}
+                      priceNote={price.note}
+                      baseInr={plan.baseInr}
+                      isInternational={currency.isInternational}
+                      onSelect={() => handleSelectPlan(plan)}
+                    />
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Transparent Milestone Strip */}
+            <section className="editorial-section-alt py-16">
+              <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center max-w-2xl mx-auto mb-10">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                    How Engagement Works
+                  </span>
+                  <h2 className="mt-2 text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
+                    Simple Milestone Payment Structure
+                  </h2>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {MILESTONE_STEPS.map((m) => (
+                    <div
+                      key={m.step}
+                      className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-6"
+                    >
+                      <span className="text-xs font-mono font-bold text-[#1D4ED8] dark:text-blue-400">
+                        STEP {m.step}
+                      </span>
+                      <h3 className="mt-2 text-lg font-display font-bold text-slate-900 dark:text-white">
+                        {m.title}
+                      </h3>
+                      <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">{m.detail}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* FAQs */}
+            <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+              <div className="text-center mb-10">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#0F766E] dark:text-teal-400 font-semibold">
+                  <HelpCircle size={13} /> Pricing FAQs
+                </span>
+                <h2 className="mt-2 text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
+                  Common Questions
+                </h2>
+              </div>
+
+              <div className="space-y-4">
+                {FAQS.map((faq) => (
+                  <div
+                    key={faq.q}
+                    className="rounded-2xl bg-[#F8F7F4] dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6"
+                  >
+                    <h3 className="text-base font-display font-bold text-slate-900 dark:text-white">
+                      {faq.q}
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                      {faq.a}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+interface PricingCardProps {
+  plan: PricingPlan;
+  priceMain: string;
+  priceNote: string;
+  baseInr: number;
+  isInternational: boolean;
+  onSelect: () => void;
+}
+
+const PricingCard: React.FC<PricingCardProps> = ({
+  plan,
+  priceMain,
+  priceNote,
+  baseInr,
+  isInternational,
+  onSelect,
+}) => {
+  const isPopular = Boolean(plan.popular);
+
+  return (
+    <div
+      className={`relative flex flex-col rounded-3xl p-7 sm:p-8 transition-all duration-300 ${
+        isPopular
+          ? 'bg-gradient-to-b from-blue-50/90 via-white to-white dark:from-[#172554]/50 dark:via-[#111827] dark:to-[#0F1420] border-2 border-[#1D4ED8] shadow-xl shadow-blue-600/10 dark:shadow-blue-900/30'
+          : 'bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-[#1D4ED8]/50 dark:hover:border-blue-500/50 hover:shadow-lg'
+      }`}
+    >
+      {/* Top Badge */}
+      {isPopular && (
+        <div className="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-[#1D4ED8] text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
+          Most Popular
+        </div>
+      )}
+
+      {/* Header */}
+      <div className="space-y-2.5">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="text-xl sm:text-2xl font-display font-bold text-slate-900 dark:text-white">
+            {plan.name}
+          </h3>
+        </div>
+        <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed min-h-[44px]">
+          {plan.description}
+        </p>
+      </div>
+
+      {/* Price Block */}
+      <div className="mt-6 pb-6 border-b border-slate-200/80 dark:border-slate-800">
+        <div className="flex items-baseline gap-2 flex-wrap">
+          <span className="text-4xl sm:text-[42px] font-display font-bold tracking-tight text-slate-900 dark:text-white">
+            {priceMain}
+          </span>
+          <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+            {priceNote}
+          </span>
+        </div>
+
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          {plan.supportBadge && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 dark:bg-teal-500/15 text-[#0F766E] dark:text-teal-400">
+              <ShieldCheck size={11} />
+              {plan.supportBadge}
+            </span>
+          )}
+          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400">
+            <Clock size={11} /> {plan.timeline}
+          </span>
+        </div>
+
+        {isInternational && (
+          <p className="mt-2 text-[11px] text-amber-700 dark:text-amber-300 font-medium">
+            +20% above ₹{formatInr(baseInr)} Indian base price
+          </p>
+        )}
+      </div>
+
+      {/* Checkmark Feature List */}
+      <ul className="mt-6 space-y-3.5 flex-1">
+        {plan.features.map((feature) => (
+          <li
+            key={feature}
+            className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200"
+          >
+            <Check
+              size={16}
+              className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-0.5 stroke-[2.5]"
+            />
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Action Button */}
+      <button
+        type="button"
+        onClick={onSelect}
+        className={`mt-8 w-full py-3.5 px-5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
+          isPopular
+            ? 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white shadow-md shadow-blue-600/20'
+            : 'bg-slate-900 hover:bg-[#1D4ED8] dark:bg-white/10 dark:hover:bg-[#1D4ED8] text-white border border-transparent dark:border-slate-700/80 dark:hover:border-[#1D4ED8]'
+        }`}
+      >
+        <span>{plan.ctaLabel}</span>
+        <ArrowRight size={15} />
+      </button>
+    </div>
+  );
+};
+
+export default PricingPage;

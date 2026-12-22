@@ -139,6 +139,7 @@ export const PAGE_PATHS: Record<Page, string> = {
   [Page.HospitalManagement]: '/hms-ecosystem',
   [Page.MatlabAcademy]: '/matlab-fde-academy',
   [Page.About]: '/about',
+  [Page.Pricing]: '/pricing',
   [Page.Contact]: '/contact',
   [Page.TeamProfile]: '/leadership',
   [Page.PrivacyPolicy]: '/privacy-policy',
@@ -284,6 +285,11 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
     title: 'About VIMS Enterprise — Leadership, Story & Summit Recognition',
     description:
       'Meet CEO Gowtham Raj M, Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
+  },
+  [Page.Pricing]: {
+    title: 'Pricing & Packages | VIMS Enterprise',
+    description:
+      'Transparent pricing for Static Websites, E-Commerce Stores, Web Applications, Website + Mobile Apps, and Enterprise Custom solutions in INR, USD, AED & AUD.',
   },
   [Page.Contact]: {
     title: 'Contact VIMS Enterprise — Book a Strategy Call',
