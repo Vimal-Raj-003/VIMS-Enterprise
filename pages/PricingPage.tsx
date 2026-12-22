@@ -550,7 +550,7 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({ selectedCurrency,
             exit={{ opacity: 0, y: 4, scale: 0.97 }}
             transition={{ duration: 0.14 }}
             role="listbox"
-            className="absolute left-1/2 -translate-x-1/2 mt-2 w-64 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50"
+            className="absolute right-0 mt-2 w-64 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50"
           >
             {/* Search Input */}
             <div className="p-2 border-b border-slate-200 dark:border-slate-800">
@@ -874,8 +874,8 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                 From fast static websites to full e-commerce stores, custom web applications, mobile apps, and enterprise software systems.
               </p>
 
-              {/* Compact Globe Currency Switcher */}
-              <div className="mt-8 flex justify-center">
+              {/* Compact Globe Currency Switcher — Right Aligned */}
+              <div className="mt-8 flex justify-end">
                 <CurrencyGlobeMenu
                   selectedCurrency={selectedCurrency}
                   onChange={setSelectedCurrency}
