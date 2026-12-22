@@ -2,9 +2,9 @@
 // Reads RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET strictly from server env vars.
 
 const PLAN_BASE_INR: Record<string, { name: string; baseInr: number }> = {
-  'static-website': { name: 'Static Website', baseInr: 7000 },
-  ecommerce: { name: 'E-Commerce Website', baseInr: 15000 },
-  'web-application': { name: 'Web Application', baseInr: 25000 },
+  'static-website': { name: 'Static Website', baseInr: 6999 },
+  ecommerce: { name: 'E-Commerce Website', baseInr: 14999 },
+  'web-application': { name: 'Web Application', baseInr: 30000 },
   'website-plus-app': { name: 'Website + App', baseInr: 50000 },
   'enterprise-custom': { name: 'Enterprise Custom Solutions', baseInr: 150000 },
 };

@@ -315,7 +315,7 @@ const PRICING_PLANS: PricingPlan[] = [
     tagline: 'Launch Online Fast',
     description:
       'Clean, responsive business website ideal for startups, portfolios, clinics, and local brands.',
-    baseInr: 7000,
+    baseInr: 6999,
     priceSuffix: '+ GST',
     supportBadge: '2 Months Support',
     timeline: '5–7 Days',
@@ -343,7 +343,7 @@ const PRICING_PLANS: PricingPlan[] = [
     tagline: 'Sell Online 24/7',
     description:
       'Sub-second online storefront with product catalog, secure payment gateway, and order management.',
-    baseInr: 15000,
+    baseInr: 14999,
     priceSuffix: '+ GST',
     supportBadge: '4 Months Support',
     popular: true,
@@ -372,7 +372,7 @@ const PRICING_PLANS: PricingPlan[] = [
     tagline: 'Power Operations',
     description:
       'Full-stack custom web software engineered for dashboards, bookings, CRMs, and team workflows.',
-    baseInr: 25000,
+    baseInr: 30000,
     priceSuffix: '+ GST',
     supportBadge: 'Full-Stack Portal',
     timeline: '2–4 Weeks',
