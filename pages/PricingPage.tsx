@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Check,
@@ -7,6 +7,7 @@ import {
   Calendar,
   MessageSquare,
   Globe,
+  ChevronDown,
   ShieldCheck,
   Sparkles,
   Clock,
@@ -288,6 +289,88 @@ const FAQS = [
   },
 ];
 
+interface CurrencyGlobeMenuProps {
+  selectedCurrency: CurrencyCode;
+  onChange: (code: CurrencyCode) => void;
+}
+
+const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({ selectedCurrency, onChange }) => {
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const current = CURRENCIES[selectedCurrency];
+
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
+
+  return (
+    <div ref={menuRef} className="relative inline-block text-left">
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label="Change currency"
+        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#F8F7F4] dark:bg-[#111827] border border-slate-200 dark:border-slate-700 hover:border-[#1D4ED8] dark:hover:border-blue-500 text-sm font-semibold text-slate-800 dark:text-slate-100 shadow-sm transition-all"
+      >
+        <Globe size={16} className="text-[#1D4ED8] dark:text-blue-400" />
+        <span>{current.code}</span>
+        <ChevronDown
+          size={14}
+          className={`text-slate-400 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+        />
+      </button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: 6, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.97 }}
+            transition={{ duration: 0.14 }}
+            role="listbox"
+            className="absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-xl py-1.5 z-40"
+          >
+            {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
+              const cfg = CURRENCIES[code];
+              const isActive = code === selectedCurrency;
+              return (
+                <button
+                  key={code}
+                  type="button"
+                  role="option"
+                  aria-selected={isActive}
+                  onClick={() => {
+                    onChange(code);
+                    setOpen(false);
+                  }}
+                  className={`w-full flex items-center justify-between px-3.5 py-2 text-xs sm:text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400 font-semibold'
+                      : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <span className="flex items-center gap-2">
+                    <span>{cfg.flag}</span>
+                    <span>{cfg.label}</span>
+                  </span>
+                  {isActive && <Check size={14} className="shrink-0" />}
+                </button>
+              );
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
 const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
   const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>('INR');
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
@@ -348,26 +431,10 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                 <span>Back to All Plans</span>
               </button>
 
-              <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-                {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
-                  const cfg = CURRENCIES[code];
-                  const active = selectedCurrency === code;
-                  return (
-                    <button
-                      key={code}
-                      type="button"
-                      onClick={() => setSelectedCurrency(code)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                        active
-                          ? 'bg-[#1D4ED8] text-white shadow-sm'
-                          : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {cfg.flag} {cfg.code}
-                    </button>
-                  );
-                })}
-              </div>
+              <CurrencyGlobeMenu
+                selectedCurrency={selectedCurrency}
+                onChange={setSelectedCurrency}
+              />
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -555,43 +622,12 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                 From fast static websites to full e-commerce stores, custom web applications, mobile apps, and enterprise software systems.
               </p>
 
-              {/* Currency / Region Switcher */}
-              <div className="mt-9 flex flex-col items-center gap-3">
-                <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-[#F8F7F4] dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-sm">
-                  <span className="hidden sm:inline-flex items-center gap-1.5 px-3 text-xs font-mono text-slate-400">
-                    <Globe size={13} />
-                    Region:
-                  </span>
-                  {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
-                    const cfg = CURRENCIES[code];
-                    const isActive = selectedCurrency === code;
-                    return (
-                      <button
-                        key={code}
-                        type="button"
-                        onClick={() => setSelectedCurrency(code)}
-                        className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
-                          isActive
-                            ? 'bg-[#1D4ED8] text-white shadow-sm'
-                            : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white'
-                        }`}
-                      >
-                        {cfg.flag} {cfg.label}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {currency.isInternational ? (
-                  <p className="inline-flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 px-3.5 py-1.5 rounded-full">
-                    <Globe size={13} className="text-[#1D4ED8] dark:text-blue-400" />
-                    Showing prices in <strong>{currency.code}</strong> for {currency.region} clients.
-                  </p>
-                ) : (
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Indian pricing shown in INR (<strong>+ GST</strong>). Switch region above to view prices in USD, AED, or AUD.
-                  </p>
-                )}
+              {/* Compact Globe Currency Switcher */}
+              <div className="mt-8 flex justify-center">
+                <CurrencyGlobeMenu
+                  selectedCurrency={selectedCurrency}
+                  onChange={setSelectedCurrency}
+                />
               </div>
             </section>
 
