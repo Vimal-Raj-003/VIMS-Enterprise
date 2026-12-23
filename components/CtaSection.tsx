@@ -20,7 +20,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({ onOpenBooking }) => {
           </h2>
 
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
-            Speak directly with CEO Gowtham Raj M and the VIMS Enterprise engineering team to map your Voice AI, Website, Automation, HMS, or Academy roadmap.
+            Speak directly with Founder &amp; CEO Gowthamraj Mahadevan and the VIMS Enterprise engineering team to map your Voice AI, Website, Automation, HMS, or Academy roadmap.
           </p>
 
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400 pt-1">

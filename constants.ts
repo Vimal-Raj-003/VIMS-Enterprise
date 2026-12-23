@@ -15,7 +15,7 @@ export const GROUP_PLATFORMS = {
 
 export const COMPANY_CONTACT = {
   companyName: 'VIMS Enterprise',
-  ceoName: 'Gowtham Raj M',
+  ceoName: 'Gowthamraj Mahadevan',
   pmName: 'GuruPrasath S',
   email: 'gowtham@vimsenterprise.com',
   phone: '9789692447',
@@ -189,24 +189,70 @@ export const VERIFIED_CLIENTS = [
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'gowtham',
-    name: 'Gowtham Raj M',
-    role: 'Chief Executive Officer (CEO)',
-    badge: 'CEO · 15+ Yrs Experience',
+    name: 'Gowthamraj Mahadevan',
+    role: 'Founder & CEO of VIMS Enterprise',
+    badge: 'Founder & CEO',
+    headline:
+      'Technology Entrepreneur | Automotive Professional | Business Strategist | LinkedIn Content Creator | Podcaster',
     imageUrl: '/images/brand/gowtham-ceo.webp',
     shortBio:
-      '15+ years across APTIV, KPIT & Danlaw steering automotive systems engineering, Agile governance, and B2B growth.',
+      'Technology entrepreneur, automotive professional, and business strategist leading AI-powered business solutions, enterprise software, and digital transformation.',
     description:
-      'As Chief Executive Officer of VIMS Enterprise, Gowtham Raj brings over 15 years of mission-critical automotive and industrial systems leadership across APTIV, KPIT, and Danlaw. A veteran Agile Scrum Master and Technical Leader spanning ADAS, V2X, IVI, and ISO-26262 safety compliance, he ensures every VIMS engagement runs with industrial rigor and measurable ROI.',
-    expertise: [
-      'Executive B2B Strategy & Governance',
-      'Automotive Systems (ADAS · V2X · IVI)',
-      'ISO-26262 Functional Safety & V&V',
-      'Agile Scrum & Enterprise Delivery',
-      'OEM & Tier-1 Partnership Architecture',
+      'Gowthamraj Mahadevan is the Founder and CEO of VIMS Enterprise, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
+    bioParagraphs: [
+      'Gowthamraj Mahadevan is the Founder and CEO of VIMS Enterprise, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
+      'With a professional background in automotive engineering and technology, Gowthamraj brings together engineering expertise, business strategy and entrepreneurial thinking to develop innovative solutions for modern businesses.',
+      'At VIMS Enterprise, he leads business strategy, product innovation, business development, strategic partnerships and technology initiatives. His focus is on helping businesses leverage Artificial Intelligence (AI), software solutions and automation to improve operational efficiency, strengthen their digital presence and create new growth opportunities.',
+      'Beyond entrepreneurship, Gowthamraj is an active LinkedIn content creator, working professional and podcast host. He enjoys connecting with entrepreneurs, business leaders, technology professionals and industry experts to exchange ideas, explore opportunities and share knowledge.',
+      'Through his podcast journey, he aims to document real-world business stories, leadership experiences, entrepreneurial journeys and industry insights, creating a platform for meaningful conversations and knowledge sharing.',
     ],
-    experience:
-      '15+ years leading cross-functional automotive engineering, validation, and digital transformation programs with Tier-1 leaders including APTIV, Danlaw, and KPIT.',
+    expertise: [
+      'Artificial Intelligence & AI Automation',
+      'Enterprise Software Development',
+      'Business Strategy & Development',
+      'Digital Transformation',
+      'Automotive & Engineering Technology',
+      'Content Creation & Podcasting',
+    ],
+    focusAreas: [
+      {
+        title: 'Artificial Intelligence & AI Automation',
+        description:
+          'Exploring AI-powered solutions, intelligent agents and business process automation.',
+      },
+      {
+        title: 'Enterprise Software Development',
+        description:
+          'Building scalable software applications, SaaS platforms and digital ecosystems.',
+      },
+      {
+        title: 'Business Strategy & Development',
+        description:
+          'Identifying opportunities, developing strategic partnerships and driving business growth.',
+      },
+      {
+        title: 'Digital Transformation',
+        description:
+          'Helping businesses adopt modern technologies and improve their digital operations.',
+      },
+      {
+        title: 'Automotive & Engineering Technology',
+        description:
+          'Applying engineering knowledge and systems thinking to solve complex technical challenges.',
+      },
+      {
+        title: 'Content Creation & Podcasting',
+        description:
+          'Sharing professional insights, connecting with industry leaders and documenting inspiring journeys.',
+      },
+    ],
+    experience: '',
+    vision:
+      'To connect people, technology and business opportunities while building innovative solutions that create meaningful impact for businesses and professionals.',
     email: 'gowtham@vimsenterprise.com',
+    phone: '+91 97896 92447',
+    whatsappUrl:
+      'https://wa.me/919789692447?text=Hi%20Gowthamraj%2C%20I%20visited%20vimsenterprise.com%20and%20would%20like%20to%20connect.',
     linkedin: 'https://linkedin.com/in/gowthamraj-m',
   },
   {
@@ -284,12 +330,12 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
   [Page.About]: {
     title: 'About VIMS Enterprise — Leadership, Story & Summit Recognition',
     description:
-      'Meet CEO Gowtham Raj M, Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
+      'Meet Founder & CEO Gowthamraj Mahadevan, Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
   },
   [Page.Pricing]: {
     title: 'Pricing & Packages | VIMS Enterprise',
     description:
-      'Transparent pricing for Static Websites, E-Commerce Stores, Web Applications, Website + Mobile Apps, and Enterprise Custom solutions in INR, USD, AED & AUD.',
+      'Transparent pricing for Websites, E-Commerce Stores, SAAS, SAAS + Mobile Apps, and Enterprise Custom solutions in INR, USD, AED & AUD.',
   },
   [Page.Contact]: {
     title: 'Contact VIMS Enterprise — Book a Strategy Call',

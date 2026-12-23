@@ -42,7 +42,7 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
   }
   if (/(award|social eagle|summit|ceo|gowtham|guru|team|about|who)/i.test(q)) {
     sections.push(
-      'VIMS Enterprise is led by **Gowtham Raj M (CEO · 15+ yrs automotive/enterprise engineering)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
+      'VIMS Enterprise is led by **Gowthamraj Mahadevan (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
     );
     suggestedPage = { label: 'About Leadership & Summit', page: Page.About };
   }

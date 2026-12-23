@@ -68,7 +68,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                 Send a Project or Training Brief
               </h2>
               <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Routed directly to CEO Gowtham Raj M and the VIMS Enterprise delivery desk.
+                Routed directly to Founder &amp; CEO Gowthamraj Mahadevan and the VIMS Enterprise delivery desk.
               </p>
             </div>
 
@@ -79,7 +79,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                   <span className="font-bold text-base">Brief Logged Successfully</span>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Thank you! CEO Gowtham Raj M and the VIMS Enterprise engineering team will respond within one business day.
+                  Thank you! Founder &amp; CEO Gowthamraj Mahadevan and the VIMS Enterprise engineering team will respond within one business day.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <button
@@ -218,13 +218,13 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
               <div className="flex items-center gap-3.5">
                 <img
                   src="/images/brand/gowtham-ceo.webp"
-                  alt="Gowtham Raj M — Chief Executive Officer"
+                  alt="Gowthamraj Mahadevan — Founder & CEO"
                   className="w-14 h-14 rounded-2xl object-cover object-top"
                 />
                 <div>
-                  <div className="text-lg font-display font-bold text-slate-900 dark:text-white">Gowtham Raj M</div>
+                  <div className="text-lg font-display font-bold text-slate-900 dark:text-white">Gowthamraj Mahadevan</div>
                   <div className="text-xs font-mono text-[#1D4ED8] dark:text-blue-400 font-semibold">
-                    Chief Executive Officer (CEO) &middot; Direct Desk
+                    Founder &amp; CEO &middot; Direct Desk
                   </div>
                 </div>
               </div>

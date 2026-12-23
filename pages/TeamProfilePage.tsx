@@ -1,5 +1,5 @@
 import React from 'react';
-import { Linkedin, Mail, ArrowLeft, Calendar, CheckCircle2, MessageSquare, Phone } from 'lucide-react';
+import { Linkedin, Mail, ArrowLeft, Calendar, CheckCircle2, MessageSquare, Phone, Compass } from 'lucide-react';
 import { TEAM_MEMBERS } from '../constants';
 
 interface TeamProfilePageProps {
@@ -10,6 +10,9 @@ interface TeamProfilePageProps {
 
 const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onOpenBooking }) => {
   const member = TEAM_MEMBERS.find((m) => m.id === memberId) || TEAM_MEMBERS[0];
+  const headlineTags = member.headline
+    ? member.headline.split('|').map((item) => item.trim()).filter(Boolean)
+    : [];
 
   return (
     <div className="bg-white dark:bg-[#0B0F19] min-h-screen pt-12 pb-20 px-4 sm:px-6 lg:px-8">
@@ -23,8 +26,8 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
           <span>Back to About &amp; Leadership</span>
         </button>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-4 space-y-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
             <img
               src={member.imageUrl}
               alt={member.name}
@@ -37,7 +40,7 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
               <h1 className="text-2xl font-display font-bold text-slate-900 dark:text-white mt-0.5">
                 {member.name}
               </h1>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">{member.role}</p>
+              <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">{member.role}</p>
             </div>
 
             <div className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
@@ -84,7 +87,7 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
             <button
               type="button"
               onClick={() => onOpenBooking(`Consultation with ${member.name}`)}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold transition-all"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold transition-all shadow-sm"
             >
               <Calendar size={14} />
               <span>Schedule Call with {member.name.split(' ')[0]}</span>
@@ -92,36 +95,107 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
           </div>
 
           <div className="lg:col-span-8 space-y-10">
-            <div className="space-y-3">
-              <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white">Executive Overview</h2>
-              <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">{member.description}</p>
-            </div>
-
-            <hr className="border-slate-200 dark:border-slate-800" />
-
-            <div className="space-y-3">
-              <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">Track Record &amp; Impact</h3>
-              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                {member.experience}
-              </p>
-            </div>
-
-            <hr className="border-slate-200 dark:border-slate-800" />
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">Areas of Focus</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {member.expertise.map((skill) => (
-                  <div
-                    key={skill}
-                    className="flex items-center gap-2.5 py-2 border-b border-slate-100 dark:border-slate-800 text-sm font-medium text-slate-800 dark:text-slate-200"
+            {headlineTags.length > 0 ? (
+              <div className="flex flex-wrap gap-2">
+                {headlineTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F8F7F4] dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80"
                   >
-                    <CheckCircle2 size={15} className="text-[#0F766E] dark:text-teal-400 shrink-0" />
-                    <span>{skill}</span>
-                  </div>
+                    {tag}
+                  </span>
                 ))}
               </div>
+            ) : null}
+
+            <div className="space-y-4">
+              <h2 className="text-xl font-display font-bold text-slate-900 dark:text-white">Executive Overview</h2>
+              {member.bioParagraphs && member.bioParagraphs.length > 0 ? (
+                <div className="space-y-4">
+                  {member.bioParagraphs.map((para, idx) => (
+                    <p
+                      key={idx}
+                      className={
+                        idx === 0
+                          ? 'text-base sm:text-[17px] font-medium text-slate-800 dark:text-slate-100 leading-relaxed'
+                          : 'text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed'
+                      }
+                    >
+                      {para}
+                    </p>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">{member.description}</p>
+              )}
             </div>
+
+            {member.experience ? (
+              <>
+                <hr className="border-slate-200 dark:border-slate-800" />
+                <div className="space-y-3">
+                  <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">
+                    Track Record &amp; Impact
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {member.experience}
+                  </p>
+                </div>
+              </>
+            ) : null}
+
+            <hr className="border-slate-200 dark:border-slate-800" />
+
+            <div className="space-y-5">
+              <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">Areas of Focus</h3>
+              {member.focusAreas && member.focusAreas.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {member.focusAreas.map((area) => (
+                    <div
+                      key={area.title}
+                      className="rounded-2xl bg-[#F8F7F4] dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-5 space-y-2"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <CheckCircle2 size={16} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-0.5" />
+                        <h4 className="text-sm font-display font-bold text-slate-900 dark:text-white leading-snug">
+                          {area.title}
+                        </h4>
+                      </div>
+                      <p className="text-xs sm:text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed pl-6">
+                        {area.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {member.expertise.map((skill) => (
+                    <div
+                      key={skill}
+                      className="flex items-center gap-2.5 py-2 border-b border-slate-100 dark:border-slate-800 text-sm font-medium text-slate-800 dark:text-slate-200"
+                    >
+                      <CheckCircle2 size={15} className="text-[#0F766E] dark:text-teal-400 shrink-0" />
+                      <span>{skill}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {member.vision ? (
+              <>
+                <hr className="border-slate-200 dark:border-slate-800" />
+                <div className="rounded-2xl border-l-4 border-[#1D4ED8] bg-blue-50/50 dark:bg-blue-500/5 py-6 px-6 sm:px-7 space-y-2.5">
+                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                    <Compass size={14} />
+                    <span>Vision</span>
+                  </div>
+                  <p className="text-base sm:text-lg font-display font-semibold text-slate-900 dark:text-white leading-relaxed">
+                    &ldquo;{member.vision}&rdquo;
+                  </p>
+                </div>
+              </>
+            ) : null}
           </div>
         </div>
       </div>

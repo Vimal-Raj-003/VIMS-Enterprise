@@ -426,7 +426,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
               <div className="pt-2 space-y-2.5 text-sm border-l-2 border-[#1D4ED8] pl-5">
                 <p className="font-bold text-slate-900 dark:text-white text-base">
-                  VIMS Enterprise &mdash; Attention: Gowtham Raj M (CEO &amp; Privacy Officer)
+                  VIMS Enterprise &mdash; Attention: Gowthamraj Mahadevan (Founder, CEO &amp; Privacy Officer)
                 </p>
                 <p className="text-slate-600 dark:text-slate-400">
                   MSME: {COMPANY_CONTACT.udyam} &middot; GSTIN: {COMPANY_CONTACT.gstin} &middot; Tamil Nadu, India

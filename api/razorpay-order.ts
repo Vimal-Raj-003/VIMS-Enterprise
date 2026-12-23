@@ -2,11 +2,10 @@
 // Reads RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET strictly from server env vars.
 
 const PLAN_BASE_INR: Record<string, { name: string; baseInr: number }> = {
-  'static-website': { name: 'Basic Website', baseInr: 6999 },
+  'static-website': { name: 'Website', baseInr: 6999 },
   ecommerce: { name: 'E-Commerce Website', baseInr: 14999 },
-  'web-application': { name: 'Web Application', baseInr: 30000 },
-  'website-plus-app': { name: 'Website + App', baseInr: 49999 },
-  'enterprise-custom': { name: 'Enterprise Custom Solutions', baseInr: 150000 },
+  'web-application': { name: 'SAAS', baseInr: 30000 },
+  'website-plus-app': { name: 'SAAS + App', baseInr: 49999 },
 };
 
 const ADVANCE_RATIO = 0.4; // 40% initial kickoff payment

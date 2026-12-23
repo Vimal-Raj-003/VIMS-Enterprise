@@ -298,6 +298,7 @@ interface PricingPlan {
   tagline: string;
   description: string;
   baseInr: number;
+  isCustomQuote?: boolean;
   priceSuffix: string;
   supportBadge?: string;
   popular?: boolean;
@@ -311,7 +312,7 @@ interface PricingPlan {
 const PRICING_PLANS: PricingPlan[] = [
   {
     id: 'static-website',
-    name: 'Basic Website',
+    name: 'Website',
     tagline: 'Launch Online Fast',
     description:
       'Clean, responsive business website ideal for startups, portfolios, clinics, and local brands.',
@@ -319,7 +320,7 @@ const PRICING_PLANS: PricingPlan[] = [
     priceSuffix: '+ GST',
     supportBadge: '2 Months Support',
     timeline: '5–7 Days',
-    ctaLabel: 'Select Basic Plan',
+    ctaLabel: 'Select Website Plan',
     bestFor: 'Startups, portfolios, local service businesses & consultants',
     features: [
       'Up to 5 Custom Designed Pages',
@@ -368,7 +369,7 @@ const PRICING_PLANS: PricingPlan[] = [
   },
   {
     id: 'web-application',
-    name: 'Web Application',
+    name: 'SAAS',
     tagline: 'Power Operations',
     description:
       'Full-stack custom web software engineered for dashboards, bookings, CRMs, and team workflows.',
@@ -376,7 +377,7 @@ const PRICING_PLANS: PricingPlan[] = [
     priceSuffix: '+ GST',
     supportBadge: 'Full-Stack Portal',
     timeline: '2–4 Weeks',
-    ctaLabel: 'Select Web App Plan',
+    ctaLabel: 'Select SAAS Plan',
     bestFor: 'Growing companies, SaaS MVPs, agencies & internal operations teams',
     features: [
       'Custom React / TypeScript Architecture',
@@ -396,18 +397,18 @@ const PRICING_PLANS: PricingPlan[] = [
   },
   {
     id: 'website-plus-app',
-    name: 'Website + App',
+    name: 'SAAS + App',
     tagline: 'Web & Mobile Unified',
     description:
-      'Complete brand ecosystem pairing a high-converting website with dedicated Android & iOS mobile apps.',
+      'Complete brand ecosystem pairing a high-converting SAAS platform with dedicated Android & iOS mobile apps.',
     baseInr: 49999,
     priceSuffix: '+ GST',
-    supportBadge: 'Web + Mobile Bundle',
+    supportBadge: 'SAAS + Mobile Bundle',
     timeline: '4–6 Weeks',
-    ctaLabel: 'Select Website + App',
+    ctaLabel: 'Select SAAS + App',
     bestFor: 'E-commerce brands, delivery platforms, academies & booking networks',
     features: [
-      'Custom Website + Android & iOS App',
+      'Custom SAAS + Android & iOS App',
       'Single Unified Backend & Admin Console',
       'Payment Gateway & Wallet Integration',
       'Push Notifications & Real-Time Sync',
@@ -428,11 +429,12 @@ const PRICING_PLANS: PricingPlan[] = [
     tagline: 'Scale Without Limits',
     description:
       'Bespoke multi-tenant enterprise software, AI automation suites, Voice AI, and custom ERP platforms.',
-    baseInr: 150000,
-    priceSuffix: '+ GST',
+    baseInr: 0,
+    isCustomQuote: true,
+    priceSuffix: '',
     supportBadge: 'Dedicated Team',
     timeline: '6–12 Weeks',
-    ctaLabel: 'Select Enterprise Plan',
+    ctaLabel: 'Get a Quote',
     bestFor: 'Enterprises, hospitals, large multi-branch businesses & funded startups',
     features: [
       'Scalable Multi-Tenant Cloud Architecture',
@@ -489,8 +491,8 @@ const FAQS = [
     a: 'Yes. We support multi-currency invoicing and secure international payments in USD, AED, and AUD for global clients across the US, UAE, Australia, and beyond.',
   },
   {
-    q: 'What does Free Support cover on Basic & E-Commerce plans?',
-    a: 'We cover bug fixes, minor text/image updates, SSL/deployment assistance, and technical troubleshooting free for 2 months on Basic Website plans and 4 months on E-Commerce Website plans after launch.',
+    q: 'What does Free Support cover on Website & E-Commerce plans?',
+    a: 'We cover bug fixes, minor text/image updates, SSL/deployment assistance, and technical troubleshooting free for 2 months on Website plans and 4 months on E-Commerce Website plans after launch.',
   },
   {
     q: 'Do I own 100% of the source code and domain?',
@@ -676,11 +678,14 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
 
   const selectedPlanPricing = useMemo(() => {
     if (!selectedPlan) return null;
+    if (selectedPlan.isCustomQuote) {
+      return { main: 'Get a Quote', adjustedInr: 0, note: '' };
+    }
     return formatCurrencyPrice(selectedPlan.baseInr, currency);
   }, [selectedPlan, currency]);
 
   const selectedAdvancePricing = useMemo(() => {
-    if (!selectedPlan) return null;
+    if (!selectedPlan || selectedPlan.isCustomQuote) return null;
     return formatCurrencyPrice(Math.round(selectedPlan.baseInr * 0.4), currency);
   }, [selectedPlan, currency]);
 
@@ -805,10 +810,14 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
   };
 
   const buildWhatsAppHref = (plan: PricingPlan) => {
-    const price = formatCurrencyPrice(plan.baseInr, currency);
     const regionLabel = currency.isInternational
       ? `${currency.region} (${currency.code})`
       : 'India (INR)';
+    if (plan.isCustomQuote) {
+      const message = `Hi VIMS Enterprise, I'd like to request a custom quote for *${plan.name}* (${regionLabel}). Please share the next steps and timeline.`;
+      return `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(message)}`;
+    }
+    const price = formatCurrencyPrice(plan.baseInr, currency);
     const message = `Hi VIMS Enterprise, I'm interested in the *${plan.name}* plan (${price.main} ${price.note}) for ${regionLabel}. Please share the next steps and timeline.`;
     return `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(message)}`;
   };
@@ -981,6 +990,75 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                       </a>
                     </div>
                   </div>
+                ) : selectedPlan.isCustomQuote ? (
+                  <div className="rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1D4ED8]/80 shadow-xl shadow-blue-900/5 dark:shadow-blue-900/20 p-6 sm:p-8 space-y-5">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                          Custom Enterprise Scope
+                        </span>
+                        <span className="text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">
+                          {currency.flag} {currency.region}
+                        </span>
+                      </div>
+
+                      <div className="flex items-baseline gap-2.5 flex-wrap">
+                        <span className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
+                          Get a Quote
+                        </span>
+                      </div>
+
+                      <p className="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Tailored architecture, timeline, and milestone pricing based on your integrations, users, and SLA requirements.
+                      </p>
+                    </div>
+
+                    <div className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onOpenBooking(`${selectedPlan.name} — Custom Quote (${currency.code})`)
+                        }
+                        className="w-full py-3.5 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all"
+                      >
+                        <Calendar size={15} />
+                        <span>Schedule Strategy Call</span>
+                        <ArrowRight size={15} />
+                      </button>
+
+                      <a
+                        href={buildWhatsAppHref(selectedPlan)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full py-3 px-4 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
+                      >
+                        <MessageSquare size={15} />
+                        <span>Request Quote on WhatsApp</span>
+                      </a>
+                    </div>
+
+                    <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-slate-800">
+                      <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                        <CreditCard size={12} /> Payment Milestones
+                      </div>
+                      <div className="grid grid-cols-3 gap-2">
+                        {MILESTONE_STEPS.map((m) => (
+                          <div
+                            key={m.step}
+                            className="rounded-xl bg-[#F8F7F4] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-2 text-center"
+                          >
+                            <div className="text-[11px] font-display font-bold text-slate-900 dark:text-white">
+                              {m.title}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <p className="text-[11px] text-center text-slate-400">
+                      Custom SOW &amp; NDA available &middot; 100% source code ownership
+                    </p>
+                  </div>
                 ) : (
                   <div className="rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1D4ED8]/80 shadow-xl shadow-blue-900/5 dark:shadow-blue-900/20 p-6 sm:p-8 space-y-5">
                     <div>
@@ -1152,7 +1230,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
               </h1>
 
               <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-                Websites, E-Commerce, Apps &amp; Custom Solutions.
+                Websites, E-Commerce, SAAS, Apps &amp; Custom Solutions.
               </p>
 
               {/* Compact Globe Currency Switcher — Right Aligned, Opens Upward */}
@@ -1183,11 +1261,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
               </div>
             </section>
 
-            {/* Secondary Row: Website + App & Enterprise Custom (Centered 2-column grid) */}
+            {/* Secondary Row: SAAS + App & Enterprise Custom (Centered 2-column grid) */}
             <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
                 {PRICING_PLANS.slice(3).map((plan) => {
-                  const price = formatCurrencyPrice(plan.baseInr, currency);
+                  const price = plan.isCustomQuote
+                    ? { main: '', note: '' }
+                    : formatCurrencyPrice(plan.baseInr, currency);
                   return (
                     <PricingCard
                       key={plan.id}
@@ -1309,16 +1389,20 @@ const PricingCard: React.FC<PricingCardProps> = ({
 
       {/* Price Block */}
       <div className="mt-6 pb-6 border-b border-slate-200/80 dark:border-slate-800">
-        <div className="flex items-baseline gap-2 flex-wrap">
-          <span className="text-4xl sm:text-[42px] font-display font-bold tracking-tight text-slate-900 dark:text-white">
-            {priceMain}
-          </span>
-          <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-            {priceNote}
-          </span>
-        </div>
+        {priceMain && (
+          <div className="flex items-baseline gap-2 flex-wrap mb-2">
+            <span className="text-4xl sm:text-[42px] font-display font-bold tracking-tight text-slate-900 dark:text-white">
+              {priceMain}
+            </span>
+            {priceNote && (
+              <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                {priceNote}
+              </span>
+            )}
+          </div>
+        )}
 
-        <div className="mt-2 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {plan.supportBadge && (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 dark:bg-teal-500/15 text-[#0F766E] dark:text-teal-400">
               <ShieldCheck size={11} />

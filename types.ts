@@ -23,16 +23,25 @@ export interface ServiceCardProps {
   tag?: string;
 }
 
+export interface FocusArea {
+  title: string;
+  description: string;
+}
+
 export interface TeamMember {
   id: string;
   name: string;
   role: string;
   badge: string;
+  headline?: string;
   imageUrl: string;
   shortBio: string;
   description: string;
+  bioParagraphs?: string[];
   expertise: string[];
+  focusAreas?: FocusArea[];
   experience: string;
+  vision?: string;
   email: string;
   phone?: string;
   whatsappUrl?: string;
