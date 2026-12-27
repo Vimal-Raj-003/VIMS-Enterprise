@@ -645,9 +645,107 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({
   );
 };
 
+const COUNTRY_TO_CURRENCY: Record<string, CurrencyCode> = {
+  IN: 'INR',
+  US: 'USD',
+  AE: 'AED',
+  AU: 'AUD',
+  GB: 'GBP',
+  SG: 'SGD',
+  CA: 'CAD',
+  SA: 'SAR',
+  QA: 'QAR',
+  KW: 'KWD',
+  OM: 'OMR',
+  BH: 'BHD',
+  MY: 'MYR',
+  NZ: 'NZD',
+  CH: 'CHF',
+  JP: 'JPY',
+  HK: 'HKD',
+  ZA: 'ZAR',
+  LK: 'LKR',
+};
+
+const EU_COUNTRY_CODES = new Set([
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR',
+  'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL',
+  'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+]);
+
+const resolveCurrencyFromCountry = (rawCountry: string): CurrencyCode => {
+  const country = rawCountry.trim().toUpperCase();
+  if (COUNTRY_TO_CURRENCY[country]) return COUNTRY_TO_CURRENCY[country];
+  if (EU_COUNTRY_CODES.has(country)) return 'EUR';
+  return country === 'IN' ? 'INR' : 'USD';
+};
+
+const detectCurrencyFromTimezone = (): CurrencyCode => {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta') return 'INR';
+    if (tz === 'Asia/Dubai' || tz === 'Asia/Muscat') return tz === 'Asia/Dubai' ? 'AED' : 'OMR';
+    if (tz.startsWith('Australia/')) return 'AUD';
+    if (tz === 'Europe/London') return 'GBP';
+    if (tz === 'Asia/Singapore') return 'SGD';
+    if (tz === 'Asia/Riyadh') return 'SAR';
+    if (tz === 'Asia/Qatar') return 'QAR';
+    if (tz === 'Asia/Kuwait') return 'KWD';
+    if (tz === 'Asia/Bahrain') return 'BHD';
+    if (tz === 'Asia/Kuala_Lumpur') return 'MYR';
+    if (tz.startsWith('Pacific/Auckland')) return 'NZD';
+    if (tz === 'Europe/Zurich') return 'CHF';
+    if (tz === 'Asia/Tokyo') return 'JPY';
+    if (tz === 'Asia/Hong_Kong') return 'HKD';
+    if (tz === 'Africa/Johannesburg') return 'ZAR';
+    if (tz === 'Asia/Colombo') return 'LKR';
+    if (tz.startsWith('Europe/')) return 'EUR';
+    if (tz.startsWith('America/Toronto') || tz.startsWith('America/Vancouver')) return 'CAD';
+    if (tz.startsWith('America/')) return 'USD';
+  } catch {
+    // Fallback cleanly to INR
+  }
+  return 'INR';
+};
+
 const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
-  const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>('INR');
+  const [selectedCurrency, setSelectedCurrency] = useState<CurrencyCode>(() => {
+    if (typeof window === 'undefined') return 'INR';
+    const params = new URLSearchParams(window.location.search);
+    const qCurrency = (params.get('currency') || '').trim().toUpperCase() as CurrencyCode;
+    if (qCurrency && CURRENCIES[qCurrency]) return qCurrency;
+    const qCountry = params.get('country');
+    if (qCountry) return resolveCurrencyFromCountry(qCountry);
+    return detectCurrencyFromTimezone();
+  });
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    // Allow explicit URL preview override (?country=AE / ?country=AU / ?country=IN / ?currency=AED)
+    if (params.get('country') || params.get('currency')) return;
+
+    let cancelled = false;
+    fetch('/api/geo-currency', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.currency) return;
+        const code = String(data.currency).toUpperCase() as CurrencyCode;
+        if (CURRENCIES[code]) {
+          // On Vercel, trust real IP header when present
+          if (data.source === 'vercel-ip' || data.source === 'query') {
+            setSelectedCurrency(code);
+          }
+        }
+      })
+      .catch(() => {
+        // Keep timezone-detected fallback silently
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   const [customer, setCustomer] = useState({ name: '', phone: '', email: '' });
   const [paying, setPaying] = useState(false);
   const [paymentError, setPaymentError] = useState('');
@@ -839,7 +937,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
             transition={{ duration: 0.24 }}
             className="w-full pt-4 pb-20"
           >
-            {/* Full-Width Top Bar: Back Arrow far top-left + Currency Switcher top-right */}
+            {/* Full-Width Top Bar: Back Arrow far top-left */}
             <div className="w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 mb-6">
               <button
                 type="button"
@@ -850,11 +948,6 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
               >
                 <ArrowLeft size={18} />
               </button>
-
-              <CurrencyGlobeMenu
-                selectedCurrency={selectedCurrency}
-                onChange={setSelectedCurrency}
-              />
             </div>
 
             <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1226,7 +1319,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
             transition={{ duration: 0.2 }}
           >
             {/* Hero Header */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-4 text-center">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8 text-center">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400 border border-blue-200/70 dark:border-blue-500/25 mb-3">
                 <Sparkles size={12} />
                 Pricing
@@ -1239,15 +1332,6 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
               <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
                 Websites, E-Commerce, SAAS, Apps &amp; Custom Solutions.
               </p>
-
-              {/* Compact Globe Currency Switcher — Right Aligned, Opens Upward */}
-              <div className="mt-4 flex justify-end">
-                <CurrencyGlobeMenu
-                  selectedCurrency={selectedCurrency}
-                  onChange={setSelectedCurrency}
-                  placement="up"
-                />
-              </div>
             </section>
 
             {/* Primary Row: First 3 Plans (Static / E-Commerce / Web Application) */}
