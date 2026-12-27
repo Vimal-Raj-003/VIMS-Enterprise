@@ -3,7 +3,7 @@
 
 const PLAN_BASE_INR: Record<string, { name: string; baseInr: number }> = {
   'static-website': { name: 'Website', baseInr: 6999 },
-  ecommerce: { name: 'E-Commerce Website', baseInr: 14999 },
+  ecommerce: { name: 'E-Commerce Website', baseInr: 9999 },
   'web-application': { name: 'SAAS', baseInr: 30000 },
   'website-plus-app': { name: 'SAAS + App', baseInr: 49999 },
 };

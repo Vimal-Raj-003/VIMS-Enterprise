@@ -298,6 +298,7 @@ interface PricingPlan {
   tagline: string;
   description: string;
   baseInr: number;
+  originalBaseInr?: number;
   isCustomQuote?: boolean;
   priceSuffix: string;
   supportBadge?: string;
@@ -344,7 +345,8 @@ const PRICING_PLANS: PricingPlan[] = [
     tagline: 'Sell Online 24/7',
     description:
       'Sub-second online storefront with product catalog, secure payment gateway, and order management.',
-    baseInr: 14999,
+    baseInr: 9999,
+    originalBaseInr: 14999,
     priceSuffix: '+ GST',
     supportBadge: '4 Months Support',
     popular: true,
@@ -1072,6 +1074,11 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                       </div>
 
                       <div className="flex items-baseline gap-2.5 flex-wrap">
+                        {selectedPlan.originalBaseInr && (
+                          <span className="text-xl sm:text-2xl font-display font-semibold text-slate-400 dark:text-slate-500 line-through">
+                            {formatCurrencyPrice(selectedPlan.originalBaseInr, currency).main}
+                          </span>
+                        )}
                         <span className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
                           {selectedPlanPricing.main}
                         </span>
@@ -1248,12 +1255,16 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 {PRICING_PLANS.slice(0, 3).map((plan) => {
                   const price = formatCurrencyPrice(plan.baseInr, currency);
+                  const originalPrice = plan.originalBaseInr
+                    ? formatCurrencyPrice(plan.originalBaseInr, currency).main
+                    : undefined;
                   return (
                     <PricingCard
                       key={plan.id}
                       plan={plan}
                       priceMain={price.main}
                       priceNote={price.note}
+                      originalPriceMain={originalPrice}
                       onSelect={() => handleSelectPlan(plan)}
                     />
                   );
@@ -1349,6 +1360,7 @@ interface PricingCardProps {
   plan: PricingPlan;
   priceMain: string;
   priceNote: string;
+  originalPriceMain?: string;
   onSelect: () => void;
 }
 
@@ -1356,6 +1368,7 @@ const PricingCard: React.FC<PricingCardProps> = ({
   plan,
   priceMain,
   priceNote,
+  originalPriceMain,
   onSelect,
 }) => {
   const isPopular = Boolean(plan.popular);
@@ -1390,7 +1403,12 @@ const PricingCard: React.FC<PricingCardProps> = ({
       {/* Price Block */}
       <div className="mt-6 pb-6 border-b border-slate-200/80 dark:border-slate-800">
         {priceMain && (
-          <div className="flex items-baseline gap-2 flex-wrap mb-2">
+          <div className="flex items-baseline gap-2.5 flex-wrap mb-2">
+            {originalPriceMain && (
+              <span className="text-xl sm:text-2xl font-display font-semibold text-slate-400 dark:text-slate-500 line-through">
+                {originalPriceMain}
+              </span>
+            )}
             <span className="text-4xl sm:text-[42px] font-display font-bold tracking-tight text-slate-900 dark:text-white">
               {priceMain}
             </span>
