@@ -1,5 +1,30 @@
 {
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "clinics.vimsenterprise.com"
+        }
+      ],
+      "destination": "/clinics",
+      "permanent": false
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/clinics",
+      "destination": "/clinics/index.html"
+    },
+    {
+      "source": "/clinics/dental",
+      "destination": "/clinics/dental/index.html"
+    },
+    {
+      "source": "/clinics/med-spa",
+      "destination": "/clinics/med-spa/index.html"
+    },
     {
       "source": "/(.*)",
       "has": [
