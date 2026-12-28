@@ -112,6 +112,8 @@
   transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 .vm-btn:active { transform: scale(0.98); }
+.vm-btn svg { flex-shrink: 0; }
+.vm-wa-icon { color: #25D366; }
 .vm-btn-main { background: #fff; color: #3a1c6b; }
 .vm-btn-main:hover { background: #d8effc; }
 .vm-btn-line { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55); color: #fff; }
@@ -134,7 +136,7 @@
 .vm-link-quiet { font-weight: 500; text-decoration-color: transparent; }
 .vm-link-quiet:hover { text-decoration-color: currentColor; }
 .vm-inline { font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
-.vm-mail { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 1.1rem; text-decoration: underline; text-underline-offset: 0.25em; }
+.vm-mail { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; margin-top: 1.1rem; text-decoration: underline; text-underline-offset: 0.25em; }
 
 .vm button:focus-visible,
 .vm a:focus-visible { outline: 3px solid #38a5e3; outline-offset: 4px; border-radius: 99px; }
@@ -219,25 +221,51 @@
 .vm-logos img { width: auto; height: auto; max-height: 4rem; max-width: 12rem; object-fit: contain; }
 
 /* ---- people ---- */
-.vm-team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 3rem; }
+.vm-team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 3rem; align-items: stretch; }
 .vm-team button {
   display: grid;
-  grid-template-columns: 7rem 1fr auto;
+  grid-template-columns: 6.75rem 1fr auto;
   align-items: center;
-  gap: 1.5rem;
-  padding: 0.75rem 2rem 0.75rem 0.75rem;
-  border-radius: 5rem;
+  gap: 1.35rem;
+  padding: 1.25rem 1.5rem 1.25rem 1.25rem;
+  border-radius: 1.25rem;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 12%, transparent);
   background: var(--paper);
+  box-shadow: 0 8px 24px -14px rgba(20, 20, 70, 0.14);
   text-align: left;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
-.vm-team svg { transition: transform 0.25s; }
+.vm-team button:hover {
+  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
+  box-shadow: 0 12px 28px -12px rgba(20, 20, 70, 0.2);
+}
+.vm-team svg { transition: transform 0.25s; flex-shrink: 0; }
 .vm-team button:hover svg { transform: translateX(5px); }
-.vm-team img { width: 7rem; height: 7rem; border-radius: 99px; object-fit: cover; object-position: 50% 12%; }
-.vm-team span { color: var(--soft); }
-.vm-team strong { display: block; font-size: 1.4rem; line-height: 1.25; font-weight: 650; color: var(--ink); }
-.vm-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
-.vm-photos img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 45%; border-radius: 99rem; }
-.vm-photos figcaption { margin-top: 0.75rem; font-size: 1rem; color: var(--soft); }
+.vm-team img {
+  width: 6.75rem;
+  height: 6.75rem;
+  border-radius: 1rem;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  object-fit: cover;
+  object-position: 50% 14%;
+  display: block;
+}
+.vm-team span { color: var(--soft); display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.vm-team strong { display: block; font-size: 1.35rem; line-height: 1.25; font-weight: 650; color: var(--ink); }
+.vm-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.vm-photos figure { display: flex; flex-direction: column; }
+.vm-photos img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 35%;
+  border-radius: 1.25rem;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  box-shadow: 0 10px 28px -12px rgba(20, 20, 70, 0.18);
+  display: block;
+}
+.vm-photos figcaption { margin-top: 0.75rem; padding-left: 0.15rem; font-size: 0.98rem; font-weight: 500; color: var(--soft); }
 .vm-award { margin-top: 2rem; color: var(--soft); }
 .vm-award button { color: var(--ink); }
 
@@ -342,7 +370,7 @@
 .vm-bits { opacity: calc(var(--live, 1) * 5 - 4); }
 .vm-bits b { padding-top: 0.5rem; position: absolute; transform: translate(-50%, -50%); font-size: 1.25rem; font-weight: 600; }
 
-.vm-team small { display: block; margin-top: 0.4rem; font-size: 1rem; line-height: 1.45; }
+.vm-team small { display: block; margin-top: 0.35rem; font-size: 0.96rem; line-height: 1.45; color: var(--soft); }
 
 /* ---- openings and stories on the other pages ---- */
 .vm-open { padding-top: 4.5rem; }

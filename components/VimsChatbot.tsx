@@ -40,9 +40,9 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
       'VIMS focuses strictly on **Voice AI (Jill-Jill)**, **Custom Web Creation**, **AI Automations**, **MediCore HMS**, and **Academy (Embedded Skills & FDE)**. We do not offer hosting services or NFC cards.'
     );
   }
-  if (/(award|social eagle|summit|ceo|gowtham|guru|team|about|who)/i.test(q)) {
+  if (/(award|social eagle|summit|ceo|gowtham|gautham|guru|team|about|who)/i.test(q)) {
     sections.push(
-      'VIMS is led by **Gowthamraj Mahadevan (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
+      'VIMS is led by **Gautham Raj M (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
     );
     suggestedPage = { label: 'About Leadership & Summit', page: Page.About };
   }

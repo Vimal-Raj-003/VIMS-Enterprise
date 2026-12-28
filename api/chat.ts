@@ -5,13 +5,13 @@ OFFICIAL VIMS ENTERPRISE GROUP KNOWLEDGE BASE:
 - Parent Company: VIMS (Established March 2022, MSME Registered: UDYAM-TN-04-0082183, GSTIN: 33BSRPS0448G1ZH, Tamil Nadu, India, serving global B2B & healthcare teams).
 - Group Ecosystem: VIMS is the parent B2B engineering group powering Jill-Jill (Voice AI: https://www.jilljill.in/) and Embedded Skills (Automotive & MATLAB Academy: https://embskills.vimsenterprise.com/).
 - Verified Leadership Roster:
-  1. Gowthamraj Mahadevan — Founder & CEO of VIMS · Technology entrepreneur, automotive professional, business strategist, LinkedIn content creator & podcaster leading AI-powered business solutions, enterprise software development, intelligent automation, and digital transformation.
+  1. Gautham Raj M — Founder & CEO of VIMS · Technology entrepreneur, automotive professional, business strategist, LinkedIn content creator & podcaster leading AI-powered business solutions, enterprise software development, intelligent automation, and digital transformation.
   2. GuruPrasath S — Project Manager · Leads sprint execution across voice, web, CRM & automation delivery.
 - Verified Recognition & Summit Presence:
   - Honored on stage by Social Eagle at the TN Digital Summit for Digital Presence & Growth.
 - Verified Clients (30+ organizations): Hexuno Technologies, Radent Engineering, Piest Systems, Nangai Pharmacy, Ameer Jewellery, ChipTip, and multi-specialty hospitals.
 - Direct Contact & Booking:
-  - Email: gowtham@vimsenterprise.com
+  - Email: gauthamraj@vimsenterprise.com
   - Direct WhatsApp / Phone: +91 97896 92447
   - 30-Minute Google Meet Discovery Call: https://cal.com/vims-003/vims-enterprise
 
@@ -44,9 +44,9 @@ function buildGroundedReply(userText: string): string {
     );
   }
 
-  if (/(award|social eagle|summit|ceo|gowtham|guru|team|about|who)/i.test(q)) {
+  if (/(award|social eagle|summit|ceo|gowtham|gautham|guru|team|about|who)/i.test(q)) {
     sections.push(
-      '**VIMS** is led by **Gowthamraj Mahadevan (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
+      '**VIMS** is led by **Gautham Raj M (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
     );
   }
 

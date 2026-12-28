@@ -15,9 +15,9 @@ export const GROUP_PLATFORMS = {
 
 export const COMPANY_CONTACT = {
   companyName: 'VIMS',
-  ceoName: 'Gowthamraj Mahadevan',
+  ceoName: 'Gautham Raj M',
   pmName: 'GuruPrasath S',
-  email: 'gowtham@vimsenterprise.com',
+  email: 'gauthamraj@vimsenterprise.com',
   phone: '9789692447',
   phoneFormatted: '+91 97896 92447',
   whatsappUrl:
@@ -204,21 +204,21 @@ export const CLIENT_FEEDBACK = [
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'gowtham',
-    name: 'Gowthamraj Mahadevan',
+    name: 'Gautham Raj M',
     role: 'Founder & CEO of VIMS',
     badge: 'Founder & CEO',
     headline:
       'Technology Entrepreneur | Automotive Professional | Business Strategist | LinkedIn Content Creator | Podcaster',
     imageUrl: '/images/brand/gowtham-ceo.webp',
     shortBio:
-      'Technology entrepreneur, automotive professional, and business strategist leading AI-powered business solutions, enterprise software, and digital transformation.',
+      'Leads AI-powered business solutions, enterprise software, and digital transformation across healthcare, automotive, and commerce.',
     description:
-      'Gowthamraj Mahadevan is the Founder and CEO of VIMS, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
+      'Gautham Raj M is the Founder and CEO of VIMS, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
     bioParagraphs: [
-      'Gowthamraj Mahadevan is the Founder and CEO of VIMS, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
-      'With a professional background in automotive engineering and technology, Gowthamraj brings together engineering expertise, business strategy and entrepreneurial thinking to develop innovative solutions for modern businesses.',
+      'Gautham Raj M is the Founder and CEO of VIMS, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
+      'With a professional background in automotive engineering and technology, Gautham Raj M brings together engineering expertise, business strategy and entrepreneurial thinking to develop innovative solutions for modern businesses.',
       'At VIMS, he leads business strategy, product innovation, business development, strategic partnerships and technology initiatives. His focus is on helping businesses leverage Artificial Intelligence (AI), software solutions and automation to improve operational efficiency, strengthen their digital presence and create new growth opportunities.',
-      'Beyond entrepreneurship, Gowthamraj is an active LinkedIn content creator, working professional and podcast host. He enjoys connecting with entrepreneurs, business leaders, technology professionals and industry experts to exchange ideas, explore opportunities and share knowledge.',
+      'Beyond entrepreneurship, Gautham Raj M is an active LinkedIn content creator, working professional and podcast host. He enjoys connecting with entrepreneurs, business leaders, technology professionals and industry experts to exchange ideas, explore opportunities and share knowledge.',
       'Through his podcast journey, he aims to document real-world business stories, leadership experiences, entrepreneurial journeys and industry insights, creating a platform for meaningful conversations and knowledge sharing.',
     ],
     expertise: [
@@ -264,10 +264,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     experience: '',
     vision:
       'To connect people, technology and business opportunities while building innovative solutions that create meaningful impact for businesses and professionals.',
-    email: 'gowtham@vimsenterprise.com',
+    email: 'gauthamraj@vimsenterprise.com',
     phone: '+91 97896 92447',
     whatsappUrl:
-      'https://wa.me/919789692447?text=Hi%20Gowthamraj%2C%20I%20visited%20vimsenterprise.com%20and%20would%20like%20to%20connect.',
+      'https://wa.me/919789692447?text=Hi%20Gautham%20Raj%2C%20I%20visited%20vimsenterprise.com%20and%20would%20like%20to%20connect.',
     linkedin: 'https://linkedin.com/in/gowthamraj-m',
   },
   {
@@ -345,7 +345,7 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
   [Page.About]: {
     title: 'About VIMS — Leadership, Story & Summit Recognition',
     description:
-      'Meet Founder & CEO Gowthamraj Mahadevan, Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
+      'Meet Founder & CEO Gautham Raj M, Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
   },
   [Page.Pricing]: {
     title: 'Pricing & Packages | VIMS',
@@ -355,7 +355,7 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
   [Page.Contact]: {
     title: 'Contact VIMS — Book a Strategy Call',
     description:
-      'Schedule a 30-minute discovery call or message VIMS directly on WhatsApp (+91 97896 92447) or at gowtham@vimsenterprise.com.',
+      'Schedule a 30-minute discovery call or message VIMS directly on WhatsApp (+91 97896 92447) or at gauthamraj@vimsenterprise.com.',
   },
   [Page.TeamProfile]: {
     title: 'Executive Leadership Profile | VIMS',
