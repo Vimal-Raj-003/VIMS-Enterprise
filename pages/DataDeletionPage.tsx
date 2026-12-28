@@ -9,14 +9,14 @@ interface DataDeletionPageProps {
 
 const DataDeletionPage: React.FC<DataDeletionPageProps> = ({ onNavigate }) => {
   return (
-    <div className="bg-white dark:bg-[#0B0F19]">
+    <div className="bg-white dark:bg-[#130926]">
       {/* Clean Open Header */}
-      <header className="bg-[#F8F7F4] dark:bg-[#0F1420] border-b border-slate-200/80 dark:border-slate-800 py-14 md:py-20 px-4 sm:px-6 lg:px-8">
+      <header className="bg-[#F3EFF9] dark:bg-[#1B0D33] border-b border-slate-200/80 dark:border-slate-800 py-14 md:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+            <span className="inline-flex items-center gap-2 text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
               <Trash2 size={15} />
-              <span>VIMS Enterprise &middot; User Data Deletion</span>
+              <span>VIMS &middot; User Data Deletion</span>
             </span>
             <div className="flex items-center gap-6 text-xs font-semibold">
               {onNavigate ? (
@@ -24,14 +24,14 @@ const DataDeletionPage: React.FC<DataDeletionPageProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => onNavigate(Page.PrivacyPolicy)}
-                    className="text-slate-600 dark:text-slate-300 hover:text-[#1D4ED8]"
+                    className="text-slate-600 dark:text-slate-300 hover:text-[#5B2F98]"
                   >
                     Privacy Policy
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate(Page.Home)}
-                    className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-[#1D4ED8]"
+                    className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-[#5B2F98]"
                   >
                     <ArrowLeft size={14} />
                     <span>Back to Home</span>
@@ -45,10 +45,10 @@ const DataDeletionPage: React.FC<DataDeletionPageProps> = ({ onNavigate }) => {
             Personal Data Deletion Instructions
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-            Clear step-by-step instructions to request removal of your personal information held by VIMS Enterprise across Meta/Facebook Lead Ads enquiries, website forms, WhatsApp Business chats, and AI voice logs.
+            Clear step-by-step instructions to request removal of your personal information held by VIMS across Meta/Facebook Lead Ads enquiries, website forms, WhatsApp Business chats, and AI voice logs.
           </p>
 
-          <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-x-8 gap-y-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap gap-x-8 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
             <span>
               Last Updated: <strong className="text-slate-900 dark:text-white">November 25, 2026</strong>
             </span>
@@ -57,7 +57,7 @@ const DataDeletionPage: React.FC<DataDeletionPageProps> = ({ onNavigate }) => {
             </span>
             <a
               href={`mailto:${COMPANY_CONTACT.email}?subject=Personal%20Data%20Deletion%20Request`}
-              className="text-[#1D4ED8] dark:text-blue-400 hover:underline font-semibold"
+              className="text-[#5B2F98] dark:text-violet-300 hover:underline font-semibold"
             >
               {COMPANY_CONTACT.email}
             </a>
@@ -68,18 +68,18 @@ const DataDeletionPage: React.FC<DataDeletionPageProps> = ({ onNavigate }) => {
       {/* Open Editorial Body */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20 space-y-12 text-slate-700 dark:text-slate-300 leading-relaxed">
         <section className="space-y-4">
-          <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">STEP 01 &ndash; 03</div>
+          <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">STEP 01 &ndash; 03</div>
           <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
             How to Request Permanent Data Deletion
           </h2>
           <ol className="space-y-4 pt-2">
             <li className="flex items-start gap-3">
-              <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-blue-400 pt-1">01.</span>
+              <span className="text-xs font-bold text-[#5B2F98] dark:text-violet-300 pt-1">01.</span>
               <div>
                 <strong className="text-slate-900 dark:text-white">Send an Email Request:</strong> Email{' '}
                 <a
                   href={`mailto:${COMPANY_CONTACT.email}?subject=Personal%20Data%20Deletion%20Request`}
-                  className="text-[#1D4ED8] dark:text-blue-400 underline font-semibold"
+                  className="text-[#5B2F98] dark:text-violet-300 underline font-semibold"
                 >
                   {COMPANY_CONTACT.email}
                 </a>{' '}
@@ -87,13 +87,13 @@ const DataDeletionPage: React.FC<DataDeletionPageProps> = ({ onNavigate }) => {
               </div>
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-blue-400 pt-1">02.</span>
+              <span className="text-xs font-bold text-[#5B2F98] dark:text-violet-300 pt-1">02.</span>
               <div>
                 <strong className="text-slate-900 dark:text-white">Specify Your Identifiers:</strong> Mention the email address and/or mobile/WhatsApp phone number (with country code) you used on our website, Facebook/Instagram Lead Ad form, WhatsApp chat, or Jill-Jill Voice call.
               </div>
             </li>
             <li className="flex items-start gap-3">
-              <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-blue-400 pt-1">03.</span>
+              <span className="text-xs font-bold text-[#5B2F98] dark:text-violet-300 pt-1">03.</span>
               <div>
                 <strong className="text-slate-900 dark:text-white">Verification &amp; Confirmation:</strong> To protect against unauthorized removal, we verify email/phone ownership (never asking for passwords or OTPs) and confirm deletion across CRM, WhatsApp, and enquiry records within 7 business days.
               </div>
@@ -115,7 +115,7 @@ const DataDeletionPage: React.FC<DataDeletionPageProps> = ({ onNavigate }) => {
               'AI voice agent call transcripts & metadata associated with your phone number.',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2.5">
-                <CheckCircle2 size={16} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-1" />
+                <CheckCircle2 size={16} className="text-[#1F6FAE] dark:text-sky-400 shrink-0 mt-1" />
                 <span>{item}</span>
               </li>
             ))}
@@ -128,25 +128,25 @@ const DataDeletionPage: React.FC<DataDeletionPageProps> = ({ onNavigate }) => {
         <hr className="border-slate-200 dark:border-slate-800" />
 
         <section className="space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-slate-400">
-            <ShieldCheck size={14} className="text-[#1D4ED8]" />
+          <div className="flex items-center gap-2 text-sm text-slate-400">
+            <ShieldCheck size={14} className="text-[#5B2F98]" />
             <span>Direct Deletion Desk</span>
           </div>
-          <div className="border-l-2 border-[#1D4ED8] pl-5 space-y-2 text-sm">
+          <div className="border-l-2 border-[#5B2F98] pl-5 space-y-2 text-sm">
             <p className="font-bold text-slate-900 dark:text-white">
-              VIMS Enterprise &middot; Privacy Desk (Gowthamraj Mahadevan)
+              VIMS &middot; Privacy Desk (Gowthamraj Mahadevan)
             </p>
             <div className="flex flex-wrap gap-6">
               <a
                 href={`mailto:${COMPANY_CONTACT.email}?subject=Personal%20Data%20Deletion%20Request`}
-                className="inline-flex items-center gap-2 text-[#1D4ED8] dark:text-blue-400 font-semibold hover:underline"
+                className="inline-flex items-center gap-2 text-[#5B2F98] dark:text-violet-300 font-semibold hover:underline"
               >
                 <Mail size={15} />
                 <span>{COMPANY_CONTACT.email}</span>
               </a>
               <a
                 href={`tel:+91${COMPANY_CONTACT.phone}`}
-                className="inline-flex items-center gap-2 text-slate-700 dark:text-slate-200 font-semibold hover:text-[#1D4ED8]"
+                className="inline-flex items-center gap-2 text-slate-700 dark:text-slate-200 font-semibold hover:text-[#5B2F98]"
               >
                 <Phone size={15} />
                 <span>{COMPANY_CONTACT.phoneFormatted}</span>
@@ -157,7 +157,7 @@ const DataDeletionPage: React.FC<DataDeletionPageProps> = ({ onNavigate }) => {
                 <button
                   type="button"
                   onClick={() => onNavigate(Page.PrivacyPolicy)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#1D4ED8]"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#5B2F98]"
                 >
                   <FileText size={13} />
                   <span>Read Full Privacy Policy &rarr;</span>

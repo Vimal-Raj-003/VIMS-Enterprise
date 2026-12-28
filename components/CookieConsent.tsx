@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ShieldCheck, X, SlidersHorizontal } from 'lucide-react';
+import { X, SlidersHorizontal } from 'lucide-react';
 
 const CookieConsent: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -51,43 +51,38 @@ const CookieConsent: React.FC = () => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 60, opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-sm z-[100]"
+          className={`fixed bottom-3 left-3 right-3 sm:left-6 sm:right-auto z-[100] ${
+            showPreferences ? 'sm:max-w-sm' : 'sm:max-w-xl'
+          }`}
         >
-          <div className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 p-5 shadow-xl">
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-lg bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400 shrink-0">
-                <ShieldCheck size={18} />
-              </div>
-
+          <div className="rounded-2xl bg-white dark:bg-[#1D1036] border border-slate-200 dark:border-slate-700 p-3.5 sm:pl-5 shadow-xl">
+            <div className="flex items-start gap-2">
               <div className="flex-1 min-w-0">
                 {!showPreferences ? (
-                  <>
-                    <h3 className="text-sm font-display font-bold text-slate-900 dark:text-white">
-                      Privacy &amp; Cookies
-                    </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-                      We use essential and measurement cookies to keep bookings reliable and comply with our Privacy Policy.
+                  <div className="sm:flex sm:items-center sm:gap-5">
+                    <p className="text-sm text-slate-700 dark:text-slate-200 leading-snug">
+                      We use essential and measurement cookies to keep bookings reliable.
                     </p>
 
-                    <div className="mt-3.5 flex items-center gap-2">
+                    <div className="mt-2.5 sm:mt-0 flex items-center gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={handleAcceptAll}
-                        className="flex-1 py-2 px-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold transition-colors"
+                        className="flex-1 py-2 px-3.5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-sm font-semibold whitespace-nowrap transition-colors"
                       >
-                        Accept All
+                        Accept all
                       </button>
 
                       <button
                         type="button"
                         onClick={() => setShowPreferences(true)}
-                        className="inline-flex items-center gap-1.5 py-2 px-3 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 hover:bg-slate-200/70 text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors"
+                        className="inline-flex items-center gap-1.5 py-2 px-3 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 hover:bg-slate-200/70 text-slate-700 dark:text-slate-200 text-xs font-medium transition-colors"
                       >
                         <SlidersHorizontal size={12} />
                         <span>Settings</span>
                       </button>
                     </div>
-                  </>
+                  </div>
                 ) : (
                   <div className="space-y-3">
                     <h3 className="text-sm font-display font-bold text-slate-900 dark:text-white">
@@ -101,7 +96,7 @@ const CookieConsent: React.FC = () => {
                       ].map((m) => (
                         <div
                           key={m.id}
-                          className="flex items-center justify-between p-2.5 rounded-xl bg-[#F8F7F4] dark:bg-slate-800/70"
+                          className="flex items-center justify-between p-2.5 rounded-xl bg-[#F3EFF9] dark:bg-slate-800/70"
                         >
                           <div>
                             <p className="text-xs font-semibold text-slate-900 dark:text-white">{m.label}</p>
@@ -119,7 +114,7 @@ const CookieConsent: React.FC = () => {
                             aria-label={`Toggle ${m.label}`}
                             className={`w-9 h-5 rounded-full relative transition-colors ${
                               preferences[m.id as keyof typeof preferences]
-                                ? 'bg-[#1D4ED8]'
+                                ? 'bg-[#5B2F98]'
                                 : 'bg-slate-300 dark:bg-slate-600'
                             } ${m.id === 'essential' ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'}`}
                           >
@@ -146,7 +141,7 @@ const CookieConsent: React.FC = () => {
                       <button
                         type="button"
                         onClick={handleSavePreferences}
-                        className="flex-[2] py-2 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold rounded-xl"
+                        className="flex-[2] py-2 bg-[#5B2F98] hover:bg-[#4A2480] text-white text-xs font-semibold rounded-xl"
                       >
                         Save
                       </button>

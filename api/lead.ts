@@ -12,7 +12,7 @@ export async function POST(request: Request): Promise<Response> {
       submittedAt: new Date().toISOString(),
     };
 
-    console.info('[VIMS Enterprise Lead Received]', JSON.stringify(lead));
+    console.info('[VIMS Lead Received]', JSON.stringify(lead));
 
     const webhookUrl = process.env.VIMS_LEAD_WEBHOOK_URL;
     if (webhookUrl) {

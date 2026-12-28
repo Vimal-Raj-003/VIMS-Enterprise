@@ -56,7 +56,7 @@ export async function POST(request: Request): Promise<Response> {
       verifiedAt: new Date().toISOString(),
     };
 
-    console.info('[VIMS Enterprise Razorpay Payment Verified]', JSON.stringify(record));
+    console.info('[VIMS Razorpay Payment Verified]', JSON.stringify(record));
 
     const webhookUrl = process.env.VIMS_LEAD_WEBHOOK_URL;
     if (webhookUrl) {

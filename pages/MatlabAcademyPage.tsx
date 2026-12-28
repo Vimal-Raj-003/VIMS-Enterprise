@@ -87,18 +87,10 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
   const sig = SIGNAL_MODES[signalIdx];
 
   return (
-    <div className="bg-white dark:bg-[#0B0F19]">
+    <div className="bg-white dark:bg-[#130926]">
       <HeroSection
-        badge="VIMS Enterprise × Embedded Skills Academy"
-        headline={
-          <>
-            Engineering Mentorship:{' '}
-            <span className="text-[#1D4ED8] dark:text-blue-400">Embedded Skills &amp; FDE AI.</span>
-          </>
-        }
+        headline="Engineering mentorship in embedded skills and FDE AI"
         subtext="Preparing engineering students and graduates with hands-on automotive ECU protocols, MATLAB/Simulink MBD (Embedded Skills), and Forward Deployed AI engineering."
-        imageUrl="/images/human/academy-students-human.webp"
-        altText="Senior mentor guiding engineering students at laptops beside automotive electronics bench"
         primaryCta={{
           text: 'Book Cohort / Campus Workshop',
           onClick: () => onOpenBooking('Academy Cohort / Campus Workshop'),
@@ -108,13 +100,25 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
           externalUrl: GROUP_PLATFORMS.embskills.url,
           onClick: () => {},
         }}
+        scene="can"
+        ground="mist"
+        turn={{ problem: 'On the screen it is only noise.', answer: 'Now you can read every bit.' }}
+        chapters={[
+          {
+            scene: 'loop',
+            ground: 'night',
+            title: 'Tune a control loop with your own hands',
+            text: 'MATLAB, Simulink and Stateflow, tested from MIL and SIL to HIL, with engineers reviewing your work.',
+            turn: { problem: 'Badly tuned, the motor keeps swinging.', answer: 'Tuned well, it settles on the target.' },
+          },
+        ]}
       />
 
       {/* Live CAN Bus & MATLAB Lab Preview — Clean Light Surface */}
       <section className="py-16 md:py-22 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-4">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-blue-400 font-semibold">
+            <p className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
               Live Embedded &amp; MATLAB Lab Preview
             </p>
             <h2 className="text-3xl font-display font-bold text-slate-900 dark:text-white leading-tight">
@@ -126,7 +130,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
                 href={GROUP_PLATFORMS.embskills.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline"
+                className="font-semibold text-[#5B2F98] dark:text-violet-300 hover:underline"
               >
                 embskills.vimsenterprise.com
               </a>
@@ -139,10 +143,10 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
                   key={m.id}
                   type="button"
                   onClick={() => setSignalIdx(idx)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-mono font-semibold transition-all ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
                     signalIdx === idx
-                      ? 'bg-[#1D4ED8] text-white'
-                      : 'bg-[#F8F7F4] dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70'
+                      ? 'bg-[#5B2F98] text-white'
+                      : 'bg-[#F3EFF9] dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70'
                   }`}
                 >
                   {m.label}
@@ -151,10 +155,10 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
             </div>
           </div>
 
-          <div className="lg:col-span-7 rounded-2xl bg-[#F8F7F4] dark:bg-[#0F1420] p-6 sm:p-8 space-y-5 border border-slate-200/80 dark:border-slate-800">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 font-mono text-xs">
-              <span className="inline-flex items-center gap-2 text-[#0F766E] dark:text-teal-400 font-semibold">
-                <span className="w-2 h-2 rounded-full bg-[#0F766E]" />
+          <div className="lg:col-span-7 rounded-2xl bg-[#F3EFF9] dark:bg-[#1B0D33] p-6 sm:p-8 space-y-5 border border-slate-200/80 dark:border-slate-800">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 text-xs">
+              <span className="inline-flex items-center gap-2 text-[#1F6FAE] dark:text-sky-400 font-semibold">
+                <span className="w-2 h-2 rounded-full bg-[#1F6FAE]" />
                 DECODING LIVE // {sig.frameId}
               </span>
               <span className="text-slate-500">{sig.dlc}</span>
@@ -166,7 +170,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
                 <path
                   d={sig.pathD}
                   fill="none"
-                  stroke="#0F766E"
+                  stroke="#1F6FAE"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -174,13 +178,13 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
               </svg>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs bg-white dark:bg-slate-900 px-4 py-3 rounded-xl">
-              <span className="text-[#1D4ED8] dark:text-blue-400 font-semibold">{sig.payload}</span>
+            <div className="flex flex-wrap items-center justify-between gap-3 text-xs bg-white dark:bg-slate-900 px-4 py-3 rounded-xl">
+              <span className="text-[#5B2F98] dark:text-violet-300 font-semibold">{sig.payload}</span>
               <a
                 href={GROUP_PLATFORMS.embskills.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-slate-800 dark:text-white hover:text-[#1D4ED8] font-semibold"
+                className="inline-flex items-center gap-1 text-slate-800 dark:text-white hover:text-[#5B2F98] font-semibold"
               >
                 <span>Open Full Embedded Skills Labs</span>
                 <ExternalLink size={12} />
@@ -204,7 +208,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
                 type="button"
                 onClick={() => setTrackIdx('mbd')}
                 className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all ${
-                  trackIdx === 'mbd' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600 dark:text-slate-300'
+                  trackIdx === 'mbd' ? 'bg-[#5B2F98] text-white' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
                 <Gauge size={14} />
@@ -214,7 +218,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
                 type="button"
                 onClick={() => setTrackIdx('fde')}
                 className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all ${
-                  trackIdx === 'fde' ? 'bg-[#1D4ED8] text-white' : 'text-slate-600 dark:text-slate-300'
+                  trackIdx === 'fde' ? 'bg-[#5B2F98] text-white' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
                 <Code2 size={14} />
@@ -227,7 +231,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
             <div className="space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                  <span className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                     Powered by Embedded Skills
                   </span>
                   <h3 className="text-2xl font-display font-bold text-slate-900 dark:text-white mt-1">
@@ -251,7 +255,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
                     key={mod}
                     className="py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-start gap-2.5 text-sm font-medium text-slate-800 dark:text-slate-200"
                   >
-                    <CheckCircle2 size={16} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 size={16} className="text-[#1F6FAE] dark:text-sky-400 shrink-0 mt-0.5" />
                     <span>{mod}</span>
                   </div>
                 ))}
@@ -260,7 +264,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
           ) : (
             <div className="space-y-6">
               <div>
-                <span className="text-xs font-mono uppercase tracking-wider text-[#0F766E] dark:text-teal-400 font-semibold">
+                <span className="text-sm text-[#1F6FAE] dark:text-sky-400 font-semibold">
                   VIMS Applied AI Cohort
                 </span>
                 <h3 className="text-2xl font-display font-bold text-slate-900 dark:text-white mt-1">
@@ -271,7 +275,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
                 {FDE_MODULES.map((m) => (
                   <div key={m.code} className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-1.5">
-                    <span className="font-mono text-xs font-bold text-[#1D4ED8] dark:text-blue-400">{m.code}</span>
+                    <span className="text-xs font-bold text-[#5B2F98] dark:text-violet-300">{m.code}</span>
                     <h4 className="text-base font-display font-bold text-slate-900 dark:text-white">{m.name}</h4>
                     <p className="text-sm text-slate-600 dark:text-slate-400">{m.desc}</p>
                   </div>
@@ -288,7 +292,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
               { icon: <Cpu size={18} />, title: 'Capstone Portfolio', desc: 'Practical simulations & live deployments reviewed by engineers.' },
             ].map((f) => (
               <div key={f.title} className="space-y-2">
-                <div className="text-[#1D4ED8] dark:text-blue-400">{f.icon}</div>
+                <div className="text-[#5B2F98] dark:text-violet-300">{f.icon}</div>
                 <h4 className="text-base font-display font-bold text-slate-900 dark:text-white">{f.title}</h4>
                 <p className="text-sm text-slate-600 dark:text-slate-400">{f.desc}</p>
               </div>
@@ -299,7 +303,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
             <button
               type="button"
               onClick={() => onOpenBooking('Academy Cohort or Campus Workshop')}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-sm font-semibold transition-all"
             >
               <Calendar size={16} />
               <span>Request Batch or College Workshop</span>

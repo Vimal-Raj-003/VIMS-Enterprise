@@ -71,18 +71,10 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
   const track = ARCHITECTURE_TRACKS[selectedTrack];
 
   return (
-    <div className="bg-white dark:bg-[#0B0F19]">
+    <div className="bg-white dark:bg-[#130926]">
       <HeroSection
-        badge="Custom Web & E-Commerce Engineering"
-        headline={
-          <>
-            Human-Centered Websites{' '}
-            <span className="text-[#1D4ED8] dark:text-blue-400">Built From Scratch.</span>
-          </>
-        }
+        headline="Human-centered websites, built from scratch"
         subtext="Clean, responsive B2B corporate websites, web apps, and online stores built around human trust—never generic template clutter."
-        imageUrl="/images/human/web-studio-human.webp"
-        altText="Product designer and engineer collaborating warmly at bright studio display"
         primaryCta={{
           text: 'Scope Your Website',
           onClick: () => onOpenBooking('Custom Website & E-Commerce Consultation'),
@@ -91,13 +83,30 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
           text: 'Explore Build Tracks',
           onClick: () => document.getElementById('web-tracks')?.scrollIntoView({ behavior: 'smooth' }),
         }}
+        scene="web"
+        ground="sky"
+        turn={{ problem: 'Your site feels broken, so visitors leave.', answer: 'Everything in place, built around your brand.' }}
+        chapters={[
+          {
+            scene: 'phone',
+            ground: 'mist',
+            title: 'Designed for the phone first',
+            text: 'The same site rearranges itself for a small screen, with payment and booking flows built in.',
+          },
+          {
+            scene: 'gauge',
+            ground: 'night',
+            title: 'Fast to open, easy to find',
+            text: 'Core Web Vitals speed, technical SEO, schema and conversion analytics are part of the build.',
+          },
+        ]}
       />
 
       {/* Interactive Web Tracks */}
       <section id="web-tracks" className="py-16 md:py-22 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-blue-400 font-semibold">
+            <p className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
               Platform Architecture
             </p>
             <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
@@ -114,18 +123,18 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
                   onClick={() => setSelectedTrack(i)}
                   className={`w-full text-left p-5 rounded-xl transition-all ${
                     selectedTrack === i
-                      ? 'bg-[#1D4ED8] text-white'
-                      : 'bg-[#F8F7F4] dark:bg-slate-800/70 text-slate-900 dark:text-white hover:bg-slate-200/70'
+                      ? 'bg-[#5B2F98] text-white'
+                      : 'bg-[#F3EFF9] dark:bg-slate-800/70 text-slate-900 dark:text-white hover:bg-slate-200/70'
                   }`}
                 >
-                  <span className="text-[11px] font-mono uppercase tracking-wider opacity-80">{t.badge}</span>
+                  <span className="text-sm opacity-80">{t.badge}</span>
                   <h3 className="text-base sm:text-lg font-display font-bold mt-1">{t.title}</h3>
                 </button>
               ))}
             </div>
 
             <div className="lg:col-span-7 lg:pl-6 space-y-6">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#0F766E] dark:text-teal-400 font-semibold">
+              <span className="text-sm text-[#1F6FAE] dark:text-sky-400 font-semibold">
                 {track.badge}
               </span>
               <h3 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
@@ -136,7 +145,7 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
               <div className="space-y-3 pt-1">
                 {track.deliverables.map((d) => (
                   <div key={d} className="flex items-start gap-3 text-sm sm:text-base text-slate-800 dark:text-slate-200">
-                    <CheckCircle2 size={17} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-1" />
+                    <CheckCircle2 size={17} className="text-[#1F6FAE] dark:text-sky-400 shrink-0 mt-1" />
                     <span>{d}</span>
                   </div>
                 ))}
@@ -145,7 +154,7 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
               <button
                 type="button"
                 onClick={() => onOpenBooking(track.title)}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-sm font-semibold transition-all"
               >
                 <Calendar size={15} />
                 <span>Discuss {track.badge}</span>
@@ -162,7 +171,7 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
               { icon: <BarChart3 size={17} />, label: 'Conversion Analytics' },
             ].map((f) => (
               <div key={f.label} className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
-                <span className="text-[#1D4ED8] dark:text-blue-400">{f.icon}</span>
+                <span className="text-[#5B2F98] dark:text-violet-300">{f.icon}</span>
                 <span>{f.label}</span>
               </div>
             ))}
@@ -180,18 +189,18 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {SEVEN_STEPS.map((s) => (
               <div key={s.step} className="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-1.5">
-                <div className="font-mono text-sm font-bold text-[#1D4ED8] dark:text-blue-400">{s.step}</div>
+                <div className="text-sm font-bold text-[#5B2F98] dark:text-violet-300">{s.step}</div>
                 <p className="text-sm text-slate-600 dark:text-slate-400">{s.detail}</p>
               </div>
             ))}
 
-            <div className="border-t-2 border-[#1D4ED8] pt-4 space-y-2">
+            <div className="border-t-2 border-[#5B2F98] pt-4 space-y-2">
               <div className="text-sm font-display font-bold text-slate-900 dark:text-white">Ready to Scope?</div>
               <p className="text-sm text-slate-600 dark:text-slate-400">Map your site &amp; timeline with our engineering team.</p>
               <button
                 type="button"
                 onClick={() => onOpenBooking('Website Build Scope')}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1D4ED8] dark:text-blue-400 hover:underline pt-1"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5B2F98] dark:text-violet-300 hover:underline pt-1"
               >
                 <span>Book Discovery Call</span>
                 <ArrowRight size={13} />

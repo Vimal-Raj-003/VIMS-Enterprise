@@ -1,20 +1,20 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Page } from '../types';
 import {
-  CORE_PILLARS,
+  CLIENT_FEEDBACK,
+  COMPANY_CONTACT,
   GROUP_PLATFORMS,
   SUMMIT_GALLERY,
   TEAM_MEMBERS,
+  VERIFIED_CLIENTS,
 } from '../constants';
-import ClientsSection from '../components/ClientsSection';
-import { motion, AnimatePresence } from 'motion/react';
-import {
-  Calendar,
-  ArrowRight,
-  Award,
-  CheckCircle2,
-  ExternalLink,
-} from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext';
+import CapsuleCanvas from '../components/home/CapsuleCanvas';
+import Scene, { SITES } from '../components/home/Scene';
+import SolveSwitch from '../components/home/SolveSwitch';
+import type { SceneState, SiteLayout, StageName } from '../components/home/formations';
+import './home.css';
 
 interface HomePageProps {
   onNavigate: (page: Page) => void;
@@ -22,349 +22,338 @@ interface HomePageProps {
   onViewLeader?: (memberId: string) => void;
 }
 
+const CALLS = [
+  {
+    code: 'ta',
+    label: 'தமிழ்',
+    name: 'Tamil',
+    caller: 'வணக்கம், நாளை காலை 10:30 மணிக்கு இதய மருத்துவரைப் பார்க்க முடியுமா?',
+    agent: 'நாளை காலை 10:30 மணி காலியாக உள்ளது. பதிவு செய்யட்டுமா?',
+  },
+  {
+    code: 'en',
+    label: 'English',
+    name: 'English',
+    caller: 'Hello, can I see the heart doctor tomorrow at 10:30 in the morning?',
+    agent: '10:30 tomorrow morning is free. Shall I book it for you?',
+  },
+  {
+    code: 'hi',
+    label: 'हिन्दी',
+    name: 'Hindi',
+    caller: 'नमस्ते, क्या कल सुबह 10:30 बजे हृदय रोग विशेषज्ञ से मिल सकते हैं?',
+    agent: 'कल सुबह 10:30 बजे का समय खाली है। क्या मैं बुक कर दूँ?',
+  },
+] as const;
+
+
 const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLeader }) => {
-  const [selectedNicheIdx, setSelectedNicheIdx] = useState(0);
-  const activeNiche = CORE_PILLARS[selectedNicheIdx];
+  const root = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
+  const [lang, setLang] = useState(0);
+  const [turn, setTurn] = useState(0);
+  const [layout, setLayout] = useState<SiteLayout>(0);
+  const [solved, setSolved] = useState<Partial<Record<StageName, boolean>>>({
+    voice: false,
+    web: false,
+    flow: false,
+    modules: false,
+    can: false,
+  });
+  const call = CALLS[lang];
+
+  // Caller and Jill-Jill take turns; the wave follows whoever is speaking
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setInterval(() => setTurn((n) => 1 - n), 3800);
+    return () => window.clearInterval(id);
+  }, [lang]);
+
+  const scene = useMemo<SceneState>(
+    () => ({ dark: theme === 'dark', turn, voiceSeed: lang, layout, solved }),
+    [theme, turn, lang, layout, solved]
+  );
+
+  const solve = (name: StageName, problem: string, answer: string) => (
+    <SolveSwitch
+      sceneId={`scene-${name}`}
+      on={!!solved[name]}
+      onChange={(on) => setSolved((all) => ({ ...all, [name]: on }))}
+      problem={problem}
+      answer={answer}
+    />
+  );
+  const points = (list: string[]) => (
+    <ul className="vm-points">
+      {list.map((p) => (
+        <li key={p}>{p}</li>
+      ))}
+    </ul>
+  );
+  const pageLink = (page: Page, text: string) => (
+    <button type="button" className="vm-link" onClick={() => onNavigate(page)}>
+      {text}
+      <ArrowRight size={18} aria-hidden="true" />
+    </button>
+  );
+  const outLink = (href: string, text: string) => (
+    <a className="vm-link vm-link-quiet" href={href} target="_blank" rel="noopener noreferrer">
+      {text}
+      <ArrowUpRight size={18} aria-hidden="true" />
+    </a>
+  );
 
   return (
-    <div className="space-y-0">
-      {/* 1. OPEN SUNLIT EDITORIAL HERO — HUMAN PHOTOGRAPHY, ZERO BOXY CLUTTER */}
-      <section className="bg-white dark:bg-[#0B0F19] pt-10 pb-16 md:pt-16 md:pb-24 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Narrative */}
-          <div className="lg:col-span-6 space-y-6">
-            <button
-              type="button"
-              onClick={() => document.getElementById('awards')?.scrollIntoView({ behavior: 'smooth' })}
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#B45309] dark:text-amber-300 font-semibold hover:underline"
-            >
-              <Award size={14} />
-              <span>Social Eagle Award Recipient &middot; VIMS Enterprise Group</span>
-            </button>
+    <div ref={root} className="vm">
+      <CapsuleCanvas wrapper={root} scene={scene} />
 
-            <h1 className="text-4xl sm:text-5xl xl:text-[3.5rem] font-display font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
-              Technology Built Around{' '}
-              <span className="text-[#1D4ED8] dark:text-blue-400">People.</span>
-              <br />
-              Engineered for B2B Scale.
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-lg">
-              One accountable engineering team delivering Multilingual Voice AI, Custom Websites, Operational Automations, MediCore HMS, and Engineering &amp; AI Talent.
+      <section className="vm-sec vm-hero vm-on-plum">
+        <div className="vm-in">
+          <div className="vm-text">
+            <h1>One team in Tamil&nbsp;Nadu for voice&nbsp;AI, websites, automation and hospital software</h1>
+            <p className="vm-lead">
+              VIMS builds it, launches it and stays on to support it. Since March 2022 we have served 30+
+              organizations in healthcare, manufacturing and commerce.
             </p>
-
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <button
-                type="button"
-                onClick={() => onOpenBooking()}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm shadow-sm transition-all"
-              >
-                <Calendar size={16} />
-                <span>Book a Discovery Call</span>
-                <ArrowRight size={15} />
+            <div className="vm-actions">
+              <button type="button" className="vm-btn vm-btn-main" onClick={() => onOpenBooking()}>
+                Book a call
               </button>
-
-              <button
-                type="button"
-                onClick={() => document.getElementById('niches')?.scrollIntoView({ behavior: 'smooth' })}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold text-sm transition-all"
-              >
-                <span>Explore 5 Pillars</span>
-              </button>
-            </div>
-
-            {/* Clean Sibling Group Row */}
-            <div className="pt-5 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
-              <span className="font-mono uppercase tracking-wider text-slate-400">Group Platforms:</span>
-              <a
-                href={GROUP_PLATFORMS.jilljill.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8]"
-              >
-                <span>Jill-Jill Voice</span>
-                <ExternalLink size={11} />
-              </a>
-              <button
-                type="button"
-                onClick={() => onNavigate(Page.HospitalManagement)}
-                className="font-semibold text-slate-700 dark:text-slate-200 hover:text-[#0F766E]"
-              >
-                MediCore HMS
-              </button>
-              <a
-                href={GROUP_PLATFORMS.embskills.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8]"
-              >
-                <span>Embedded Skills</span>
-                <ExternalLink size={11} />
+              <a className="vm-btn vm-btn-line" href={COMPANY_CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                Message us on WhatsApp
               </a>
             </div>
           </div>
-
-          {/* Right Column: Natural Daylight Human Collaboration Photo */}
-          <div className="lg:col-span-6 space-y-3">
-            <img
-              src="/images/human/hero-team.webp"
-              alt="VIMS Enterprise engineering and leadership team collaborating in sunlit studio"
-              className="w-full aspect-[4/3] rounded-2xl object-cover shadow-lg"
-            />
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500 dark:text-slate-400">
-              <span>Serving 30+ organizations across healthcare, manufacturing &amp; commerce</span>
-              <span className="font-mono text-[#1D4ED8] dark:text-blue-400 font-semibold">Est. March 2022</span>
-            </div>
-          </div>
+          <div className="vm-stage vm-stage-v" data-stage="v" role="img" aria-label="Three people beside a large V made of blue and silver capsules" />
         </div>
       </section>
 
-      {/* 2. FRAMELESS CLIENT MARQUEE & TESTIMONIALS */}
-      <ClientsSection />
-
-      {/* 3. FIVE SPECIALIZED NICHES — OPEN INTERACTIVE HUMAN SHOWCASE (NO BOXY CARDS) */}
-      <section id="niches" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0B0F19]">
-        <div className="max-w-7xl mx-auto space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-6">
-            <div>
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-blue-400 font-semibold">
-                Five Specialized Pillars
-              </p>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white tracking-tight">
-                Practical Systems Built Around Real Teams
-              </h2>
-            </div>
-
-            {/* Clean Underline Pillar Switcher */}
-            <div className="flex items-center gap-1 overflow-x-auto pb-1">
-              {CORE_PILLARS.map((p, idx) => {
-                const active = idx === selectedNicheIdx;
-                return (
-                  <button
-                    key={p.page}
-                    type="button"
-                    onClick={() => setSelectedNicheIdx(idx)}
-                    className={`px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors ${
-                      active
-                        ? 'bg-[#1D4ED8] text-white'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-[#F8F7F4] dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    <span className="font-mono text-[11px] opacity-75 mr-1.5">{p.index}</span>
-                    <span>{p.shortTitle}</span>
-                  </button>
-                );
-              })}
+      <section className="vm-sec vm-mist" id="services">
+        <div className="vm-in vm-flip">
+          <div className="vm-text">
+            <h2>A receptionist that speaks Tamil, English and Hindi</h2>
+            {solve('voice', 'You are with a customer. The phone rings out.', 'Jill-Jill picks up and books the slot.')}
+            {points([
+              'Natural conversation, day and night',
+              'Books in Google Calendar and Cal.com',
+              'Hands over to a person, with the transcript in your CRM',
+            ])}
+            <div className="vm-links">
+              {pageLink(Page.VoiceAgents, 'See voice AI')}
+              {outLink(GROUP_PLATFORMS.jilljill.url, 'Visit Jill-Jill')}
             </div>
           </div>
-
-          {/* Open 2-Column Editorial Spotlight */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeNiche.slug}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.28 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
-            >
-              <div className="lg:col-span-6">
-                <img
-                  src={activeNiche.imageUrl}
-                  alt={activeNiche.title}
-                  className="w-full aspect-[4/3] rounded-2xl object-cover shadow-md"
-                />
-              </div>
-
-              <div className="lg:col-span-6 space-y-5">
-                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#0F766E] dark:text-teal-400 font-semibold">
-                  <span>{activeNiche.index}</span>
-                  <span>&middot;</span>
-                  <span>{activeNiche.badge}</span>
-                </div>
-
-                <h3 className="text-2xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white leading-tight">
-                  {activeNiche.title}
-                </h3>
-
-                <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {activeNiche.summary}
-                </p>
-
-                <ul className="space-y-3 pt-1">
-                  {activeNiche.bullets.map((b) => (
-                    <li key={b} className="flex items-start gap-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-200">
-                      <CheckCircle2 size={17} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-1" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="pt-3 flex flex-wrap items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(activeNiche.page)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-all"
-                  >
-                    <span>Explore {activeNiche.shortTitle}</span>
-                    <ArrowRight size={15} />
-                  </button>
-
-                  {activeNiche.externalUrl ? (
-                    <a
-                      href={activeNiche.externalUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8]"
-                    >
-                      <span>Open {activeNiche.platformName}</span>
-                      <ExternalLink size={14} />
-                    </a>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => onOpenBooking(activeNiche.title)}
-                      className="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8]"
-                    >
-                      Book Walkthrough &rarr;
-                    </button>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Open 5-Column Hairline Quick Index (No Boxy Cards) */}
-          <div className="pt-10 border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-slate-200/80 dark:divide-slate-800">
-            {CORE_PILLARS.map((pillar, idx) => (
-              <button
-                key={pillar.page}
-                type="button"
-                onClick={() => setSelectedNicheIdx(idx)}
-                className={`text-left py-4 lg:py-0 lg:px-5 first:lg:pl-0 last:lg:pr-0 group transition-colors ${
-                  idx === selectedNicheIdx ? 'opacity-100' : 'opacity-75 hover:opacity-100'
-                }`}
-              >
-                <div className="text-[11px] font-mono text-[#1D4ED8] dark:text-blue-400 font-semibold">
-                  {pillar.index} &middot; {pillar.badge}
-                </div>
-                <div className="text-sm font-display font-bold text-slate-900 dark:text-white mt-1 group-hover:text-[#1D4ED8]">
-                  {pillar.shortTitle}
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
-                  {pillar.summary}
-                </p>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. AUTHENTIC SOCIAL EAGLE RECOGNITION & SUMMIT GALLERY TEASER */}
-      <section id="awards" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 editorial-section-alt">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#B45309] dark:text-amber-300 font-semibold">
-              <Award size={14} />
-              <span>Verified TN Digital Summit Milestones</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white leading-tight">
-              Recognized on Stage by Social Eagle
-            </h2>
-
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
-              From Digital Presence recognition by Social Eagle to summit conversations with Dr. A. Velumani and Irfan—VIMS Enterprise builds with real people in front of the brand.
-            </p>
-
-            <button
-              type="button"
-              onClick={() => onNavigate(Page.About)}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline pt-1"
-            >
-              <span>View Full Summit &amp; Celebrity Gallery</span>
-              <ArrowRight size={15} />
-            </button>
-          </div>
-
-          {/* Clean Frameless 2-Column Photo Grid */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {SUMMIT_GALLERY.slice(0, 2).map((photo) => (
-              <button
-                key={photo.id}
-                type="button"
-                onClick={() => onNavigate(Page.About)}
-                className="group text-left space-y-2.5"
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.title}
-                  className="w-full aspect-square rounded-2xl object-cover object-top shadow-sm group-hover:opacity-90 transition-opacity"
-                  loading="lazy"
-                />
-                <span className="block text-xs font-medium text-slate-700 dark:text-slate-300 truncate group-hover:text-[#1D4ED8]">
-                  {photo.title.replace('With ', '')}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. OPEN HUMAN LEADERSHIP DIRECTORY (ZERO HEAVY BOXES) */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0B0F19]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-4xl mx-auto mb-14">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-blue-400 font-semibold">
-              Accountable Leadership
-            </p>
-            <h2 className="mt-2.5 text-2xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-900 dark:text-white tracking-tight lg:whitespace-nowrap">
-              Real Leaders Behind Every Deployment
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-8 lg:gap-12">
-            {TEAM_MEMBERS.map((member) => (
-              <div key={member.id} className="space-y-4">
+          <div className="vm-show">
+            <div className="vm-tabs" role="group" aria-label="Language of the example call">
+              {CALLS.map((c, i) => (
                 <button
+                  key={c.code}
                   type="button"
-                  onClick={() => (onViewLeader ? onViewLeader(member.id) : onNavigate(Page.About))}
-                  className="block w-full overflow-hidden rounded-2xl text-left group"
+                  lang={c.code}
+                  aria-label={c.name}
+                  aria-pressed={i === lang}
+                  onClick={() => {
+                    setLang(i);
+                    setTurn(0);
+                  }}
                 >
-                  <img
-                    src={member.imageUrl}
-                    alt={`${member.name} — ${member.role}`}
-                    className="w-full aspect-[4/4.2] object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
-                    loading="lazy"
-                  />
+                  {c.label}
                 </button>
+              ))}
+            </div>
+            <Scene name="voice" solved={!!solved.voice} />
+            <div className={`vm-call ${solved.voice ? '' : 'is-missed'}`}>
+              <p className={turn === 0 ? 'is-on' : ''}>
+                <span>Caller</span>
+                <q lang={call.code}>{call.caller}</q>
+              </p>
+              <p className={turn === 1 ? 'is-on vm-agent' : 'vm-agent'}>
+                <span>Jill-Jill</span>
+                <q lang={call.code}>{call.agent}</q>
+              </p>
+              <small>Example call</small>
+            </div>
+          </div>
+        </div>
+      </section>
 
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
-                    {member.badge}
-                  </div>
-                  <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">
-                    {member.name}
-                  </h3>
-                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{member.role}</p>
-                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
-                    {member.shortBio}
-                  </p>
-                </div>
+      <section className="vm-sec vm-sky">
+        <div className="vm-in">
+          <div className="vm-text">
+            <h2>Websites and stores designed around your brand</h2>
+            {solve('web', 'Your site feels broken, so visitors leave.', 'Everything in place, built around your brand.')}
+            {points([
+              'Company sites and web apps in React',
+              'Stores with full catalogs, carts and verified checkout',
+              'Core Web Vitals speed and technical SEO',
+            ])}
+            <div className="vm-tabs" role="group" aria-label="Kind of website">
+              {SITES.map((s, i) => (
+                <button key={s} type="button" aria-pressed={i === layout} onClick={() => setLayout(i as SiteLayout)}>
+                  {s}
+                </button>
+              ))}
+            </div>
+            <div className="vm-links">
+              {pageLink(Page.WebsiteCreation, 'See website work')}
+              <button type="button" className="vm-link vm-link-quiet" onClick={() => onNavigate(Page.Pricing)}>
+                See prices
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          <Scene name="web" solved={!!solved.web} layout={layout} />
+        </div>
+      </section>
 
-                <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
-                  <button
-                    type="button"
-                    onClick={() => (onViewLeader ? onViewLeader(member.id) : onNavigate(Page.About))}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:text-[#1D4ED8]"
-                  >
-                    <span>View Executive Profile</span>
-                    <ArrowRight size={13} />
-                  </button>
-                </div>
-              </div>
+      <section className="vm-sec vm-paper">
+        <div className="vm-in vm-flip">
+          <div className="vm-text">
+            <h2>Every enquiry answered in under 60 seconds</h2>
+            {solve('flow', 'Leads wait in four places. Nobody replies.', 'One CRM, a quick reply, and you stay in charge.')}
+            {points([
+              'Follow-up by WhatsApp and email',
+              'Duplicates removed, in Zoho or HubSpot',
+              'AI agents that wait for your approval',
+            ])}
+            <div className="vm-links">
+              {pageLink(Page.AIAutomation, 'See AI automation')}
+              <button type="button" className="vm-link vm-link-quiet" onClick={() => onOpenBooking('AI Automations')}>
+                Talk through your workflow
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          <Scene name="flow" solved={!!solved.flow} />
+        </div>
+      </section>
+
+      <section className="vm-sec vm-night">
+        <div className="vm-in">
+          <div className="vm-text">
+            <h2>MediCore connects a whole hospital</h2>
+            {solve('modules', 'Every desk works on its own.', '40+ modules work as one hospital.')}
+            {points([
+              'Operation theatre, ICU and blood bank included',
+              'AI writes notes from speech and checks drug safety',
+              'Apps for doctors, nurses and patients',
+              'Ready for ABDM and DPDPA',
+            ])}
+            <div className="vm-links">
+              {pageLink(Page.HospitalManagement, 'See MediCore')}
+              <button type="button" className="vm-link vm-link-quiet" onClick={() => onOpenBooking('VIMS MediCore HMS')}>
+                Book a demo
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+          <Scene name="modules" solved={!!solved.modules} />
+        </div>
+      </section>
+
+      <section className="vm-sec vm-mist">
+        <div className="vm-in vm-flip">
+          <div className="vm-text">
+            <h2>Learn to read the signals inside a car</h2>
+            {solve('can', 'On the screen it is only noise.', 'Now you can read every bit.')}
+            {points([
+              '24 ECU protocol labs on the Embedded Skills portal',
+              'MATLAB, Simulink and Stateflow, from MIL and SIL to HIL',
+              'Mentoring for Forward Deployed Engineers in AI',
+            ])}
+            <div className="vm-links">
+              {pageLink(Page.MatlabAcademy, 'See the academy')}
+              {outLink(GROUP_PLATFORMS.embskills.url, 'Open the labs')}
+            </div>
+          </div>
+          <div className="vm-show">
+            <Scene name="can" solved={!!solved.can} />
+            <p className="vm-note">The start of a CAN message: CAN high in blue, CAN low in purple. At 500 kbit/s a bit lasts 2 microseconds.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="vm-sec vm-paper vm-clients">
+        <div className="vm-wide">
+          <h2>What our clients say</h2>
+          <div className="vm-quotes">
+            {CLIENT_FEEDBACK.map((item) => (
+              <figure key={item.company}>
+                <blockquote>{item.quote}</blockquote>
+                <figcaption>
+                  {item.company}
+                  <span>{item.sector}</span>
+                </figcaption>
+              </figure>
             ))}
           </div>
+          <ul className="vm-logos" aria-label="Clients">
+            {VERIFIED_CLIENTS.map((c) => (
+              <li key={c.name}>
+                <img src={theme === 'dark' ? c.logoDark : c.logo} alt={c.name} loading="lazy" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="vm-sec vm-mist vm-people" id="awards">
+        <div className="vm-wide">
+          <h2>The people you will work with</h2>
+          <div className="vm-team">
+            {TEAM_MEMBERS.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => (onViewLeader ? onViewLeader(m.id) : onNavigate(Page.About))}
+              >
+                <img src={m.imageUrl} alt="" loading="lazy" />
+                <span>
+                  <strong>{m.name}</strong>
+                  {m.badge}
+                  <small>{m.shortBio}</small>
+                </span>
+                <ArrowRight size={20} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+          <div className="vm-photos">
+            {SUMMIT_GALLERY.map((p) => (
+              <figure key={p.id}>
+                <img src={p.src} alt={p.title} loading="lazy" width={1280} height={960} />
+                <figcaption>{p.title}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="vm-award">
+            VIMS received digital presence recognition from Social Eagle at the TN Digital Summit.{' '}
+            <button type="button" className="vm-inline" onClick={() => onNavigate(Page.About)}>
+              More about us
+            </button>
+          </p>
+        </div>
+      </section>
+
+      <section className="vm-sec vm-close vm-on-plum">
+        <div className="vm-in">
+          <div className="vm-text">
+            <h2>Tell us what you want built</h2>
+            <p className="vm-lead">
+              Thirty minutes on Google Meet with {COMPANY_CONTACT.ceoName} and the team. You leave with a clear scope.
+            </p>
+            <div className="vm-actions">
+              <button type="button" className="vm-btn vm-btn-main" onClick={() => onOpenBooking()}>
+                Book a call
+              </button>
+              <a className="vm-btn vm-btn-line" href={COMPANY_CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer">
+                WhatsApp {COMPANY_CONTACT.phoneFormatted}
+              </a>
+            </div>
+            <a className="vm-mail" href={`mailto:${COMPANY_CONTACT.email}`}>
+              {COMPANY_CONTACT.email}
+            </a>
+          </div>
+          <div className="vm-stage vm-stage-v" data-stage="close" />
         </div>
       </section>
     </div>

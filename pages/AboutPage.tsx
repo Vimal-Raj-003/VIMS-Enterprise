@@ -60,21 +60,17 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
   }, [lightboxIdx]);
 
   return (
-    <div className="bg-white dark:bg-[#0B0F19]">
+    <div className="bg-white dark:bg-[#130926]">
       <HeroSection
-        badge="Established March 2022 · VIMS Enterprise Group"
-        headline={
-          <>
-            Real Engineers. Real Accountability.{' '}
-            <span className="text-[#1D4ED8] dark:text-blue-400">VIMS Enterprise Group.</span>
-          </>
-        }
-        subtext="The B2B engineering group powering Jill-Jill (Voice AI), MediCore (HMS), Embedded Skills (Automotive & MATLAB Academy), custom web systems, and operational workflows."
+        headline={'Real\u00a0engineers. Real\u00a0accountability.'}
+        subtext="Since March 2022, the B2B engineering group powering Jill-Jill (Voice AI), MediCore (HMS), Embedded Skills (Automotive & MATLAB Academy), custom web systems, and operational workflows."
         primaryCta={{ text: 'Schedule a Strategy Call', onClick: () => onOpenBooking('Executive Strategy Call') }}
         secondaryCta={{
           text: 'View Summit Gallery',
           onClick: () => document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' }),
         }}
+        scene="v"
+        ground="plum"
       />
 
       {/* Executive Leadership Team — Open Editorial Columns */}
@@ -82,7 +78,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
             <div>
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-blue-400 font-semibold">
+              <p className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                 Executive Leadership
               </p>
               <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
@@ -90,7 +86,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-4 text-xs font-mono text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap gap-4 text-xs text-slate-500 dark:text-slate-400">
               <span>GST: {COMPANY_CONTACT.gstin}</span>
               <span>&middot;</span>
               <span>MSME: {COMPANY_CONTACT.udyam}</span>
@@ -114,10 +110,10 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
                   </div>
 
                   <div className="space-y-1.5">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                    <span className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                       {member.badge}
                     </span>
-                    <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white group-hover:text-[#1D4ED8] transition-colors">
+                    <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white group-hover:text-[#5B2F98] transition-colors">
                       {member.name}
                     </h3>
                     <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">{member.role}</p>
@@ -127,7 +123,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">
+                <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-[#5B2F98] dark:text-violet-300">
                   <span>View Executive Profile</span>
                   <div className="flex items-center gap-3">
                     {member.whatsappUrl ? (
@@ -136,7 +132,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-[#0F766E] dark:text-teal-400 hover:underline"
+                        className="inline-flex items-center gap-1 text-[#1F6FAE] dark:text-sky-400 hover:underline"
                       >
                         <MessageSquare size={13} />
                         <span>WhatsApp</span>
@@ -163,15 +159,15 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
                 className="flex items-center justify-between gap-4 py-2 group"
               >
                 <div>
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F766E] dark:text-teal-400 font-semibold">
+                  <span className="text-sm text-[#1F6FAE] dark:text-sky-400 font-semibold">
                     VIMS Group Platform &middot; {plat.niche}
                   </span>
-                  <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white mt-0.5 group-hover:text-[#1D4ED8] transition-colors">
+                  <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white mt-0.5 group-hover:text-[#5B2F98] transition-colors">
                     {plat.name}
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{plat.tagline}</p>
                 </div>
-                <ExternalLink size={18} className="text-[#1D4ED8] dark:text-blue-400 shrink-0" />
+                <ExternalLink size={18} className="text-[#5B2F98] dark:text-violet-300 shrink-0" />
               </a>
             ))}
           </div>
@@ -182,7 +178,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
       <section id="gallery" className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 editorial-section-alt">
         <div className="max-w-7xl mx-auto">
           <div className="text-center max-w-3xl mx-auto mb-12">
-            <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#B45309] dark:text-amber-300 font-semibold mb-2">
+            <div className="inline-flex items-center gap-2 text-sm text-[#B45309] dark:text-amber-300 font-semibold mb-2">
               <Award size={14} />
               <span>Authentic Summit &amp; Celebrity Connects</span>
             </div>
@@ -214,7 +210,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
                   </span>
                 </div>
                 <div className="space-y-1">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                  <span className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                     {photo.badge}
                   </span>
                   <h3 className="text-base font-display font-bold text-slate-900 dark:text-white">
@@ -229,11 +225,11 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
       </section>
 
       {/* Core Values */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#0B0F19]">
+      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white dark:bg-[#130926]">
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {VALUES.map((v) => (
             <div key={v.title} className="border-t border-slate-200 dark:border-slate-800 pt-5 space-y-2">
-              <div className="text-[#1D4ED8] dark:text-blue-400">{v.icon}</div>
+              <div className="text-[#5B2F98] dark:text-violet-300">{v.icon}</div>
               <h3 className="text-base font-display font-bold text-slate-900 dark:text-white">{v.title}</h3>
               <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">{v.description}</p>
             </div>
@@ -248,14 +244,14 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
           onClick={() => setLightboxIdx(null)}
         >
           <div
-            className="relative max-w-4xl w-full bg-white dark:bg-[#111827] rounded-3xl overflow-hidden shadow-2xl"
+            className="relative max-w-4xl w-full bg-white dark:bg-[#1D1036] rounded-3xl overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setLightboxIdx(null)}
               aria-label="Close image lightbox"
-              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-900/75 text-white hover:bg-[#1D4ED8] transition-colors"
+              className="absolute top-4 right-4 z-10 p-2 rounded-full bg-slate-900/75 text-white hover:bg-[#5B2F98] transition-colors"
             >
               <X size={20} />
             </button>
@@ -268,7 +264,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
 
             <div className="p-5 sm:p-6 flex items-center justify-between gap-4">
               <div>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                <span className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                   {SUMMIT_GALLERY[lightboxIdx].badge}
                 </span>
                 <h4 className="text-lg font-display font-bold text-slate-900 dark:text-white">

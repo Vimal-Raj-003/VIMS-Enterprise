@@ -1,6 +1,6 @@
 {
   "name": "VIMS-V0.1",
-  "description": "VIMS Enterprise – Next-Gen Hospital Management System (HMS) Ecosystem, Enterprise AI Automation & Mechanical Should-Costing Estimation Suite.",
+  "description": "VIMS – Next-Gen Hospital Management System (HMS) Ecosystem, Enterprise AI Automation & Mechanical Should-Costing Estimation Suite.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

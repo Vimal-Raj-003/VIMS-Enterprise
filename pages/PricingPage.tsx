@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
+import HeroSection from '../components/HeroSection';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Check,
@@ -553,9 +554,9 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label="Change currency"
-        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#F8F7F4] dark:bg-[#111827] border border-slate-200 dark:border-slate-700 hover:border-[#1D4ED8] dark:hover:border-blue-500 text-sm font-semibold text-slate-800 dark:text-slate-100 shadow-sm transition-all"
+        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#F3EFF9] dark:bg-[#1D1036] border border-slate-200 dark:border-slate-700 hover:border-[#5B2F98] dark:hover:border-blue-500 text-sm font-semibold text-slate-800 dark:text-slate-100 shadow-sm transition-all"
       >
-        <Globe size={16} className="text-[#1D4ED8] dark:text-blue-400" />
+        <Globe size={16} className="text-[#5B2F98] dark:text-violet-300" />
         <span>{current.code}</span>
         <ChevronDown
           size={14}
@@ -571,7 +572,7 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({
             exit={{ opacity: 0, y: placement === 'up' ? 6 : -4, scale: 0.97 }}
             transition={{ duration: 0.14 }}
             role="listbox"
-            className={`absolute right-0 w-64 rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50 ${
+            className={`absolute right-0 w-64 rounded-2xl bg-white dark:bg-[#1D1036] border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden z-50 ${
               placement === 'up' ? 'bottom-full mb-2' : 'top-full mt-2'
             }`}
           >
@@ -585,7 +586,7 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search country or currency..."
                   autoFocus
-                  className="w-full pl-8 pr-2.5 py-1.5 rounded-xl text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/50"
+                  className="w-full pl-8 pr-2.5 py-1.5 rounded-xl text-xs bg-slate-100 dark:bg-slate-800/80 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5B2F98]/50"
                 />
               </div>
             </div>
@@ -601,7 +602,7 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({
                   }}
                   className="w-full px-3.5 py-2.5 text-left text-xs text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800"
                 >
-                  Other country? Switch to <strong className="text-[#1D4ED8] dark:text-blue-400">USD ($) Global</strong>
+                  Other country? Switch to <strong className="text-[#5B2F98] dark:text-violet-300">USD ($) Global</strong>
                 </button>
               ) : (
                 filteredCodes.map((code) => {
@@ -619,18 +620,18 @@ const CurrencyGlobeMenu: React.FC<CurrencyGlobeMenuProps> = ({
                       }}
                       className={`w-full flex items-center justify-between px-3 py-2 text-xs sm:text-sm font-medium transition-colors ${
                         isActive
-                          ? 'bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400 font-semibold'
+                          ? 'bg-violet-50 dark:bg-violet-500/15 text-[#5B2F98] dark:text-violet-300 font-semibold'
                           : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                       }`}
                     >
                       <span className="flex items-center gap-2.5 min-w-0">
-                        <span className="inline-flex items-center justify-center w-7 h-5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                        <span className="inline-flex items-center justify-center w-7 h-5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
                           {cfg.flag}
                         </span>
                         <span className="truncate">{cfg.label}</span>
                       </span>
                       <span className="flex items-center gap-1.5 shrink-0 ml-2">
-                        <span className="text-[11px] font-mono text-slate-400">{cfg.code}</span>
+                        <span className="text-[11px] text-slate-400">{cfg.code}</span>
                         {isActive && <Check size={14} className="shrink-0" />}
                       </span>
                     </button>
@@ -832,7 +833,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
         key: orderData.keyId,
         amount: orderData.amount,
         currency: orderData.currency,
-        name: 'VIMS Enterprise',
+        name: 'VIMS',
         description: `${plan.name} — 40% Initial Kickoff Payment`,
         order_id: orderData.orderId,
         image: '/images/brand/vims-logo.webp',
@@ -842,7 +843,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
           contact: phone,
         },
         theme: {
-          color: '#1D4ED8',
+          color: '#5B2F98',
         },
         modal: {
           ondismiss: () => setPaying(false),
@@ -914,16 +915,16 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
       ? `${currency.region} (${currency.code})`
       : 'India (INR)';
     if (plan.isCustomQuote) {
-      const message = `Hi VIMS Enterprise, I'd like to request a custom quote for *${plan.name}* (${regionLabel}). Please share the next steps and timeline.`;
+      const message = `Hi VIMS, I'd like to request a custom quote for *${plan.name}* (${regionLabel}). Please share the next steps and timeline.`;
       return `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(message)}`;
     }
     const price = formatCurrencyPrice(plan.baseInr, currency);
-    const message = `Hi VIMS Enterprise, I'm interested in the *${plan.name}* plan (${price.main} ${price.note}) for ${regionLabel}. Please share the next steps and timeline.`;
+    const message = `Hi VIMS, I'm interested in the *${plan.name}* plan (${price.main} ${price.note}) for ${regionLabel}. Please share the next steps and timeline.`;
     return `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(message)}`;
   };
 
   return (
-    <div className="bg-white dark:bg-[#0B0F19] min-h-screen">
+    <div className="bg-white dark:bg-[#130926] min-h-screen">
       <AnimatePresence mode="wait">
         {selectedPlan && selectedPlanPricing ? (
           /* ------------------------------------------------------------- */
@@ -956,17 +957,17 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
               <div className="lg:col-span-7 space-y-6">
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-50 dark:bg-violet-500/15 text-[#5B2F98] dark:text-violet-300">
                       <Layers size={13} />
                       <span>{selectedPlan.tagline}</span>
                     </span>
                     {selectedPlan.popular && (
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#1D4ED8] text-white">
+                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#5B2F98] text-white">
                         <Sparkles size={12} /> Most Popular
                       </span>
                     )}
                     {selectedPlan.supportBadge && (
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 dark:bg-teal-500/15 text-[#0F766E] dark:text-teal-400">
+                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 dark:bg-sky-500/15 text-[#1F6FAE] dark:text-sky-400">
                         <ShieldCheck size={13} /> {selectedPlan.supportBadge}
                       </span>
                     )}
@@ -981,15 +982,15 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                 </div>
 
                 {/* Included Features Card */}
-                <div className="rounded-3xl bg-[#F8F7F4] dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+                <div className="rounded-3xl bg-[#F3EFF9] dark:bg-[#1D1036] border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
                   <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white mb-5">
                     What&apos;s Included in This Package
                   </h2>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     {selectedPlan.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5 text-sm text-slate-700 dark:text-slate-200">
-                        <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-teal-100 dark:bg-teal-500/20 flex items-center justify-center">
-                          <Check size={12} className="text-[#0F766E] dark:text-teal-400 stroke-[3]" />
+                        <span className="mt-0.5 flex-shrink-0 w-5 h-5 rounded-full bg-sky-100 dark:bg-sky-500/20 flex items-center justify-center">
+                          <Check size={12} className="text-[#1F6FAE] dark:text-sky-400 stroke-[3]" />
                         </span>
                         <span>{feat}</span>
                       </li>
@@ -998,25 +999,25 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                 </div>
 
                 {/* Key Deliverables */}
-                <div className="rounded-3xl bg-white dark:bg-[#111827]/70 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
+                <div className="rounded-3xl bg-white dark:bg-[#1D1036]/70 border border-slate-200 dark:border-slate-800 p-6 sm:p-8">
                   <h2 className="text-lg font-display font-bold text-slate-900 dark:text-white mb-4">
                     Delivery &amp; Engineering Scope
                   </h2>
                   <ul className="space-y-3">
                     {selectedPlan.deliverables.map((item) => (
                       <li key={item} className="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
-                        <CheckCircle2 size={17} className="text-[#1D4ED8] dark:text-blue-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 size={17} className="text-[#5B2F98] dark:text-violet-300 shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                   <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-6 text-xs text-slate-500 dark:text-slate-400">
                     <span className="inline-flex items-center gap-1.5 font-semibold">
-                      <Clock size={14} className="text-[#1D4ED8] dark:text-blue-400" />
+                      <Clock size={14} className="text-[#5B2F98] dark:text-violet-300" />
                       Est. Delivery: <strong className="text-slate-900 dark:text-white">{selectedPlan.timeline}</strong>
                     </span>
                     <span className="inline-flex items-center gap-1.5">
-                      <ShieldCheck size={14} className="text-[#0F766E] dark:text-teal-400" />
+                      <ShieldCheck size={14} className="text-[#1F6FAE] dark:text-sky-400" />
                       Best for: <strong className="text-slate-800 dark:text-slate-200">{selectedPlan.bestFor}</strong>
                     </span>
                   </div>
@@ -1026,10 +1027,10 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
               {/* Right Column: Sticky Razorpay Initial Payment → Auto Meeting Scheduler */}
               <div className="lg:col-span-5 lg:sticky lg:top-28">
                 {paymentSuccess ? (
-                  <div className="rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#0F766E] shadow-xl shadow-teal-900/10 p-6 sm:p-8 space-y-5">
+                  <div className="rounded-3xl bg-white dark:bg-[#1D1036] border-2 border-[#1F6FAE] shadow-xl shadow-sky-900/10 p-6 sm:p-8 space-y-5">
                     <div className="flex items-start gap-3">
-                      <span className="w-10 h-10 rounded-full bg-teal-100 dark:bg-teal-500/20 flex items-center justify-center shrink-0">
-                        <CheckCircle2 size={22} className="text-[#0F766E] dark:text-teal-400" />
+                      <span className="w-10 h-10 rounded-full bg-sky-100 dark:bg-sky-500/20 flex items-center justify-center shrink-0">
+                        <CheckCircle2 size={22} className="text-[#1F6FAE] dark:text-sky-400" />
                       </span>
                       <div>
                         <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">
@@ -1041,14 +1042,14 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                             {paymentSuccess.amountDisplay}
                           </strong>
                         </p>
-                        <p className="text-[11px] font-mono text-slate-400 mt-1">
+                        <p className="text-[11px] text-slate-400 mt-1">
                           ID: {paymentSuccess.paymentId}
                         </p>
                       </div>
                     </div>
 
                     <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-                      <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                      <div className="flex items-center gap-2 text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                         <Calendar size={13} />
                         <span>Step 2: Schedule Your Kickoff Meeting</span>
                       </div>
@@ -1056,7 +1057,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                       <div className="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white h-[430px]">
                         <iframe
                           src={`${COMPANY_CONTACT.bookingUrl}?name=${encodeURIComponent(customer.name)}&email=${encodeURIComponent(customer.email)}`}
-                          title="Schedule VIMS Enterprise Kickoff Meeting"
+                          title="Schedule VIMS Kickoff Meeting"
                           className="w-full h-full border-0"
                         />
                       </div>
@@ -1065,7 +1066,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                         href={`${COMPANY_CONTACT.bookingUrl}?name=${encodeURIComponent(customer.name)}&email=${encodeURIComponent(customer.email)}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full py-3 px-4 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
+                        className="w-full py-3 px-4 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
                       >
                         <Calendar size={15} />
                         <span>Open Scheduler in Full Screen</span>
@@ -1074,11 +1075,11 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
 
                       <a
                         href={`https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(
-                          `Hi VIMS Enterprise! I just paid the initial kickoff payment (${paymentSuccess.amountDisplay}) for *${paymentSuccess.planName}*. Payment ID: ${paymentSuccess.paymentId}. Name: ${customer.name}. Please confirm our kickoff meeting!`
+                          `Hi VIMS! I just paid the initial kickoff payment (${paymentSuccess.amountDisplay}) for *${paymentSuccess.planName}*. Payment ID: ${paymentSuccess.paymentId}. Name: ${customer.name}. Please confirm our kickoff meeting!`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full py-3 px-4 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
+                        className="w-full py-3 px-4 rounded-xl bg-[#1F6FAE] hover:bg-[#0D655E] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
                       >
                         <MessageSquare size={15} />
                         <span>Send Confirmation on WhatsApp</span>
@@ -1086,13 +1087,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                     </div>
                   </div>
                 ) : selectedPlan.isCustomQuote ? (
-                  <div className="rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1D4ED8]/80 shadow-xl shadow-blue-900/5 dark:shadow-blue-900/20 p-6 sm:p-8 space-y-5">
+                  <div className="rounded-3xl bg-white dark:bg-[#1D1036] border-2 border-[#5B2F98]/80 shadow-xl shadow-blue-900/5 dark:shadow-blue-900/20 p-6 sm:p-8 space-y-5">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                        <span className="text-sm text-slate-400">
                           Custom Enterprise Scope
                         </span>
-                        <span className="text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">
+                        <span className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">
                           {currency.flag} {currency.region}
                         </span>
                       </div>
@@ -1114,7 +1115,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                         onClick={() =>
                           onOpenBooking(`${selectedPlan.name} — Custom Quote (${currency.code})`)
                         }
-                        className="w-full py-3.5 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all"
+                        className="w-full py-3.5 px-5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all"
                       >
                         <Calendar size={15} />
                         <span>Schedule Strategy Call</span>
@@ -1125,7 +1126,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                         href={buildWhatsAppHref(selectedPlan)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full py-3 px-4 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
+                        className="w-full py-3 px-4 rounded-xl bg-[#1F6FAE] hover:bg-[#0D655E] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all"
                       >
                         <MessageSquare size={15} />
                         <span>Request Quote on WhatsApp</span>
@@ -1133,14 +1134,14 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                     </div>
 
                     <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                      <div className="text-sm text-slate-400 flex items-center gap-1.5">
                         <CreditCard size={12} /> Payment Milestones
                       </div>
                       <div className="grid grid-cols-3 gap-2">
                         {MILESTONE_STEPS.map((m) => (
                           <div
                             key={m.step}
-                            className="rounded-xl bg-[#F8F7F4] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-2 text-center"
+                            className="rounded-xl bg-[#F3EFF9] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-2 text-center"
                           >
                             <div className="text-[11px] font-display font-bold text-slate-900 dark:text-white">
                               {m.title}
@@ -1155,13 +1156,13 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                     </p>
                   </div>
                 ) : (
-                  <div className="rounded-3xl bg-white dark:bg-[#111827] border-2 border-[#1D4ED8]/80 shadow-xl shadow-blue-900/5 dark:shadow-blue-900/20 p-6 sm:p-8 space-y-5">
+                  <div className="rounded-3xl bg-white dark:bg-[#1D1036] border-2 border-[#5B2F98]/80 shadow-xl shadow-blue-900/5 dark:shadow-blue-900/20 p-6 sm:p-8 space-y-5">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <span className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                        <span className="text-sm text-slate-400">
                           Full Package Price
                         </span>
-                        <span className="text-xs font-semibold text-[#1D4ED8] dark:text-blue-400">
+                        <span className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">
                           {currency.flag} {currency.region}
                         </span>
                       </div>
@@ -1182,16 +1183,16 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
 
                       {/* Initial Kickoff Advance Callout */}
                       {selectedAdvancePricing && (
-                        <div className="mt-4 rounded-2xl bg-blue-50 dark:bg-blue-500/10 border border-blue-200/80 dark:border-blue-500/25 p-3.5 flex items-center justify-between gap-3">
+                        <div className="mt-4 rounded-2xl bg-violet-50 dark:bg-violet-500/10 border border-blue-200/80 dark:border-blue-500/25 p-3.5 flex items-center justify-between gap-3">
                           <div>
-                            <div className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                            <div className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                               Initial Kickoff Advance (40%)
                             </div>
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                               Pay now &amp; schedule your meeting instantly
                             </div>
                           </div>
-                          <div className="text-2xl font-display font-bold text-[#1D4ED8] dark:text-blue-300 shrink-0">
+                          <div className="text-2xl font-display font-bold text-[#5B2F98] dark:text-blue-300 shrink-0">
                             {selectedAdvancePricing.main}
                           </div>
                         </div>
@@ -1205,21 +1206,21 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                         placeholder="Your Full Name *"
                         value={customer.name}
                         onChange={(e) => setCustomer((p) => ({ ...p, name: e.target.value }))}
-                        className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/50"
+                        className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5B2F98]/50"
                       />
                       <input
                         type="tel"
                         placeholder="WhatsApp / Phone Number *"
                         value={customer.phone}
                         onChange={(e) => setCustomer((p) => ({ ...p, phone: e.target.value }))}
-                        className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/50"
+                        className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5B2F98]/50"
                       />
                       <input
                         type="email"
                         placeholder="Email Address *"
                         value={customer.email}
                         onChange={(e) => setCustomer((p) => ({ ...p, email: e.target.value }))}
-                        className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/50"
+                        className="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#5B2F98]/50"
                       />
                     </div>
 
@@ -1235,7 +1236,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                         type="button"
                         disabled={paying}
                         onClick={() => handlePayInitialAdvance(selectedPlan)}
-                        className="w-full py-3.5 px-5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] disabled:opacity-60 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all"
+                        className="w-full py-3.5 px-5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] disabled:opacity-60 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all"
                       >
                         {paying ? (
                           <>
@@ -1271,7 +1272,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                           href={buildWhatsAppHref(selectedPlan)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="py-2.5 px-3 rounded-xl bg-[#0F766E] hover:bg-[#0D655E] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
+                          className="py-2.5 px-3 rounded-xl bg-[#1F6FAE] hover:bg-[#0D655E] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
                         >
                           <MessageSquare size={14} />
                           <span>WhatsApp Quote</span>
@@ -1281,14 +1282,14 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
 
                     {/* Milestone Summary */}
                     <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-slate-800">
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                      <div className="text-sm text-slate-400 flex items-center gap-1.5">
                         <CreditCard size={12} /> Payment Milestones
                       </div>
                       <div className="grid grid-cols-3 gap-2">
                         {MILESTONE_STEPS.map((m) => (
                           <div
                             key={m.step}
-                            className="rounded-xl bg-[#F8F7F4] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-2 text-center"
+                            className="rounded-xl bg-[#F3EFF9] dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-2 text-center"
                           >
                             <div className="text-[11px] font-display font-bold text-slate-900 dark:text-white">
                               {m.title}
@@ -1318,24 +1319,16 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            {/* Hero Header */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-8 text-center">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] dark:text-blue-400 border border-blue-200/70 dark:border-blue-500/25 mb-3">
-                <Sparkles size={12} />
-                Pricing
-              </span>
-
-              <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-slate-900 dark:text-white max-w-3xl mx-auto leading-tight">
-                Simple, Clear <span className="text-[#1D4ED8] dark:text-blue-400">Pricing.</span>
-              </h1>
-
-              <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-xl mx-auto">
-                Websites, E-Commerce, SAAS, Apps &amp; Custom Solutions.
-              </p>
-            </section>
+            {/* Opening: five plans as five towers */}
+            <HeroSection
+              headline="Simple, clear pricing."
+              subtext="Websites, E-Commerce, SAAS, Apps & Custom Solutions."
+              scene="plans"
+              ground="mist"
+            />
 
             {/* Primary Row: First 3 Plans (Static / E-Commerce / Web Application) */}
-            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 {PRICING_PLANS.slice(0, 3).map((plan) => {
                   const price = formatCurrencyPrice(plan.baseInr, currency);
@@ -1380,7 +1373,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
             <section className="editorial-section-alt py-16">
               <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center max-w-2xl mx-auto mb-10">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                  <span className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                     How Engagement Works
                   </span>
                   <h2 className="mt-2 text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
@@ -1391,9 +1384,9 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                   {MILESTONE_STEPS.map((m) => (
                     <div
                       key={m.step}
-                      className="rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-6"
+                      className="rounded-2xl bg-white dark:bg-[#1D1036] border border-slate-200 dark:border-slate-800 p-6"
                     >
-                      <span className="text-xs font-mono font-bold text-[#1D4ED8] dark:text-blue-400">
+                      <span className="text-xs font-bold text-[#5B2F98] dark:text-violet-300">
                         STEP {m.step}
                       </span>
                       <h3 className="mt-2 text-lg font-display font-bold text-slate-900 dark:text-white">
@@ -1409,7 +1402,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
             {/* FAQs */}
             <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
               <div className="text-center mb-10">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#0F766E] dark:text-teal-400 font-semibold">
+                <span className="inline-flex items-center gap-1.5 text-sm text-[#1F6FAE] dark:text-sky-400 font-semibold">
                   <HelpCircle size={13} /> Pricing FAQs
                 </span>
                 <h2 className="mt-2 text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
@@ -1421,7 +1414,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                 {FAQS.map((faq) => (
                   <div
                     key={faq.q}
-                    className="rounded-2xl bg-[#F8F7F4] dark:bg-[#111827] border border-slate-200 dark:border-slate-800 p-5 sm:p-6"
+                    className="rounded-2xl bg-[#F3EFF9] dark:bg-[#1D1036] border border-slate-200 dark:border-slate-800 p-5 sm:p-6"
                   >
                     <h3 className="text-base font-display font-bold text-slate-900 dark:text-white">
                       {faq.q}
@@ -1461,13 +1454,13 @@ const PricingCard: React.FC<PricingCardProps> = ({
     <div
       className={`relative flex flex-col rounded-3xl p-7 sm:p-8 transition-all duration-300 ${
         isPopular
-          ? 'bg-gradient-to-b from-blue-50/90 via-white to-white dark:from-[#172554]/50 dark:via-[#111827] dark:to-[#0F1420] border-2 border-[#1D4ED8] shadow-xl shadow-blue-600/10 dark:shadow-blue-900/30'
-          : 'bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 hover:border-[#1D4ED8]/50 dark:hover:border-blue-500/50 hover:shadow-lg'
+          ? 'bg-gradient-to-b from-blue-50/90 via-white to-white dark:from-[#172554]/50 dark:via-[#1D1036] dark:to-[#1B0D33] border-2 border-[#5B2F98] shadow-xl shadow-blue-600/10 dark:shadow-blue-900/30'
+          : 'bg-white dark:bg-[#1D1036] border border-slate-200 dark:border-slate-800 hover:border-[#5B2F98]/50 dark:hover:border-blue-500/50 hover:shadow-lg'
       }`}
     >
       {/* Top Badge */}
       {isPopular && (
-        <div className="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-[#1D4ED8] text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
+        <div className="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-[#5B2F98] text-white text-[11px] font-bold uppercase tracking-wider shadow-md">
           Most Popular
         </div>
       )}
@@ -1506,12 +1499,12 @@ const PricingCard: React.FC<PricingCardProps> = ({
 
         <div className="flex flex-wrap items-center gap-2">
           {plan.supportBadge && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 dark:bg-teal-500/15 text-[#0F766E] dark:text-teal-400">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-50 dark:bg-sky-500/15 text-[#1F6FAE] dark:text-sky-400">
               <ShieldCheck size={11} />
               {plan.supportBadge}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-slate-400">
+          <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
             <Clock size={11} /> {plan.timeline}
           </span>
         </div>
@@ -1526,7 +1519,7 @@ const PricingCard: React.FC<PricingCardProps> = ({
           >
             <Check
               size={16}
-              className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-0.5 stroke-[2.5]"
+              className="text-[#1F6FAE] dark:text-sky-400 shrink-0 mt-0.5 stroke-[2.5]"
             />
             <span>{feature}</span>
           </li>
@@ -1539,8 +1532,8 @@ const PricingCard: React.FC<PricingCardProps> = ({
         onClick={onSelect}
         className={`mt-8 w-full py-3.5 px-5 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all ${
           isPopular
-            ? 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white shadow-md shadow-blue-600/20'
-            : 'bg-slate-900 hover:bg-[#1D4ED8] dark:bg-white/10 dark:hover:bg-[#1D4ED8] text-white border border-transparent dark:border-slate-700/80 dark:hover:border-[#1D4ED8]'
+            ? 'bg-[#5B2F98] hover:bg-[#4A2480] text-white shadow-md shadow-blue-600/20'
+            : 'bg-slate-900 hover:bg-[#5B2F98] dark:bg-white/10 dark:hover:bg-[#5B2F98] text-white border border-transparent dark:border-slate-700/80 dark:hover:border-[#5B2F98]'
         }`}
       >
         <span>{plan.ctaLabel}</span>

@@ -11,8 +11,11 @@ import {
   ArrowUpRight,
   ExternalLink,
 } from 'lucide-react';
+import ServiceGlyph from './ServiceGlyph';
 import { useTheme } from '../contexts/ThemeContext';
 import { motion, AnimatePresence } from 'motion/react';
+
+export const PLUM_PAGES = [Page.Home, Page.About, Page.Contact];
 
 interface NavbarProps {
   activePage: Page;
@@ -67,14 +70,19 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
     setIsSolutionsOpen(false);
   };
 
+  // Over a plum opening the bar is clear until the visitor scrolls
+  const clear = PLUM_PAGES.includes(activePage) && !isScrolled && !isOpen;
+
   const isPillarActive = CORE_PILLARS.some((p) => p.page === activePage);
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 dark:bg-[#0B0F19]/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 shadow-sm'
-          : 'bg-white/85 dark:bg-[#0B0F19]/85 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50'
+        clear
+          ? 'bg-transparent border-b border-transparent'
+          : isScrolled
+          ? 'bg-white/95 dark:bg-[#130926]/95 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800 shadow-sm'
+          : 'bg-white/85 dark:bg-[#130926]/85 backdrop-blur-md border-b border-slate-200/50 dark:border-slate-800/50'
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -87,11 +95,13 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
           >
             <img
               src="/images/brand/vims-logo.webp"
-              alt="VIMS Enterprise"
+              alt="VIMS"
               className="w-9 h-9 object-contain rounded-xl border border-slate-200 dark:border-slate-700 group-hover:scale-105 transition-transform"
             />
-            <span className="text-lg sm:text-xl font-display font-bold tracking-tight text-slate-900 dark:text-white leading-none">
-              VIMS <span className="font-medium text-slate-500 dark:text-slate-400">Enterprise</span>
+            <span className={`text-xl sm:text-2xl font-display font-bold tracking-tight leading-none pt-1 ${
+                clear ? 'text-white' : 'text-slate-900 dark:text-white'
+              }`}>
+              VIMS
             </span>
           </button>
 
@@ -102,8 +112,8 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
               onClick={() => handleLinkClick(Page.Home)}
               className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                 activePage === Page.Home
-                  ? 'text-[#1D4ED8] dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? clear ? 'text-white bg-white/15' : 'text-[#5B2F98] dark:text-violet-300 bg-violet-50 dark:bg-violet-500/10'
+                  : clear ? 'text-white/90 hover:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Home
@@ -127,14 +137,14 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                 aria-expanded={isSolutionsOpen}
                 className={`flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isPillarActive
-                    ? 'text-[#1D4ED8] dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    ? clear ? 'text-white bg-white/15' : 'text-[#5B2F98] dark:text-violet-300 bg-violet-50 dark:bg-violet-500/10'
+                    : clear ? 'text-white/90 hover:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <span>Solutions</span>
                 <ChevronDown
                   size={14}
-                  className={`transition-transform duration-200 ${isSolutionsOpen ? 'rotate-180 text-[#1D4ED8]' : ''}`}
+                  className={`transition-transform duration-200 ${isSolutionsOpen ? 'rotate-180 text-[#5B2F98]' : ''}`}
                 />
               </button>
 
@@ -145,7 +155,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.98 }}
                     transition={{ duration: 0.16 }}
-                    className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[540px] bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-3.5 z-50"
+                    className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-[540px] bg-white dark:bg-[#1D1036] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl p-3.5 z-50"
                   >
                     <div className="grid grid-cols-2 gap-2">
                       {CORE_PILLARS.map((pillar) => (
@@ -155,17 +165,13 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                           onClick={() => handleLinkClick(pillar.page)}
                           className={`group flex items-center gap-3 text-left p-2.5 rounded-xl transition-all ${
                             activePage === pillar.page
-                              ? 'bg-blue-50 dark:bg-blue-500/15'
-                              : 'hover:bg-[#F8F7F4] dark:hover:bg-white/5'
+                              ? 'bg-violet-50 dark:bg-violet-500/15'
+                              : 'hover:bg-[#F3EFF9] dark:hover:bg-white/5'
                           }`}
                         >
-                          <img
-                            src={pillar.imageUrl}
-                            alt={pillar.shortTitle}
-                            className="w-11 h-11 rounded-lg object-cover shrink-0"
-                          />
+                          <ServiceGlyph page={pillar.page} />
                           <div className="min-w-0 flex-1">
-                            <span className="block text-sm font-display font-bold text-slate-900 dark:text-white truncate group-hover:text-[#1D4ED8] transition-colors">
+                            <span className="block text-sm font-display font-bold text-slate-900 dark:text-white truncate group-hover:text-[#5B2F98] transition-colors">
                               {pillar.shortTitle}
                             </span>
                             <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
@@ -181,24 +187,24 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                           setIsSolutionsOpen(false);
                           onOpenBooking('Custom B2B Strategy');
                         }}
-                        className="group flex items-center justify-between p-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-left text-white transition-all"
+                        className="group flex items-center justify-between p-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-left text-white transition-all"
                       >
                         <div>
                           <div className="text-xs font-display font-bold">Book a Discovery Call</div>
-                          <div className="text-[11px] text-blue-100 mt-0.5">30-Min Architecture Sync</div>
+                          <div className="text-[11px] text-violet-100 mt-0.5">30-Min Architecture Sync</div>
                         </div>
                         <ArrowUpRight size={16} className="shrink-0" />
                       </button>
                     </div>
 
                     <div className="mt-2.5 pt-2.5 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between px-2 text-[11px]">
-                      <span className="font-mono uppercase tracking-wider text-slate-400">VIMS Group</span>
+                      <span className=" text-slate-400">VIMS Group</span>
                       <div className="flex items-center gap-5">
                         <a
                           href={GROUP_PLATFORMS.jilljill.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8]"
+                          className="inline-flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200 hover:text-[#5B2F98]"
                         >
                           <span>Jill-Jill Voice</span>
                           <ExternalLink size={11} />
@@ -207,7 +213,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                           href={GROUP_PLATFORMS.embskills.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200 hover:text-[#1D4ED8]"
+                          className="inline-flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200 hover:text-[#5B2F98]"
                         >
                           <span>Embedded Skills</span>
                           <ExternalLink size={11} />
@@ -236,8 +242,8 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                   onClick={() => handleLinkClick(item.page)}
                   className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                     isAct
-                      ? 'text-[#1D4ED8] dark:text-blue-400 bg-blue-50 dark:bg-blue-500/10'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      ? clear ? 'text-white bg-white/15' : 'text-[#5B2F98] dark:text-violet-300 bg-violet-50 dark:bg-violet-500/10'
+                      : clear ? 'text-white/90 hover:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   {item.label}
@@ -252,7 +258,9 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle color theme"
-              className="p-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className={`p-2.5 rounded-lg transition-colors ${
+                clear ? 'text-white hover:bg-white/15' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
             >
               {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
             </button>
@@ -260,7 +268,9 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
             <button
               type="button"
               onClick={() => onOpenBooking()}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold tracking-wide bg-[#1D4ED8] hover:bg-[#1E40AF] text-white shadow-sm transition-all"
+              className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                clear ? 'bg-white text-[#3A1C6B] hover:bg-[#D8EFFC]' : 'bg-[#5B2F98] hover:bg-[#4A2480] text-white'
+              }`}
             >
               <Calendar size={14} />
               <span>Book a Call</span>
@@ -273,7 +283,9 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
               type="button"
               onClick={toggleTheme}
               aria-label="Toggle color theme"
-              className="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className={`p-2.5 rounded-lg transition-colors ${
+                clear ? 'text-white hover:bg-white/15' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
             >
               {theme === 'light' ? <Moon size={19} /> : <Sun size={19} />}
             </button>
@@ -281,7 +293,9 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
               type="button"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle navigation menu"
-              className="p-2 rounded-lg text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+              className={`p-2.5 rounded-lg transition-colors ${
+                clear ? 'text-white hover:bg-white/15' : 'text-slate-900 dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
             >
               {isOpen ? <X size={23} /> : <Menu size={23} />}
             </button>
@@ -296,20 +310,20 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white dark:bg-[#0B0F19] border-b border-slate-200 dark:border-slate-800 overflow-hidden"
+            className="lg:hidden bg-white dark:bg-[#130926] border-b border-slate-200 dark:border-slate-800 overflow-hidden"
           >
             <div className="px-4 py-4 space-y-1 max-h-[82vh] overflow-y-auto">
               <button
                 type="button"
                 onClick={() => handleLinkClick(Page.Home)}
                 className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
-                  activePage === Page.Home ? 'bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8]' : 'text-slate-700 dark:text-slate-200'
+                  activePage === Page.Home ? 'bg-violet-50 dark:bg-violet-500/15 text-[#5B2F98]' : 'text-slate-700 dark:text-slate-200'
                 }`}
               >
                 Home
               </button>
 
-              <div className="pt-2 pb-1 px-3.5 text-[11px] font-mono uppercase tracking-wider text-slate-400">
+              <div className="pt-2 pb-1 px-3.5 text-sm text-slate-400">
                 Solutions
               </div>
 
@@ -320,12 +334,12 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                   onClick={() => handleLinkClick(pillar.page)}
                   className={`w-full text-left px-3.5 py-2.5 rounded-xl flex items-center justify-between ${
                     activePage === pillar.page
-                      ? 'bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8] font-semibold'
+                      ? 'bg-violet-50 dark:bg-violet-500/15 text-[#5B2F98] font-semibold'
                       : 'text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800'
                   }`}
                 >
                   <span className="text-sm">{pillar.shortTitle}</span>
-                  <span className="text-[11px] font-mono text-slate-400">{pillar.badge}</span>
+                  <span className="text-[11px] text-slate-400">{pillar.badge}</span>
                 </button>
               ))}
 
@@ -334,7 +348,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                   type="button"
                   onClick={() => handleLinkClick(Page.Pricing)}
                   className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium ${
-                    activePage === Page.Pricing ? 'bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8]' : 'text-slate-700 dark:text-slate-200'
+                    activePage === Page.Pricing ? 'bg-violet-50 dark:bg-violet-500/15 text-[#5B2F98]' : 'text-slate-700 dark:text-slate-200'
                   }`}
                 >
                   Pricing
@@ -343,7 +357,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                   type="button"
                   onClick={() => handleLinkClick(Page.About)}
                   className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium ${
-                    activePage === Page.About ? 'bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8]' : 'text-slate-700 dark:text-slate-200'
+                    activePage === Page.About ? 'bg-violet-50 dark:bg-violet-500/15 text-[#5B2F98]' : 'text-slate-700 dark:text-slate-200'
                   }`}
                 >
                   About
@@ -352,7 +366,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                   type="button"
                   onClick={() => handleLinkClick(Page.Contact)}
                   className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-medium ${
-                    activePage === Page.Contact ? 'bg-blue-50 dark:bg-blue-500/15 text-[#1D4ED8]' : 'text-slate-700 dark:text-slate-200'
+                    activePage === Page.Contact ? 'bg-violet-50 dark:bg-violet-500/15 text-[#5B2F98]' : 'text-slate-700 dark:text-slate-200'
                   }`}
                 >
                   Contact
@@ -366,7 +380,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                     setIsOpen(false);
                     onOpenBooking();
                   }}
-                  className="w-full py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold flex items-center justify-center gap-2"
+                  className="w-full py-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-sm font-semibold flex items-center justify-center gap-2"
                 >
                   <Calendar size={16} />
                   <span>Book a Call</span>

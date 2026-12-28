@@ -12,19 +12,19 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        poppins: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        sans: ['"Inter"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Anek Latin"', '"Anek Tamil"', '"Anek Devanagari"', 'system-ui', 'sans-serif'],
+        poppins: ['"Anek Latin"', '"Anek Tamil"', '"Anek Devanagari"', 'system-ui', 'sans-serif'],
+        sans: ['"Anek Latin"', '"Anek Tamil"', '"Anek Devanagari"', 'system-ui', 'sans-serif'],
+        mono: ['"Anek Latin"', '"Anek Tamil"', '"Anek Devanagari"', 'system-ui', 'sans-serif'],
       },
       colors: {
         brand: {
-          DEFAULT: '#1D4ED8',
-          hover: '#1E40AF',
-          soft: '#EFF6FF',
+          DEFAULT: '#5B2F98',
+          hover: '#4A2480',
+          soft: '#F0EBF8',
         },
-        'stone-surface': '#F8F7F4',
-        'teal-brand': '#0F766E',
+        'stone-surface': '#F3EFF9',
+        'sky-brand': '#1F6FAE',
         'amber-brand': '#B45309',
       },
       borderRadius: {

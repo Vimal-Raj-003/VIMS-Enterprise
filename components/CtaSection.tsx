@@ -8,10 +8,10 @@ interface CtaSectionProps {
 
 const CtaSection: React.FC<CtaSectionProps> = ({ onOpenBooking }) => {
   return (
-    <section className="py-16 md:py-22 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0B0F19]">
+    <section className="py-16 md:py-22 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#130926]">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-8 space-y-4">
-          <div className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+          <div className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
             Direct Engineering Consultation
           </div>
 
@@ -20,18 +20,18 @@ const CtaSection: React.FC<CtaSectionProps> = ({ onOpenBooking }) => {
           </h2>
 
           <p className="text-slate-600 dark:text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
-            Speak directly with Founder &amp; CEO Gowthamraj Mahadevan and the VIMS Enterprise engineering team to map your Voice AI, Website, Automation, HMS, or Academy roadmap.
+            Speak directly with Founder &amp; CEO Gowthamraj Mahadevan and the VIMS engineering team to map your Voice AI, Website, Automation, HMS, or Academy roadmap.
           </p>
 
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400 pt-1">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-[#0F766E] dark:text-teal-400" /> 30-Min Google Meet
+              <CheckCircle2 size={14} className="text-[#1F6FAE] dark:text-sky-400" /> 30-Min Google Meet
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-[#0F766E] dark:text-teal-400" /> Clear Scope Walkthrough
+              <CheckCircle2 size={14} className="text-[#1F6FAE] dark:text-sky-400" /> Clear Scope Walkthrough
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-[#0F766E] dark:text-teal-400" /> Direct Executive WhatsApp
+              <CheckCircle2 size={14} className="text-[#1F6FAE] dark:text-sky-400" /> Direct Executive WhatsApp
             </span>
           </div>
         </div>
@@ -40,7 +40,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({ onOpenBooking }) => {
           <button
             type="button"
             onClick={() => onOpenBooking()}
-            className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm shadow-sm transition-all"
+            className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white font-semibold text-sm shadow-sm transition-all"
           >
             <Calendar size={17} />
             <span>Book a Discovery Call</span>
@@ -51,9 +51,9 @@ const CtaSection: React.FC<CtaSectionProps> = ({ onOpenBooking }) => {
             href={COMPANY_CONTACT.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-medium text-sm transition-all"
+            className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-medium text-sm transition-all"
           >
-            <MessageSquare size={16} className="text-[#0F766E] dark:text-teal-400" />
+            <MessageSquare size={16} className="text-[#1F6FAE] dark:text-sky-400" />
             <span>WhatsApp {COMPANY_CONTACT.phoneFormatted}</span>
           </a>
         </div>

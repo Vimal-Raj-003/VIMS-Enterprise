@@ -14,14 +14,14 @@ export const GROUP_PLATFORMS = {
 };
 
 export const COMPANY_CONTACT = {
-  companyName: 'VIMS Enterprise',
+  companyName: 'VIMS',
   ceoName: 'Gowthamraj Mahadevan',
   pmName: 'GuruPrasath S',
   email: 'gowtham@vimsenterprise.com',
   phone: '9789692447',
   phoneFormatted: '+91 97896 92447',
   whatsappUrl:
-    'https://wa.me/919789692447?text=Hi%20VIMS%20Enterprise%2C%20I%20visited%20vimsenterprise.com%20and%20would%20like%20to%20schedule%20a%20discovery%20call.',
+    'https://wa.me/919789692447?text=Hi%20VIMS%2C%20I%20visited%20vimsenterprise.com%20and%20would%20like%20to%20schedule%20a%20discovery%20call.',
   bookingUrl: 'https://cal.com/vims-003/vims-enterprise',
   gstin: '33BSRPS0448G1ZH',
   udyam: 'UDYAM-TN-04-0082183',
@@ -36,7 +36,6 @@ export interface SolutionPillarMeta {
   title: string;
   badge: string;
   summary: string;
-  imageUrl: string;
   platformName?: string;
   externalUrl?: string;
   bullets: string[];
@@ -52,7 +51,6 @@ export const CORE_PILLARS: SolutionPillarMeta[] = [
     title: 'Multilingual AI Voice Agents',
     badge: 'Powered by Jill-Jill',
     summary: '24/7 inbound & outbound voice agents that answer naturally, qualify leads, book slots, and sync CRMs.',
-    imageUrl: '/images/human/voice-ai-human.webp',
     platformName: 'Jill-Jill',
     externalUrl: GROUP_PLATFORMS.jilljill.url,
     bullets: [
@@ -60,7 +58,7 @@ export const CORE_PILLARS: SolutionPillarMeta[] = [
       'Live Google Calendar & Cal.com slot booking',
       'Warm human transfer & instant CRM transcripts',
     ],
-    accentColor: '#1D4ED8',
+    accentColor: '#5B2F98',
   },
   {
     index: '02',
@@ -70,7 +68,6 @@ export const CORE_PILLARS: SolutionPillarMeta[] = [
     title: 'Custom Websites & Online Stores',
     badge: 'Web Engineering',
     summary: 'Human-centered corporate sites, custom web apps, and online stores built cleanly around your brand.',
-    imageUrl: '/images/human/web-studio-human.webp',
     bullets: [
       'Bespoke B2B corporate & SaaS React platforms',
       'Full variant catalogs, carts & verified checkouts',
@@ -86,13 +83,12 @@ export const CORE_PILLARS: SolutionPillarMeta[] = [
     title: 'Autonomous Agents & CRM Workflows',
     badge: 'Operational Workflows',
     summary: 'End-to-end CRM, WhatsApp, and grounded AI workflows that remove repetitive manual bottlenecks.',
-    imageUrl: '/images/human/ai-automation-human.webp',
     bullets: [
       'Sub-60s WhatsApp & email lead follow-up engine',
       'Multi-source CRM deduplication (Zoho / HubSpot)',
       'Tool-calling AI agents with human approval gates',
     ],
-    accentColor: '#1D4ED8',
+    accentColor: '#5B2F98',
   },
   {
     index: '04',
@@ -102,7 +98,6 @@ export const CORE_PILLARS: SolutionPillarMeta[] = [
     title: 'VIMS MediCore Hospital OS',
     badge: '40+ Clinical Modules',
     summary: 'Connected hospital platform uniting patient apps, AI clinical scribe, ICU telemetry, and ABDM workflows.',
-    imageUrl: '/images/human/hms-care-human.webp',
     platformName: 'MediCore OS',
     bullets: [
       '21 OP + 19 IP modules incl. OT, ICU & Blood Bank',
@@ -119,7 +114,6 @@ export const CORE_PILLARS: SolutionPillarMeta[] = [
     title: 'Embedded Skills & FDE Academy',
     badge: 'Engineering & AI Talent',
     summary: 'Practical mentorship in automotive ECUs, MATLAB/Simulink MBD, and Forward Deployed AI engineering.',
-    imageUrl: '/images/human/academy-students-human.webp',
     platformName: 'Embedded Skills',
     externalUrl: GROUP_PLATFORMS.embskills.url,
     bullets: [
@@ -127,7 +121,7 @@ export const CORE_PILLARS: SolutionPillarMeta[] = [
       'MATLAB, Simulink & Stateflow MIL / SIL / HIL',
       'Forward Deployed Engineer (FDE) AI mentorship',
     ],
-    accentColor: '#1D4ED8',
+    accentColor: '#5B2F98',
   },
 ];
 
@@ -156,13 +150,13 @@ export const VERIFIED_CLIENTS = [
   },
   {
     name: 'Radent Engineering',
-    logo: '/images/clients/radent-clean.webp',
+    logo: '/images/clients/radent.webp',
     logoDark: '/images/clients/radent-dark.webp',
     sector: 'Precision Manufacturing',
   },
   {
     name: 'Piest Systems',
-    logo: '/images/clients/piest-clean.webp',
+    logo: '/images/clients/piest.webp',
     logoDark: '/images/clients/piest-dark.webp',
     sector: 'Embedded & IoT',
   },
@@ -186,11 +180,32 @@ export const VERIFIED_CLIENTS = [
   },
 ];
 
+export const CLIENT_FEEDBACK = [
+  {
+    company: 'Nangai Pharmacy',
+    sector: 'Healthcare & Retail',
+    quote:
+      'They listened patiently and explained every milestone in clear, practical terms from day one to launch.',
+  },
+  {
+    company: 'Hexuno Technologies',
+    sector: 'Engineering Systems',
+    quote:
+      'We discussed technical requirements openly with their team—and they delivered a clean, reliable platform on schedule.',
+  },
+  {
+    company: 'Radent Engineering',
+    sector: 'Precision Manufacturing',
+    quote:
+      'Engineering-first and approachable. They solve real operational root causes instead of pushing generic templates.',
+  },
+];
+
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'gowtham',
     name: 'Gowthamraj Mahadevan',
-    role: 'Founder & CEO of VIMS Enterprise',
+    role: 'Founder & CEO of VIMS',
     badge: 'Founder & CEO',
     headline:
       'Technology Entrepreneur | Automotive Professional | Business Strategist | LinkedIn Content Creator | Podcaster',
@@ -198,11 +213,11 @@ export const TEAM_MEMBERS: TeamMember[] = [
     shortBio:
       'Technology entrepreneur, automotive professional, and business strategist leading AI-powered business solutions, enterprise software, and digital transformation.',
     description:
-      'Gowthamraj Mahadevan is the Founder and CEO of VIMS Enterprise, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
+      'Gowthamraj Mahadevan is the Founder and CEO of VIMS, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
     bioParagraphs: [
-      'Gowthamraj Mahadevan is the Founder and CEO of VIMS Enterprise, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
+      'Gowthamraj Mahadevan is the Founder and CEO of VIMS, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
       'With a professional background in automotive engineering and technology, Gowthamraj brings together engineering expertise, business strategy and entrepreneurial thinking to develop innovative solutions for modern businesses.',
-      'At VIMS Enterprise, he leads business strategy, product innovation, business development, strategic partnerships and technology initiatives. His focus is on helping businesses leverage Artificial Intelligence (AI), software solutions and automation to improve operational efficiency, strengthen their digital presence and create new growth opportunities.',
+      'At VIMS, he leads business strategy, product innovation, business development, strategic partnerships and technology initiatives. His focus is on helping businesses leverage Artificial Intelligence (AI), software solutions and automation to improve operational efficiency, strengthen their digital presence and create new growth opportunities.',
       'Beyond entrepreneurship, Gowthamraj is an active LinkedIn content creator, working professional and podcast host. He enjoys connecting with entrepreneurs, business leaders, technology professionals and industry experts to exchange ideas, explore opportunities and share knowledge.',
       'Through his podcast journey, he aims to document real-world business stories, leadership experiences, entrepreneurial journeys and industry insights, creating a platform for meaningful conversations and knowledge sharing.',
     ],
@@ -264,7 +279,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     shortBio:
       'Orchestrates sprint execution across Voice AI, custom websites, CRM pipelines, and live client onboarding.',
     description:
-      'GuruPrasath leads project delivery and operational execution across VIMS Enterprise—turning technical blueprints into thoroughly tested web platforms, multilingual voice call flows, and reliable multi-system CRM automations.',
+      'GuruPrasath leads project delivery and operational execution across VIMS—turning technical blueprints into thoroughly tested web platforms, multilingual voice call flows, and reliable multi-system CRM automations.',
     expertise: [
       'Agile Sprint & Delivery Management',
       'Voice Agent QA & Call-Flow Mapping',
@@ -285,7 +300,7 @@ export const SUMMIT_GALLERY: SummitPhoto[] = [
     src: '/images/brand/summit-dr-velumani.webp',
     badge: 'Industry Leadership Connect',
     title: 'With Dr. A. Velumani · Founder, Thyrocare',
-    caption: 'VIMS Enterprise leadership connecting with healthcare & business icon Dr. A. Velumani.',
+    caption: 'VIMS leadership connecting with healthcare & business icon Dr. A. Velumani.',
   },
   {
     id: 'irfan-view',
@@ -298,22 +313,22 @@ export const SUMMIT_GALLERY: SummitPhoto[] = [
 
 export const PAGE_META: Record<Page, { title: string; description: string }> = {
   [Page.Home]: {
-    title: 'VIMS Enterprise — Voice AI, Custom Web Systems, AI Automations, HMS & Engineering Academy',
+    title: 'VIMS: voice AI, websites, AI automation, hospital software and engineering academy',
     description:
-      'VIMS Enterprise Group: Multilingual Voice AI (Jill-Jill), Custom B2B Websites, Autonomous AI Agents, MediCore HMS, and MATLAB/Automotive Academy (Embedded Skills).',
+      'One team in Tamil Nadu for voice AI in Tamil, English and Hindi, custom websites, AI automation, MediCore hospital software and the Embedded Skills engineering academy.',
   },
   [Page.VoiceAgents]: {
-    title: 'Voice AI · Powered by Jill-Jill | VIMS Enterprise',
+    title: 'Voice AI · Powered by Jill-Jill | VIMS',
     description:
       'Multilingual B2B AI voice agents for inbound enquiries, outbound sales, live calendar booking, and automatic CRM sync — powered by Jill-Jill.',
   },
   [Page.WebsiteCreation]: {
-    title: 'Custom Website & E-Commerce Creation | VIMS Enterprise',
+    title: 'Custom Website & E-Commerce Creation | VIMS',
     description:
       'Bespoke B2B corporate websites, custom React web apps, and high-converting online stores engineered around your brand.',
   },
   [Page.AIAutomation]: {
-    title: 'AI Automations & Autonomous Agent Deployments | VIMS Enterprise',
+    title: 'AI Automations & Autonomous Agent Deployments | VIMS',
     description:
       'Production multi-agent pipelines connecting WhatsApp Business, CRM, Meta/LinkedIn Ads, and internal databases.',
   },
@@ -323,42 +338,42 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
       'Visual connected hospital ecosystem: 40+ OP/IP clinical modules, Ambient AI voice scribe, ICU telemetry, PACS/LIS, and ABDM/ABHA apps.',
   },
   [Page.MatlabAcademy]: {
-    title: 'Academy · Embedded Skills & Forward Deployed AI | VIMS Enterprise',
+    title: 'Academy · Embedded Skills & Forward Deployed AI | VIMS',
     description:
       'Hands-on automotive ECU protocols, MATLAB, Simulink & Stateflow MBD via Embedded Skills, plus Forward Deployed Engineer (FDE) AI mentorship.',
   },
   [Page.About]: {
-    title: 'About VIMS Enterprise — Leadership, Story & Summit Recognition',
+    title: 'About VIMS — Leadership, Story & Summit Recognition',
     description:
       'Meet Founder & CEO Gowthamraj Mahadevan, Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
   },
   [Page.Pricing]: {
-    title: 'Pricing & Packages | VIMS Enterprise',
+    title: 'Pricing & Packages | VIMS',
     description:
       'Transparent pricing for Websites, E-Commerce Stores, SAAS, SAAS + Mobile Apps, and Enterprise Custom solutions in INR, USD, AED & AUD.',
   },
   [Page.Contact]: {
-    title: 'Contact VIMS Enterprise — Book a Strategy Call',
+    title: 'Contact VIMS — Book a Strategy Call',
     description:
-      'Schedule a 30-minute discovery call or message VIMS Enterprise directly on WhatsApp (+91 97896 92447) or at gowtham@vimsenterprise.com.',
+      'Schedule a 30-minute discovery call or message VIMS directly on WhatsApp (+91 97896 92447) or at gowtham@vimsenterprise.com.',
   },
   [Page.TeamProfile]: {
-    title: 'Executive Leadership Profile | VIMS Enterprise',
-    description: 'Executive profile and engineering background at VIMS Enterprise.',
+    title: 'Executive Leadership Profile | VIMS',
+    description: 'Executive profile and engineering background at VIMS.',
   },
   [Page.PrivacyPolicy]: {
-    title: 'Privacy Policy | VIMS Enterprise',
+    title: 'Privacy Policy | VIMS',
     description:
-      'Privacy Policy for VIMS Enterprise covering customer data collection, WhatsApp communication, AI voice agents, data security, and deletion requests.',
+      'Privacy Policy for VIMS covering customer data collection, WhatsApp communication, AI voice agents, data security, and deletion requests.',
   },
   [Page.TermsOfService]: {
-    title: 'Terms of Service | VIMS Enterprise',
+    title: 'Terms of Service | VIMS',
     description:
-      'Terms of Service governing access to VIMS Enterprise websites, software platforms, AI deployments, and training programs.',
+      'Terms of Service governing access to VIMS websites, software platforms, AI deployments, and training programs.',
   },
   [Page.DataDeletion]: {
-    title: 'Personal Data Deletion Instructions | VIMS Enterprise',
+    title: 'Personal Data Deletion Instructions | VIMS',
     description:
-      'Instructions to request deletion of personal data held by VIMS Enterprise across web enquiries, WhatsApp, CRM records, and AI voice interactions.',
+      'Instructions to request deletion of personal data held by VIMS across web enquiries, WhatsApp, CRM records, and AI voice interactions.',
   },
 };

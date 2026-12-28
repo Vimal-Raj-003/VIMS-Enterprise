@@ -98,18 +98,10 @@ const AiAutomationPage: React.FC<AiAutomationPageProps> = ({ onOpenBooking }) =>
   const activeFlow = WORKFLOWS[selectedIdx];
 
   return (
-    <div className="bg-white dark:bg-[#0B0F19]">
+    <div className="bg-white dark:bg-[#130926]">
       <HeroSection
-        badge="Autonomous Agents & n8n Pipelines"
-        headline={
-          <>
-            Remove Manual Handoffs{' '}
-            <span className="text-[#1D4ED8] dark:text-blue-400">Across Your Operations.</span>
-          </>
-        }
+        headline="Remove manual handoffs across your operations"
         subtext="Practical multi-agent workflows connecting your ads, website, WhatsApp Business, and CRM so teams spend time serving real customers."
-        imageUrl="/images/human/ai-automation-human.webp"
-        altText="Operations director reviewing streamlined team workflows in sunlit office"
         primaryCta={{
           text: 'Book an Automation Audit',
           onClick: () => onOpenBooking('AI Automation & Agent Audit'),
@@ -118,13 +110,24 @@ const AiAutomationPage: React.FC<AiAutomationPageProps> = ({ onOpenBooking }) =>
           text: 'Inspect Live Pipelines',
           onClick: () => document.getElementById('workflows')?.scrollIntoView({ behavior: 'smooth' }),
         }}
+        scene="flow"
+        ground="paper"
+        turn={{ problem: 'Leads wait in four places. Nobody replies.', answer: 'One CRM, a quick reply, and you stay in charge.' }}
+        chapters={[
+          {
+            scene: 'belt',
+            ground: 'mist',
+            title: 'Agents do the routine work. You approve.',
+            text: 'Tool-calling agents handle documents, the inbox and internal knowledge, and stop at your gate before anything important happens.',
+          },
+        ]}
       />
 
       {/* Open Pipeline Explorer */}
       <section id="workflows" className="py-16 md:py-22 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-blue-400 font-semibold">
+            <p className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
               Interactive Pipeline Explorer
             </p>
             <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
@@ -142,16 +145,16 @@ const AiAutomationPage: React.FC<AiAutomationPageProps> = ({ onOpenBooking }) =>
                   onClick={() => setSelectedIdx(i)}
                   className={`text-left p-5 rounded-xl transition-all ${
                     active
-                      ? 'bg-[#1D4ED8] text-white shadow-sm'
-                      : 'bg-[#F8F7F4] dark:bg-slate-800/70 text-slate-900 dark:text-white hover:bg-slate-200/70'
+                      ? 'bg-[#5B2F98] text-white shadow-sm'
+                      : 'bg-[#F3EFF9] dark:bg-slate-800/70 text-slate-900 dark:text-white hover:bg-slate-200/70'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2.5">
-                    <span className={active ? 'text-white' : 'text-[#1D4ED8] dark:text-blue-400'}>{flow.icon}</span>
-                    <span className="text-[10px] font-mono uppercase tracking-wider opacity-80">{flow.tag}</span>
+                    <span className={active ? 'text-white' : 'text-[#5B2F98] dark:text-violet-300'}>{flow.icon}</span>
+                    <span className="text-sm opacity-80">{flow.tag}</span>
                   </div>
                   <h3 className="text-base font-display font-bold">{flow.title}</h3>
-                  <p className={`text-xs mt-1.5 leading-relaxed ${active ? 'text-blue-100' : 'text-slate-600 dark:text-slate-400'}`}>
+                  <p className={`text-xs mt-1.5 leading-relaxed ${active ? 'text-violet-100' : 'text-slate-600 dark:text-slate-400'}`}>
                     {flow.description}
                   </p>
                 </button>
@@ -160,10 +163,10 @@ const AiAutomationPage: React.FC<AiAutomationPageProps> = ({ onOpenBooking }) =>
           </div>
 
           {/* Open 4-Step Pipeline Trace */}
-          <div className="rounded-2xl bg-[#F8F7F4] dark:bg-[#0F1420] p-7 sm:p-10 space-y-6">
+          <div className="rounded-2xl bg-[#F3EFF9] dark:bg-[#1B0D33] p-7 sm:p-10 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-5">
               <div>
-                <span className="text-xs font-mono uppercase tracking-wider text-[#0F766E] dark:text-teal-400 font-semibold">
+                <span className="text-sm text-[#1F6FAE] dark:text-sky-400 font-semibold">
                   Selected Workflow Topology
                 </span>
                 <h3 className="text-2xl font-display font-bold text-slate-900 dark:text-white mt-1">
@@ -173,7 +176,7 @@ const AiAutomationPage: React.FC<AiAutomationPageProps> = ({ onOpenBooking }) =>
               <button
                 type="button"
                 onClick={() => onOpenBooking(`Automation Pipeline: ${activeFlow.title}`)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-xs font-semibold transition-all"
               >
                 <span>Deploy This Workflow</span>
                 <ArrowRight size={14} />
@@ -183,7 +186,7 @@ const AiAutomationPage: React.FC<AiAutomationPageProps> = ({ onOpenBooking }) =>
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
               {activeFlow.nodes.map((node, idx) => (
                 <div key={node} className="bg-white dark:bg-slate-900 p-4 rounded-xl space-y-1">
-                  <span className="text-[10px] font-mono text-[#1D4ED8] dark:text-blue-400 font-bold">
+                  <span className="text-[10px] text-[#5B2F98] dark:text-violet-300 font-bold">
                     STEP 0{idx + 1}
                   </span>
                   <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white">{node}</div>
@@ -194,7 +197,7 @@ const AiAutomationPage: React.FC<AiAutomationPageProps> = ({ onOpenBooking }) =>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
               {activeFlow.details.map((detail) => (
                 <div key={detail} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-                  <CheckCircle2 size={15} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 size={15} className="text-[#1F6FAE] dark:text-sky-400 shrink-0 mt-0.5" />
                   <span>{detail}</span>
                 </div>
               ))}
@@ -212,7 +215,7 @@ const AiAutomationPage: React.FC<AiAutomationPageProps> = ({ onOpenBooking }) =>
             { icon: <FileText size={19} />, title: 'Documentation & Handover', desc: 'Complete architecture diagrams, runbooks & error monitoring.' },
           ].map((item) => (
             <div key={item.title} className="space-y-2 border-t border-slate-200 dark:border-slate-800 pt-5">
-              <div className="text-[#1D4ED8] dark:text-blue-400">{item.icon}</div>
+              <div className="text-[#5B2F98] dark:text-violet-300">{item.icon}</div>
               <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">{item.title}</h3>
               <p className="text-sm text-slate-600 dark:text-slate-400">{item.desc}</p>
             </div>

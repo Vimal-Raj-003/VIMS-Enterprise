@@ -23,7 +23,6 @@ const WORKFLOW_NODES = [
     step: '01',
     short: 'Patient App & ABHA',
     title: 'Smart Front Office, Queue & ABHA Registration',
-    image: '/images/human/hms-care-human.webp',
     caption: 'Live smartphone queue tokens, ABHA health ID verification, and calm waiting-hall coordination.',
     highlights: ['ABDM / ABHA Instant ID Linking', 'Live Mobile OPD Queue Tracking', 'QR Self Check-In'],
   },
@@ -32,7 +31,6 @@ const WORKFLOW_NODES = [
     step: '02',
     short: 'OPD & AI Scribe',
     title: 'Doctor CPOE & Ambient AI Clinical Voice Scribe',
-    image: '/images/hms/hms-clinical-ai.webp',
     caption: 'Ambient voice notes convert consultations into structured SOAP records, ICD-10 codes, and safety-checked prescriptions.',
     highlights: ['Ambient Consultation to SOAP Note', 'Real-Time Drug-Allergy Checks', 'One-Tap Lab & Scan Orders'],
   },
@@ -41,7 +39,6 @@ const WORKFLOW_NODES = [
     step: '03',
     short: 'PACS & Lab LIS',
     title: 'Barcoded Diagnostics, LIS & Cloud PACS Viewer',
-    image: '/images/hms/hms-pacs-lab.webp',
     caption: 'Barcoded sample tracking from collection to web PACS DICOM viewing and panic-value alerts.',
     highlights: ['Barcoded Sample Lifecycle', 'Cloud Web DICOM / PACS Viewer', 'Immediate Panic-Value Alerts'],
   },
@@ -50,7 +47,6 @@ const WORKFLOW_NODES = [
     step: '04',
     short: 'ICU, NICU & OT',
     title: 'Connected Intensive Care, Telemetry & Operation Theatre',
-    image: '/images/hms/hms-command-center.webp',
     caption: 'Continuous MEWS/SOFA vitals telemetry, OT surgery scheduling, anaesthesia logs, and Blood Bank cross-match.',
     highlights: ['Automated MEWS Vital Escalation', 'Pre / Intra / Post-Op OT Console', 'Bedside Nursing Barcode MAR'],
   },
@@ -59,7 +55,6 @@ const WORKFLOW_NODES = [
     step: '05',
     short: 'FEFO Pharmacy & TPA',
     title: 'FEFO Unit-Dose Pharmacy & Synchronized TPA Discharge',
-    image: '/images/hms/hms-clinical-ai.webp',
     caption: 'Batch expiry shields alongside 4-department parallel IP discharge uniting Doctor, Nurse, Pharmacy & TPA.',
     highlights: ['First-Expiry First-Out Inventory', 'Cashless TPA Pre-Auth Desk', 'Synchronized Ward Discharge'],
   },
@@ -68,7 +63,6 @@ const WORKFLOW_NODES = [
     step: '06',
     short: '3 Mobile Apps & ABDM',
     title: 'Doctor, Nurse & Patient Native iOS / Android Suite',
-    image: '/images/human/hms-care-human.webp',
     caption: 'Dedicated role-based mobile apps built cleanly for ABDM compliance and DPDPA 2023 audit logging.',
     highlights: ['Doctor Rounds & OP Queue App', 'Nursing Bedside Shift App', 'Patient Reports & Rx Vault'],
   },
@@ -76,17 +70,14 @@ const WORKFLOW_NODES = [
 
 const CLINICAL_GALLERY = [
   {
-    src: '/images/hms/hms-command-center.webp',
     label: 'Command & Telemetry Desk',
     title: 'Multi-Specialty Bed, OPD & ICU Command Center',
   },
   {
-    src: '/images/hms/hms-pacs-lab.webp',
     label: 'Diagnostics & Cloud PACS',
     title: 'Integrated LIS Barcode Lab & Radiology Workstation',
   },
   {
-    src: '/images/hms/hms-clinical-ai.webp',
     label: 'Ambient Clinical AI',
     title: 'Voice-to-SOAP Scribe & Drug Safety Intelligence',
   },
@@ -142,18 +133,10 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
   const activeNode = WORKFLOW_NODES[activeNodeIdx];
 
   return (
-    <div className="bg-white dark:bg-[#0B0F19]">
+    <div className="bg-white dark:bg-[#130926]">
       <HeroSection
-        badge="VIMS MediCore OS · Connected Healthcare Platform"
-        headline={
-          <>
-            Hospital Systems Built for{' '}
-            <span className="text-[#0F766E] dark:text-teal-400">Clinicians &amp; Patients.</span>
-          </>
-        }
+        headline="Hospital systems built for clinicians and patients"
         subtext="40+ Outpatient and Inpatient modules connecting patient check-in, ambient clinical scribe, cloud PACS/LIS, ICU telemetry, FEFO pharmacy, and ABDM apps."
-        imageUrl="/images/human/hms-care-human.webp"
-        altText="Doctor consulting warmly with a patient using clinical tablet"
         primaryCta={{
           text: 'Book HMS Live Demo',
           onClick: () => onOpenBooking('VIMS MediCore HMS Walkthrough'),
@@ -162,13 +145,30 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
           text: 'Inspect Workflow Map',
           onClick: () => document.getElementById('hms-workflow')?.scrollIntoView({ behavior: 'smooth' }),
         }}
+        scene="modules"
+        ground="night"
+        turn={{ problem: 'Every desk works on its own.', answer: '40+ modules work as one hospital.' }}
+        chapters={[
+          {
+            scene: 'journey',
+            ground: 'sky',
+            title: 'One patient, from arrival to pharmacy',
+            text: 'Check-in, doctor, lab and pharmacy all work on the same connected system.',
+          },
+          {
+            scene: 'apps',
+            ground: 'mist',
+            title: 'An app each for the doctor, the nurse and the patient',
+            text: 'Native on iOS and Android, and connected to the same hospital system.',
+          },
+        ]}
       />
 
       {/* Interactive SVG Hospital Ecosystem Flow Map */}
       <section id="hms-workflow" className="py-16 md:py-22 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#0F766E] dark:text-teal-400 font-semibold">
+            <p className="text-sm text-[#1F6FAE] dark:text-sky-400 font-semibold">
               Connected Hospital Workflow
             </p>
             <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
@@ -190,7 +190,7 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
                   y1="16"
                   x2={60 + (activeNodeIdx / (WORKFLOW_NODES.length - 1)) * 880}
                   y2="16"
-                  stroke="#0F766E"
+                  stroke="#1F6FAE"
                   strokeWidth="3"
                   strokeDasharray="6 4"
                 />
@@ -207,13 +207,13 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
                       onClick={() => setActiveNodeIdx(idx)}
                       className={`text-left p-4 rounded-xl transition-all ${
                         active
-                          ? 'bg-[#0F766E] text-white shadow-sm'
+                          ? 'bg-[#1F6FAE] text-white shadow-sm'
                           : passed
-                          ? 'bg-teal-50 dark:bg-teal-950/40 text-slate-900 dark:text-white'
-                          : 'bg-[#F8F7F4] dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70'
+                          ? 'bg-sky-50 dark:bg-sky-950/40 text-slate-900 dark:text-white'
+                          : 'bg-[#F3EFF9] dark:bg-slate-800/70 text-slate-700 dark:text-slate-300 hover:bg-slate-200/70'
                       }`}
                     >
-                      <div className="font-mono text-[11px] font-bold opacity-80">STEP {node.step}</div>
+                      <div className="text-[11px] font-bold opacity-80">STEP {node.step}</div>
                       <div className="text-xs sm:text-sm font-display font-bold mt-1 leading-snug">
                         {node.short}
                       </div>
@@ -224,16 +224,8 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-4 border-t border-slate-200/80 dark:border-slate-800">
-              <div className="lg:col-span-6">
-                <img
-                  src={activeNode.image}
-                  alt={activeNode.title}
-                  className="w-full h-64 sm:h-80 rounded-2xl object-cover shadow-md"
-                />
-              </div>
-
-              <div className="lg:col-span-6 space-y-4">
-                <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#0F766E] dark:text-teal-400 font-semibold">
+              <div className="lg:col-span-12 max-w-3xl space-y-4">
+                <div className="inline-flex items-center gap-2 text-sm text-[#1F6FAE] dark:text-sky-400 font-semibold">
                   <Activity size={14} />
                   <span>Station {activeNode.step} Active</span>
                 </div>
@@ -245,7 +237,7 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
                 <div className="space-y-2.5 pt-2">
                   {activeNode.highlights.map((h) => (
                     <div key={h} className="flex items-center gap-2.5 text-sm text-slate-800 dark:text-slate-200">
-                      <CheckCircle2 size={16} className="text-[#0F766E] dark:text-teal-400 shrink-0" />
+                      <CheckCircle2 size={16} className="text-[#1F6FAE] dark:text-sky-400 shrink-0" />
                       <span>{h}</span>
                     </div>
                   ))}
@@ -262,14 +254,8 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {CLINICAL_GALLERY.map((item) => (
               <div key={item.title} className="space-y-3">
-                <img
-                  src={item.src}
-                  alt={item.title}
-                  className="w-full h-56 rounded-2xl object-cover shadow-sm"
-                  loading="lazy"
-                />
                 <div>
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#0F766E] dark:text-teal-400 font-semibold">
+                  <div className="text-sm text-[#1F6FAE] dark:text-sky-400 font-semibold">
                     {item.label}
                   </div>
                   <h3 className="text-base font-display font-bold text-slate-900 dark:text-white mt-0.5">
@@ -295,12 +281,12 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
               </p>
             </div>
 
-            <div className="inline-flex rounded-xl p-1 bg-[#F8F7F4] dark:bg-slate-800">
+            <div className="inline-flex rounded-xl p-1 bg-[#F3EFF9] dark:bg-slate-800">
               <button
                 type="button"
                 onClick={() => setModuleTab('op')}
                 className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
-                  moduleTab === 'op' ? 'bg-[#0F766E] text-white' : 'text-slate-700 dark:text-slate-300'
+                  moduleTab === 'op' ? 'bg-[#1F6FAE] text-white' : 'text-slate-700 dark:text-slate-300'
                 }`}
               >
                 Outpatient Suite (19)
@@ -309,7 +295,7 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
                 type="button"
                 onClick={() => setModuleTab('ip')}
                 className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all ${
-                  moduleTab === 'ip' ? 'bg-[#0F766E] text-white' : 'text-slate-700 dark:text-slate-300'
+                  moduleTab === 'ip' ? 'bg-[#1F6FAE] text-white' : 'text-slate-700 dark:text-slate-300'
                 }`}
               >
                 Inpatient &amp; ICU Suite (19)
@@ -323,7 +309,7 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
                 key={mod}
                 className="flex items-center gap-2.5 text-sm font-medium text-slate-800 dark:text-slate-200 py-1.5 border-b border-slate-100 dark:border-slate-800/70"
               >
-                <CheckCircle2 size={15} className="text-[#0F766E] dark:text-teal-400 shrink-0" />
+                <CheckCircle2 size={15} className="text-[#1F6FAE] dark:text-sky-400 shrink-0" />
                 <span>{mod}</span>
               </div>
             ))}
@@ -339,7 +325,7 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
               { icon: <ShieldCheck size={17} />, title: 'ABDM & DPDPA Ready', desc: 'Role-based security & audit compliance.' },
             ].map((item) => (
               <div key={item.title} className="flex items-start gap-3">
-                <div className="text-[#0F766E] dark:text-teal-400 pt-0.5 shrink-0">{item.icon}</div>
+                <div className="text-[#1F6FAE] dark:text-sky-400 pt-0.5 shrink-0">{item.icon}</div>
                 <div>
                   <h4 className="text-sm font-display font-bold text-slate-900 dark:text-white">{item.title}</h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{item.desc}</p>
@@ -352,7 +338,7 @@ const HospitalManagementPage: React.FC<HospitalManagementPageProps> = ({ onOpenB
             <button
               type="button"
               onClick={() => onOpenBooking('MediCore HMS Hospital Architecture Demo')}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-sm font-semibold transition-all"
             >
               <Calendar size={16} />
               <span>Book Your Hospital Walkthrough</span>

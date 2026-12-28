@@ -1,8 +1,8 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useCallback, useEffect } from 'react';
 import { Page } from './types';
 import { PAGE_META, PAGE_PATHS } from './constants';
 import { ThemeProvider } from './contexts/ThemeContext';
-import Navbar from './components/Navbar';
+import Navbar, { PLUM_PAGES } from './components/Navbar';
 import Footer from './components/Footer';
 import CtaSection from './components/CtaSection';
 import BookingModal from './components/BookingModal';
@@ -12,18 +12,35 @@ import CookieConsent from './components/CookieConsent';
 import ScrollProgressBar from './components/ScrollProgressBar';
 
 import HomePage from './pages/HomePage';
-import VoiceAgentsPage from './pages/VoiceAgentsPage';
-import WebsiteCreationPage from './pages/WebsiteCreationPage';
-import AiAutomationPage from './pages/AiAutomationPage';
-import HospitalManagementPage from './pages/HospitalManagementPage';
-import MatlabAcademyPage from './pages/MatlabAcademyPage';
-import AboutPage from './pages/AboutPage';
-import PricingPage from './pages/PricingPage';
-import ContactPage from './pages/ContactPage';
-import TeamProfilePage from './pages/TeamProfilePage';
-import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
-import TermsOfServicePage from './pages/TermsOfServicePage';
-import DataDeletionPage from './pages/DataDeletionPage';
+
+// The home page loads at once; every other page is fetched when it is opened.
+// If a page file is gone because a newer version of the site went live, reload once.
+const loadPage = <T,>(load: () => Promise<T>): Promise<T> =>
+  load().then(
+    (page) => {
+      sessionStorage.removeItem('vims_reloaded');
+      return page;
+    },
+    (error) => {
+      if (sessionStorage.getItem('vims_reloaded')) throw error;
+      sessionStorage.setItem('vims_reloaded', '1');
+      window.location.reload();
+      return new Promise<T>(() => {});
+    }
+  );
+
+const VoiceAgentsPage = lazy(() => loadPage(() => import('./pages/VoiceAgentsPage')));
+const WebsiteCreationPage = lazy(() => loadPage(() => import('./pages/WebsiteCreationPage')));
+const AiAutomationPage = lazy(() => loadPage(() => import('./pages/AiAutomationPage')));
+const HospitalManagementPage = lazy(() => loadPage(() => import('./pages/HospitalManagementPage')));
+const MatlabAcademyPage = lazy(() => loadPage(() => import('./pages/MatlabAcademyPage')));
+const AboutPage = lazy(() => loadPage(() => import('./pages/AboutPage')));
+const PricingPage = lazy(() => loadPage(() => import('./pages/PricingPage')));
+const ContactPage = lazy(() => loadPage(() => import('./pages/ContactPage')));
+const TeamProfilePage = lazy(() => loadPage(() => import('./pages/TeamProfilePage')));
+const PrivacyPolicyPage = lazy(() => loadPage(() => import('./pages/PrivacyPolicyPage')));
+const TermsOfServicePage = lazy(() => loadPage(() => import('./pages/TermsOfServicePage')));
+const DataDeletionPage = lazy(() => loadPage(() => import('./pages/DataDeletionPage')));
 
 const getPageFromLocation = (): Page => {
   if (typeof window === 'undefined') return Page.Home;
@@ -165,11 +182,13 @@ const App = () => {
           onNavigate={handleNavigate}
           onOpenBooking={handleOpenBooking}
         />
-        <ScrollProgressBar activePage={activePage} />
+        {activePage !== Page.Home ? <ScrollProgressBar activePage={activePage} /> : null}
 
-        <main className="flex-grow pt-20 relative z-10">{renderPage()}</main>
+        <main className={`flex-grow relative z-10 ${PLUM_PAGES.includes(activePage) ? '' : 'pt-20'}`}>
+          <Suspense fallback={<div className="min-h-screen" />}>{renderPage()}</Suspense>
+        </main>
 
-        <CtaSection onOpenBooking={handleOpenBooking} />
+        {activePage !== Page.Home ? <CtaSection onOpenBooking={handleOpenBooking} /> : null}
         <Footer onNavigate={handleNavigate} onOpenBooking={handleOpenBooking} />
 
         <BookingModal

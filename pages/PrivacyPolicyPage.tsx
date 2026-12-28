@@ -60,20 +60,20 @@ const DATA_TABLE = [
 
 const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => {
   return (
-    <div className="bg-white dark:bg-[#0B0F19]">
+    <div className="bg-white dark:bg-[#130926]">
       {/* Clean Open Editorial Header */}
-      <header className="bg-[#F8F7F4] dark:bg-[#0F1420] border-b border-slate-200/80 dark:border-slate-800 py-14 md:py-20 px-4 sm:px-6 lg:px-8">
+      <header className="bg-[#F3EFF9] dark:bg-[#1B0D33] border-b border-slate-200/80 dark:border-slate-800 py-14 md:py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+            <span className="inline-flex items-center gap-2 text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
               <ShieldCheck size={15} />
-              <span>VIMS Enterprise &middot; Legal &amp; Meta Compliance</span>
+              <span>VIMS &middot; Legal &amp; Meta Compliance</span>
             </span>
             {onNavigate ? (
               <button
                 type="button"
                 onClick={() => onNavigate(Page.Home)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#1D4ED8] transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#5B2F98] transition-colors"
               >
                 <ArrowLeft size={14} />
                 <span>Back to Home</span>
@@ -85,10 +85,10 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
             Privacy Policy
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
-            Clear, human-readable commitment explaining how VIMS Enterprise collects, uses, protects, and deletes personal data across our website, Meta/Facebook Lead Ads, WhatsApp Business channels, and AI voice solutions.
+            Clear, human-readable commitment explaining how VIMS collects, uses, protects, and deletes personal data across our website, Meta/Facebook Lead Ads, WhatsApp Business channels, and AI voice solutions.
           </p>
 
-          <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-x-8 gap-y-2 text-xs font-mono text-slate-500 dark:text-slate-400">
+          <div className="mt-8 pt-6 border-t border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center gap-x-8 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
             <span>
               Effective Date: <strong className="text-slate-900 dark:text-white">November 25, 2026</strong>
             </span>
@@ -100,7 +100,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
             </span>
             <a
               href={`mailto:${COMPANY_CONTACT.email}`}
-              className="text-[#1D4ED8] dark:text-blue-400 hover:underline font-semibold"
+              className="text-[#5B2F98] dark:text-violet-300 hover:underline font-semibold"
             >
               {COMPANY_CONTACT.email}
             </a>
@@ -115,7 +115,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
           <aside className="lg:col-span-3">
             <div className="lg:sticky lg:top-28 space-y-6">
               <div>
-                <p className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold mb-3 flex items-center gap-1.5">
+                <p className="text-sm text-slate-400 font-semibold mb-3 flex items-center gap-1.5">
                   <FileText size={13} />
                   <span>Contents</span>
                 </p>
@@ -124,9 +124,9 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                     <a
                       key={item.id}
                       href={`#${item.id}`}
-                      className="block pl-4 py-1.5 -ml-px border-l-2 border-transparent hover:border-[#1D4ED8] text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#1D4ED8] dark:hover:text-white transition-colors"
+                      className="block pl-4 py-1.5 -ml-px border-l-2 border-transparent hover:border-[#5B2F98] text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#5B2F98] dark:hover:text-white transition-colors"
                     >
-                      <span className="font-mono text-[11px] text-slate-400 mr-2">{item.num}</span>
+                      <span className="text-[11px] text-slate-400 mr-2">{item.num}</span>
                       <span>{item.label}</span>
                     </a>
                   ))}
@@ -142,7 +142,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                   <button
                     type="button"
                     onClick={() => onNavigate(Page.DataDeletion)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B2F98] dark:text-violet-300 hover:underline"
                   >
                     <Trash2 size={13} />
                     <span>Data Deletion Instructions &rarr;</span>
@@ -150,7 +150,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                 ) : (
                   <a
                     href="/data-deletion"
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5B2F98] dark:text-violet-300 hover:underline"
                   >
                     <Trash2 size={13} />
                     <span>Data Deletion Instructions &rarr;</span>
@@ -164,13 +164,13 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
           <article className="lg:col-span-9 max-w-3xl space-y-12 text-slate-700 dark:text-slate-300 leading-relaxed">
             {/* 01 */}
             <section id="overview" className="scroll-mt-28 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 01</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 01</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 Overview, Scope &amp; Legal Entity Identity
               </h2>
               <p>
-                This Privacy Policy explains how <strong>VIMS Enterprise</strong> (&ldquo;VIMS&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) collects, uses, discloses, and safeguards personal information when you visit{' '}
-                <a href="https://www.vimsenterprise.com" className="text-[#1D4ED8] dark:text-blue-400 underline">
+                This Privacy Policy explains how <strong>VIMS</strong> (&ldquo;VIMS&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;) collects, uses, discloses, and safeguards personal information when you visit{' '}
+                <a href="https://www.vimsenterprise.com" className="text-[#5B2F98] dark:text-violet-300 underline">
                   https://www.vimsenterprise.com
                 </a>
                 , interact with our Meta (Facebook and Instagram) advertisements and Lead Ads instant forms, message our WhatsApp Business accounts, speak with our AI voice agents (including <strong>Jill-Jill</strong>), or enquire about <strong>MediCore HMS</strong>, custom website engineering, AI automations, and <strong>Embedded Skills / FDE Academy</strong> programmes.
@@ -184,7 +184,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
             {/* 02 */}
             <section id="data-collected" className="scroll-mt-28 space-y-5">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 02</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 02</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 Information We Collect
               </h2>
@@ -195,7 +195,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
               <div className="overflow-x-auto border-y border-slate-200 dark:border-slate-800">
                 <table className="w-full text-left border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <tr className="border-b border-slate-200 dark:border-slate-800 text-sm text-slate-500 dark:text-slate-400">
                       <th className="py-3.5 pr-4">Category</th>
                       <th className="py-3.5 px-4">Personal Information</th>
                       <th className="py-3.5 pl-4">Source</th>
@@ -220,22 +220,22 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
             {/* 03 */}
             <section id="meta-facebook-ads" className="scroll-mt-28 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 03</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 03</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 Meta Platforms, Facebook Ads, Lead Ads &amp; Attribution Technologies
               </h2>
               <p>
-                VIMS Enterprise runs informational and lead-generation advertising campaigns on <strong>Meta Platforms</strong> (Facebook and Instagram). When you interact with our ads or submit a Meta Lead Ad Instant Form:
+                VIMS runs informational and lead-generation advertising campaigns on <strong>Meta Platforms</strong> (Facebook and Instagram). When you interact with our ads or submit a Meta Lead Ad Instant Form:
               </p>
               <ul className="space-y-2.5 pl-1">
                 {[
-                  'Information you voluntarily submit in Facebook or Instagram Instant Lead Forms (such as name, phone number, email address, city, or service interest) is securely transmitted to VIMS Enterprise solely to follow up on your specific request.',
+                  'Information you voluntarily submit in Facebook or Instagram Instant Lead Forms (such as name, phone number, email address, city, or service interest) is securely transmitted to VIMS solely to follow up on your specific request.',
                   'We may use the Meta Pixel, Conversions API, and cookie-controlled campaign parameters on our website solely when analytics/marketing preferences allow, in order to measure ad campaign effectiveness and understand which services visitors find helpful.',
                   'We strictly NEVER sell, rent, broker, or distribute Meta/Facebook Lead Ads contact lists or user data to any external marketers or unaffiliated third parties.',
                   `You can opt out of interest-based advertising or modify your Meta ad preferences anytime at Facebook Ad Preferences or withdraw consent directly by emailing ${COMPANY_CONTACT.email}.`,
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5 text-sm sm:text-base">
-                    <CheckCircle2 size={17} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-1" />
+                    <CheckCircle2 size={17} className="text-[#1F6FAE] dark:text-sky-400 shrink-0 mt-1" />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -246,7 +246,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                   href="https://www.facebook.com/adpreferences/ad_settings"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[#1D4ED8] dark:text-blue-400 hover:underline font-medium"
+                  className="inline-flex items-center gap-1 text-[#5B2F98] dark:text-violet-300 hover:underline font-medium"
                 >
                   <span>Meta Ad Preferences</span>
                   <ExternalLink size={12} />
@@ -259,25 +259,25 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
             {/* 04 */}
             <section id="whatsapp-business" className="scroll-mt-28 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 04</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 04</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 WhatsApp Business Platform &amp; Promotional Consent Rules
               </h2>
               <p>
-                When you message VIMS Enterprise on WhatsApp or ask to receive consultation details, calendar invitations, or technical proposals on WhatsApp, we process your mobile number and chat messages to respond promptly.
+                When you message VIMS on WhatsApp or ask to receive consultation details, calendar invitations, or technical proposals on WhatsApp, we process your mobile number and chat messages to respond promptly.
               </p>
               <ul className="space-y-2.5 pl-1 text-sm sm:text-base">
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={17} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-1" />
+                  <CheckCircle2 size={17} className="text-[#1F6FAE] dark:text-sky-400 shrink-0 mt-1" />
                   <span>
                     <strong>Enquiries Are Not Blanket Marketing Opt-Ins:</strong> Submitting a contact form or Meta Lead Ad enquiry for a quote or demo does not enroll you in unrelated promotional broadcasts. Promotional messages are sent only where explicit opt-in permission has been given.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
-                  <CheckCircle2 size={17} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-1" />
+                  <CheckCircle2 size={17} className="text-[#1F6FAE] dark:text-sky-400 shrink-0 mt-1" />
                   <span>
                     <strong>Instant Opt-Out:</strong> Reply <strong>STOP</strong> in any WhatsApp thread or email{' '}
-                    <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-[#1D4ED8] dark:text-blue-400 underline">
+                    <a href={`mailto:${COMPANY_CONTACT.email}`} className="text-[#5B2F98] dark:text-violet-300 underline">
                       {COMPANY_CONTACT.email}
                     </a>{' '}
                     to stop future WhatsApp updates immediately.
@@ -290,12 +290,12 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
             {/* 05 */}
             <section id="ai-voice-agents" className="scroll-mt-28 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 05</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 05</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 AI Voice Agents (Jill-Jill) &amp; Automated Interactions
               </h2>
               <p>
-                Interactions with VIMS Enterprise voice demonstrations or automated reception/qualification workflows (powered by <strong>Jill-Jill</strong>) process spoken audio in real time to detect language (such as Tamil, English, or Hindi), verify calendar slots, and summarize your request for our team.
+                Interactions with VIMS voice demonstrations or automated reception/qualification workflows (powered by <strong>Jill-Jill</strong>) process spoken audio in real time to detect language (such as Tamil, English, or Hindi), verify calendar slots, and summarize your request for our team.
               </p>
               <p>
                 <strong>Human Control &amp; Recording Notice:</strong> Audio recordings are enabled only where required for demonstration review or explicit workflow configuration. Callers may request a live human team member or ask to be excluded from automated follow-up calls at any time.
@@ -306,7 +306,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
             {/* 06 */}
             <section id="how-we-use" className="scroll-mt-28 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 06</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 06</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 How We Use Information &amp; Lawful Bases
               </h2>
@@ -318,7 +318,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                   'Complying with statutory Indian accounting, GST invoicing, and regulatory obligations.',
                 ].map((useItem) => (
                   <li key={useItem} className="flex items-start gap-2.5">
-                    <CheckCircle2 size={17} className="text-[#1D4ED8] dark:text-blue-400 shrink-0 mt-1" />
+                    <CheckCircle2 size={17} className="text-[#5B2F98] dark:text-violet-300 shrink-0 mt-1" />
                     <span>{useItem}</span>
                   </li>
                 ))}
@@ -329,7 +329,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
             {/* 07 */}
             <section id="sharing-transfers" className="scroll-mt-28 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 07</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 07</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 Third-Party Service Providers &amp; Data Sharing
               </h2>
@@ -342,7 +342,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
             {/* 08 */}
             <section id="retention-security" className="scroll-mt-28 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 08</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 08</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 Data Retention, Security Safeguards &amp; MediCore HMS Distinction
               </h2>
@@ -353,7 +353,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                 <strong>Security:</strong> All website traffic and API submissions are protected in transit using HTTPS/TLS encryption with strict role-based internal access controls.
               </p>
               <p>
-                <strong>MediCore HMS Patient Data Boundary:</strong> When hospitals license VIMS MediCore HMS for clinical operations, the subscribing healthcare institution remains the legal <em>Data Fiduciary / Controller</em> responsible for patient consent under India&apos;s <strong>DPDPA 2023</strong> and <strong>ABDM</strong> guidelines; VIMS Enterprise acts strictly as a technical software processor according to institutional agreements.
+                <strong>MediCore HMS Patient Data Boundary:</strong> When hospitals license VIMS MediCore HMS for clinical operations, the subscribing healthcare institution remains the legal <em>Data Fiduciary / Controller</em> responsible for patient consent under India&apos;s <strong>DPDPA 2023</strong> and <strong>ABDM</strong> guidelines; VIMS acts strictly as a technical software processor according to institutional agreements.
               </p>
             </section>
 
@@ -361,7 +361,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
             {/* 09 */}
             <section id="rights-deletion" className="scroll-mt-28 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 09</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 09</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 Your Privacy Rights (DPDPA 2023 / GDPR / CCPA) &amp; Data Deletion
               </h2>
@@ -378,7 +378,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                   <button
                     type="button"
                     onClick={() => onNavigate(Page.DataDeletion)}
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-sm font-semibold transition-colors"
                   >
                     <Trash2 size={15} />
                     <span>View Step-by-Step User Data Deletion Instructions</span>
@@ -386,7 +386,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                 ) : (
                   <a
                     href="/data-deletion"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-sm font-semibold transition-colors"
                   >
                     <Trash2 size={15} />
                     <span>View Step-by-Step User Data Deletion Instructions</span>
@@ -399,13 +399,13 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
             {/* 10 */}
             <section id="children-updates" className="scroll-mt-28 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 10</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 10</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 Children&apos;s Privacy &amp; Policy Updates
               </h2>
               <p>
                 Our B2B platforms, ads, and engineering programmes are intended for adults (18+) or college students participating under institutional coordination. We do not knowingly collect personal data from children under 13 (or minors without parental/guardian consent). Updates to this Privacy Policy will be published directly at{' '}
-                <code className="text-xs font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[#1D4ED8] dark:text-blue-400">
+                <code className="text-xs px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[#5B2F98] dark:text-violet-300">
                   https://www.vimsenterprise.com/privacy-policy
                 </code>{' '}
                 with an updated effective date.
@@ -416,7 +416,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
             {/* 11 */}
             <section id="grievance-contact" className="scroll-mt-28 space-y-4">
-              <div className="text-xs font-mono font-semibold text-[#1D4ED8] dark:text-blue-400">SECTION 11</div>
+              <div className="text-xs font-semibold text-[#5B2F98] dark:text-violet-300">SECTION 11</div>
               <h2 className="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
                 Official Privacy &amp; Grievance Officer Contact
               </h2>
@@ -424,9 +424,9 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                 For any privacy enquiry, Meta Lead Ads opt-out, consent withdrawal, or personal data deletion request (acknowledged within 48 business hours):
               </p>
 
-              <div className="pt-2 space-y-2.5 text-sm border-l-2 border-[#1D4ED8] pl-5">
+              <div className="pt-2 space-y-2.5 text-sm border-l-2 border-[#5B2F98] pl-5">
                 <p className="font-bold text-slate-900 dark:text-white text-base">
-                  VIMS Enterprise &mdash; Attention: Gowthamraj Mahadevan (Founder, CEO &amp; Privacy Officer)
+                  VIMS &mdash; Attention: Gowthamraj Mahadevan (Founder, CEO &amp; Privacy Officer)
                 </p>
                 <p className="text-slate-600 dark:text-slate-400">
                   MSME: {COMPANY_CONTACT.udyam} &middot; GSTIN: {COMPANY_CONTACT.gstin} &middot; Tamil Nadu, India
@@ -434,14 +434,14 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                 <div className="flex flex-wrap gap-6 pt-1">
                   <a
                     href={`mailto:${COMPANY_CONTACT.email}?subject=Privacy%20%2F%20Data%20Request`}
-                    className="inline-flex items-center gap-2 text-[#1D4ED8] dark:text-blue-400 font-semibold hover:underline"
+                    className="inline-flex items-center gap-2 text-[#5B2F98] dark:text-violet-300 font-semibold hover:underline"
                   >
                     <Mail size={15} />
                     <span>{COMPANY_CONTACT.email}</span>
                   </a>
                   <a
                     href={`tel:+91${COMPANY_CONTACT.phone}`}
-                    className="inline-flex items-center gap-2 text-slate-700 dark:text-slate-200 font-semibold hover:text-[#1D4ED8]"
+                    className="inline-flex items-center gap-2 text-slate-700 dark:text-slate-200 font-semibold hover:text-[#5B2F98]"
                   >
                     <Phone size={15} />
                     <span>{COMPANY_CONTACT.phoneFormatted}</span>

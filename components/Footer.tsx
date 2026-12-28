@@ -10,7 +10,7 @@ interface FooterProps {
 
 const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
-    <footer className="bg-[#F8F7F4] dark:bg-[#080C14] border-t border-slate-200/80 dark:border-slate-800">
+    <footer className="bg-[#F3EFF9] dark:bg-[#0E061C] border-t border-slate-200/80 dark:border-slate-800">
       <div className="max-w-7xl mx-auto py-14 px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-10">
           {/* Brand */}
@@ -22,11 +22,11 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             >
               <img
                 src="/images/brand/vims-logo.webp"
-                alt="VIMS Enterprise"
+                alt="VIMS"
                 className="w-9 h-9 object-contain rounded-xl border border-slate-200 dark:border-slate-700"
               />
               <span className="text-xl font-display font-bold text-slate-900 dark:text-white leading-none">
-                VIMS <span className="font-medium text-slate-500 dark:text-slate-400">Enterprise</span>
+                VIMS
               </span>
             </button>
 
@@ -43,15 +43,15 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <Award size={13} /> Social Eagle Award Recipient
               </button>
               <span className="text-slate-300 dark:text-slate-700">&middot;</span>
-              <span className="inline-flex items-center gap-1.5 font-mono text-slate-600 dark:text-slate-400">
-                <ShieldCheck size={13} className="text-[#0F766E] dark:text-teal-400" /> MSME Registered
+              <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+                <ShieldCheck size={13} className="text-[#1F6FAE] dark:text-sky-400" /> MSME Registered
               </span>
             </div>
           </div>
 
           {/* 5 Specialized Niches */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+            <h4 className="text-sm text-slate-400 font-semibold">
               Solutions
             </h4>
             <ul className="mt-4 space-y-2.5">
@@ -60,7 +60,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <button
                     type="button"
                     onClick={() => onNavigate(p.page)}
-                    className="text-sm text-slate-600 dark:text-slate-400 hover:text-[#1D4ED8] dark:hover:text-white transition-colors text-left"
+                    className="text-sm text-slate-600 dark:text-slate-400 hover:text-[#5B2F98] dark:hover:text-white transition-colors text-left"
                   >
                     {p.shortTitle}
                   </button>
@@ -70,7 +70,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <button
                   type="button"
                   onClick={() => onNavigate(Page.Pricing)}
-                  className="text-sm font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline transition-colors text-left"
+                  className="text-sm font-semibold text-[#5B2F98] dark:text-violet-300 hover:underline transition-colors text-left"
                 >
                   Pricing &amp; Packages
                 </button>
@@ -80,7 +80,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           {/* VIMS Group & Legal */}
           <div className="lg:col-span-4">
-            <h4 className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold">
+            <h4 className="text-sm text-slate-400 font-semibold">
               Group &amp; Compliance
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -89,7 +89,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   href={GROUP_PLATFORMS.jilljill.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-[#1D4ED8] dark:hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-[#5B2F98] dark:hover:text-white transition-colors"
                 >
                   <span>Jill-Jill Voice AI</span>
                   <ExternalLink size={12} />
@@ -100,7 +100,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   href={GROUP_PLATFORMS.embskills.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-[#1D4ED8] dark:hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-400 hover:text-[#5B2F98] dark:hover:text-white transition-colors"
                 >
                   <span>Embedded Skills Academy</span>
                   <ExternalLink size={12} />
@@ -113,7 +113,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate(Page.PrivacyPolicy);
                   }}
-                  className="text-slate-700 dark:text-slate-300 font-medium hover:text-[#1D4ED8] dark:hover:text-white transition-colors"
+                  className="text-slate-700 dark:text-slate-300 font-medium hover:text-[#5B2F98] dark:hover:text-white transition-colors"
                 >
                   Privacy Policy
                 </a>
@@ -125,7 +125,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate(Page.TermsOfService);
                   }}
-                  className="text-slate-600 dark:text-slate-400 hover:text-[#1D4ED8] dark:hover:text-white transition-colors"
+                  className="text-slate-600 dark:text-slate-400 hover:text-[#5B2F98] dark:hover:text-white transition-colors"
                 >
                   Terms of Service
                 </a>
@@ -137,7 +137,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     e.preventDefault();
                     onNavigate(Page.DataDeletion);
                   }}
-                  className="text-slate-600 dark:text-slate-400 hover:text-[#1D4ED8] dark:hover:text-white transition-colors"
+                  className="text-slate-600 dark:text-slate-400 hover:text-[#5B2F98] dark:hover:text-white transition-colors"
                 >
                   Data Deletion Instructions
                 </a>
@@ -149,11 +149,11 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Bottom Legal Bar */}
         <div className="mt-12 pt-7 border-t border-slate-200/80 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3">
-            <span>&copy; {new Date().getFullYear()} VIMS Enterprise. All rights reserved.</span>
+            <span>&copy; {new Date().getFullYear()} VIMS. All rights reserved.</span>
             <span className="hidden sm:inline text-slate-300 dark:text-slate-700">&bull;</span>
-            <span className="font-mono text-[11px]">GSTIN: {COMPANY_CONTACT.gstin}</span>
+            <span className="text-[11px]">GSTIN: {COMPANY_CONTACT.gstin}</span>
             <span className="hidden sm:inline text-slate-300 dark:text-slate-700">&bull;</span>
-            <span className="font-mono text-[11px]">Udyam: {COMPANY_CONTACT.udyam}</span>
+            <span className="text-[11px]">Udyam: {COMPANY_CONTACT.udyam}</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <a
@@ -162,7 +162,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 onNavigate(Page.PrivacyPolicy);
               }}
-              className="font-medium hover:text-[#1D4ED8] transition-colors"
+              className="font-medium hover:text-[#5B2F98] transition-colors"
             >
               Privacy Policy
             </a>
@@ -172,7 +172,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 onNavigate(Page.TermsOfService);
               }}
-              className="hover:text-[#1D4ED8] transition-colors"
+              className="hover:text-[#5B2F98] transition-colors"
             >
               Terms of Service
             </a>
@@ -182,7 +182,7 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 e.preventDefault();
                 onNavigate(Page.DataDeletion);
               }}
-              className="hover:text-[#1D4ED8] transition-colors"
+              className="hover:text-[#5B2F98] transition-colors"
             >
               Data Deletion
             </a>

@@ -157,18 +157,10 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
   };
 
   return (
-    <div className="bg-white dark:bg-[#0B0F19]">
+    <div className="bg-white dark:bg-[#130926]">
       <HeroSection
-        badge="VIMS Enterprise × Jill-Jill Voice AI"
-        headline={
-          <>
-            Human-Sounding Voice AI{' '}
-            <span className="text-[#1D4ED8] dark:text-blue-400">Powered by Jill-Jill.</span>
-          </>
-        }
+        headline="Human-sounding voice AI, powered by Jill-Jill"
         subtext="AI voice agents that greet your callers naturally 24/7, answer FAQs, check live calendar availability, and sync summaries cleanly to your team."
-        imageUrl="/images/human/voice-ai-human.webp"
-        altText="Business founder taking a clear call in sunlit office"
         primaryCta={{
           text: 'Book Live Voice Demo',
           onClick: () => onOpenBooking('Jill-Jill AI Voice Agent Demo'),
@@ -178,6 +170,23 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
           externalUrl: GROUP_PLATFORMS.jilljill.url,
           onClick: () => {},
         }}
+        scene="voice"
+        ground="mist"
+        turn={{ problem: 'You are with a customer. The phone rings out.', answer: 'Jill-Jill picks up and books the slot.' }}
+        chapters={[
+          {
+            scene: 'orb',
+            ground: 'night',
+            title: 'Callers speak the way they always do',
+            text: 'Tamil, English, Hindi and regional speech, with quick turn-taking.',
+          },
+          {
+            scene: 'handover',
+            ground: 'sky',
+            title: 'A person can take over, with the whole story',
+            text: 'The call is handed to your team, and the transcript goes to Zoho or HubSpot with the next steps.',
+          },
+        ]}
       />
 
       {/* Interactive Voice Recognition Console — Open Editorial */}
@@ -185,7 +194,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
             <div>
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#1D4ED8] dark:text-blue-400 font-semibold">
+              <p className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                 Live Voice Recognition Preview
               </p>
               <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
@@ -196,7 +205,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
               href={GROUP_PLATFORMS.jilljill.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5B2F98] dark:text-violet-300 hover:underline"
             >
               <span>Visit www.jilljill.in</span>
               <ExternalLink size={14} />
@@ -207,17 +216,17 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
             {/* Left Input Controls */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
-                <div className="flex items-center justify-between text-xs font-mono text-slate-500">
+                <div className="flex items-center justify-between text-xs text-slate-500">
                   <span>LIVE MICROPHONE</span>
-                  <span className="text-[#0F766E] dark:text-teal-400">Web Speech API</span>
+                  <span className="text-[#1F6FAE] dark:text-sky-400">Web Speech API</span>
                 </div>
                 <button
                   type="button"
                   onClick={handleToggleMic}
                   className={`w-full py-3.5 px-5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2.5 transition-all ${
                     isListening
-                      ? 'bg-[#0F766E] text-white'
-                      : 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white'
+                      ? 'bg-[#1F6FAE] text-white'
+                      : 'bg-[#5B2F98] hover:bg-[#4A2480] text-white'
                   }`}
                 >
                   {isListening ? <MicOff size={17} /> : <Mic size={17} />}
@@ -231,7 +240,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
               </div>
 
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
-                <div className="text-xs font-mono uppercase tracking-wider text-slate-400">
+                <div className="text-sm text-slate-400">
                   Instant Call Scenarios
                 </div>
                 {SIMULATION_CHIPS.map((chip, idx) => {
@@ -247,8 +256,8 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
                       }}
                       className={`w-full text-left px-4 py-3.5 rounded-xl transition-all flex items-center justify-between ${
                         active
-                          ? 'bg-[#1D4ED8] text-white font-semibold'
-                          : 'bg-[#F8F7F4] dark:bg-slate-800/70 text-slate-800 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800'
+                          ? 'bg-[#5B2F98] text-white font-semibold'
+                          : 'bg-[#F3EFF9] dark:bg-slate-800/70 text-slate-800 dark:text-slate-200 hover:bg-slate-200/70 dark:hover:bg-slate-800'
                       }`}
                     >
                       <span className="text-sm">{chip.label}</span>
@@ -260,9 +269,9 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
             </div>
 
             {/* Right Conversation Flow */}
-            <div className="lg:col-span-7 rounded-2xl bg-[#F8F7F4] dark:bg-[#0F1420] p-6 sm:p-8 space-y-6">
+            <div className="lg:col-span-7 rounded-2xl bg-[#F3EFF9] dark:bg-[#1B0D33] p-6 sm:p-8 space-y-6">
               <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800 pb-4">
-                <span className="text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                <span className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                   {liveTranscript ? 'Live Spoken Audio Captured' : activeSim.detectedLang}
                 </span>
 
@@ -272,7 +281,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
                       key={i}
                       style={{ height: `${Math.round(scale * (isListening ? 16 : 10))}px` }}
                       className={`w-1 rounded-full transition-all ${
-                        isListening ? 'bg-[#0F766E] animate-pulse' : 'bg-[#1D4ED8]/60'
+                        isListening ? 'bg-[#1F6FAE] animate-pulse' : 'bg-[#5B2F98]/60'
                       }`}
                     />
                   ))}
@@ -281,7 +290,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
 
               <div className="space-y-4">
                 <div className="p-4 rounded-xl bg-white dark:bg-slate-900">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">
+                  <div className="text-sm text-slate-400 mb-1">
                     Caller Enquiry
                   </div>
                   <p className="text-sm sm:text-base text-slate-900 dark:text-white">
@@ -289,8 +298,8 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
                   </p>
                 </div>
 
-                <div className="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border-l-4 border-[#1D4ED8]">
-                  <div className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold mb-1">
+                <div className="p-4 rounded-xl bg-violet-50/70 dark:bg-blue-950/30 border-l-4 border-[#5B2F98]">
+                  <div className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold mb-1">
                     Jill-Jill Voice Agent Response
                   </div>
                   <p className="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">
@@ -305,7 +314,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
                 {activeSim.actions.map((act) => (
                   <div
                     key={act}
-                    className="inline-flex items-center gap-2 text-xs font-medium text-[#0F766E] dark:text-teal-400"
+                    className="inline-flex items-center gap-2 text-xs font-medium text-[#1F6FAE] dark:text-sky-400"
                   >
                     <CheckCircle2 size={14} className="shrink-0" />
                     <span>{act}</span>
@@ -326,13 +335,13 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
                 Built for Real Business Call Desks
               </h2>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                Engineered by VIMS Enterprise &middot; Operated live on Jill-Jill.
+                Engineered by VIMS &middot; Operated live on Jill-Jill.
               </p>
             </div>
             <button
               type="button"
               onClick={() => onOpenBooking('Jill-Jill Voice AI Scope')}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs sm:text-sm font-semibold"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-xs sm:text-sm font-semibold"
             >
               <PhoneCall size={15} />
               <span>Configure Your Voice Agent</span>
@@ -343,7 +352,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 pt-4">
             {JILL_CAPABILITIES.map((cap) => (
               <div key={cap.title} className="space-y-2 border-t border-slate-200/80 dark:border-slate-800 pt-5">
-                <div className="text-[#1D4ED8] dark:text-blue-400">{cap.icon}</div>
+                <div className="text-[#5B2F98] dark:text-violet-300">{cap.icon}</div>
                 <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">{cap.title}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{cap.desc}</p>
               </div>

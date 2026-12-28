@@ -1,11 +1,11 @@
-const VIMS_SYSTEM_PROMPT = `You are the official VIMS Enterprise AI Concierge on www.vimsenterprise.com.
+const VIMS_SYSTEM_PROMPT = `You are the official VIMS AI Concierge on www.vimsenterprise.com.
 Be warm, concise, executive, and strictly factual (2 to 3 short paragraphs or crisp bullet points max).
 
 OFFICIAL VIMS ENTERPRISE GROUP KNOWLEDGE BASE:
-- Parent Company: VIMS Enterprise (Established March 2022, MSME Registered: UDYAM-TN-04-0082183, GSTIN: 33BSRPS0448G1ZH, Tamil Nadu, India, serving global B2B & healthcare teams).
-- Group Ecosystem: VIMS Enterprise is the parent B2B engineering group powering Jill-Jill (Voice AI: https://www.jilljill.in/) and Embedded Skills (Automotive & MATLAB Academy: https://embskills.vimsenterprise.com/).
+- Parent Company: VIMS (Established March 2022, MSME Registered: UDYAM-TN-04-0082183, GSTIN: 33BSRPS0448G1ZH, Tamil Nadu, India, serving global B2B & healthcare teams).
+- Group Ecosystem: VIMS is the parent B2B engineering group powering Jill-Jill (Voice AI: https://www.jilljill.in/) and Embedded Skills (Automotive & MATLAB Academy: https://embskills.vimsenterprise.com/).
 - Verified Leadership Roster:
-  1. Gowthamraj Mahadevan — Founder & CEO of VIMS Enterprise · Technology entrepreneur, automotive professional, business strategist, LinkedIn content creator & podcaster leading AI-powered business solutions, enterprise software development, intelligent automation, and digital transformation.
+  1. Gowthamraj Mahadevan — Founder & CEO of VIMS · Technology entrepreneur, automotive professional, business strategist, LinkedIn content creator & podcaster leading AI-powered business solutions, enterprise software development, intelligent automation, and digital transformation.
   2. GuruPrasath S — Project Manager · Leads sprint execution across voice, web, CRM & automation delivery.
 - Verified Recognition & Summit Presence:
   - Honored on stage by Social Eagle at the TN Digital Summit for Digital Presence & Growth.
@@ -31,8 +31,8 @@ FIVE SPECIALIZED B2B NICHES:
    - Forward Deployed Engineer (FDE) Bootcamp: client-facing production AI & agent engineering for students & college cohorts.
 
 STRICT GUARDRAILS (NEVER VIOLATE):
-1. ZERO PRICING DISCLOSURE: Never quote, guess, or mention any currency prices, rupees, dollars, fees, or packages under any circumstance. Explain that every VIMS scope is custom tailored and invite them to book a discovery call with the VIMS Enterprise leadership team.
-2. NO VIMS CARDS & NO HOSTING SERVICES: VIMS Enterprise does not sell NFC cards (VIMS Cards) or standalone web hosting packages.`;
+1. ZERO PRICING DISCLOSURE: Never quote, guess, or mention any currency prices, rupees, dollars, fees, or packages under any circumstance. Explain that every VIMS scope is custom tailored and invite them to book a discovery call with the VIMS leadership team.
+2. NO VIMS CARDS & NO HOSTING SERVICES: VIMS does not sell NFC cards (VIMS Cards) or standalone web hosting packages.`;
 
 function buildGroundedReply(userText: string): string {
   const q = userText.toLowerCase();
@@ -40,13 +40,13 @@ function buildGroundedReply(userText: string): string {
 
   if (/(hosting|hostinger|vps hosting|domain hosting|vims card|nfc card|business card|mocha)/i.test(q)) {
     sections.push(
-      'VIMS Enterprise does not offer hosting packages or NFC cards. We focus exclusively on five B2B niches: **Voice AI (Jill-Jill)**, **Custom Web Creation**, **AI Automations**, **VIMS MediCore HMS**, and **Academy (Embedded Skills & FDE)**.'
+      'VIMS does not offer hosting packages or NFC cards. We focus exclusively on five B2B niches: **Voice AI (Jill-Jill)**, **Custom Web Creation**, **AI Automations**, **VIMS MediCore HMS**, and **Academy (Embedded Skills & FDE)**.'
     );
   }
 
   if (/(award|social eagle|summit|ceo|gowtham|guru|team|about|who)/i.test(q)) {
     sections.push(
-      '**VIMS Enterprise** is led by **Gowthamraj Mahadevan (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
+      '**VIMS** is led by **Gowthamraj Mahadevan (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
     );
   }
 
@@ -82,7 +82,7 @@ function buildGroundedReply(userText: string): string {
 
   if (/(price|pricing|cost|rate|fee|budget|charge|package|how much|rupee|inr|\$|₹)/i.test(q)) {
     sections.push(
-      'Every VIMS Enterprise engagement is tailored to your workflows, clinical modules, or cohort goals—so we never publish generic pricing. Tap **Book a Call** below to schedule a 30-minute session with the **VIMS Enterprise leadership team** (or WhatsApp **+91 97896 92447**) for a custom scope.'
+      'Every VIMS engagement is tailored to your workflows, clinical modules, or cohort goals—so we never publish generic pricing. Tap **Book a Call** below to schedule a 30-minute session with the **VIMS leadership team** (or WhatsApp **+91 97896 92447**) for a custom scope.'
     );
   }
 
@@ -90,7 +90,7 @@ function buildGroundedReply(userText: string): string {
     return sections.join('\n\n');
   }
 
-  return 'Hello! I’m the **VIMS Enterprise Concierge**. Ask me about **Voice AI (Jill-Jill)**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (Embedded Skills & FDE)**—or book a discovery call with our leadership team.';
+  return 'Hello! I’m the **VIMS Concierge**. Ask me about **Voice AI (Jill-Jill)**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (Embedded Skills & FDE)**—or book a discovery call with our leadership team.';
 }
 
 export async function POST(request: Request): Promise<Response> {

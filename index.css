@@ -1,3 +1,35 @@
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('/fonts/anek-latin.woff2') format('woff2');
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201E, U+2022, U+2026, U+2122, U+2212;
+}
+@font-face {
+  font-family: 'Anek Latin';
+  src: url('/fonts/anek-latin-rupee.woff2') format('woff2');
+  font-weight: 400 800;
+  font-stretch: 100% 125%;
+  font-display: swap;
+  unicode-range: U+20B9;
+}
+@font-face {
+  font-family: 'Anek Tamil';
+  src: url('/fonts/anek-tamil.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+B80-BFF, U+25CC;
+}
+/* Holds only the letters of the Hindi example call on the home page */
+@font-face {
+  font-family: 'Anek Devanagari';
+  src: url('/fonts/anek-devanagari-call.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+900-97F;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -13,7 +45,7 @@
   }
 
   h1, h2, h3, h4, .font-display {
-    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-family: "Anek Latin", "Anek Tamil", "Anek Devanagari", system-ui, sans-serif;
   }
 }
 
@@ -23,7 +55,7 @@
   }
 
   .editorial-section-alt {
-    @apply bg-[#F8F7F4] dark:bg-[#0F1420] border-y border-slate-200/80 dark:border-slate-800/80;
+    @apply bg-[#F3EFF9] dark:bg-[#1B0D33] border-y border-slate-200/80 dark:border-slate-800/80;
   }
 
   /* Edge-faded Marquee */
@@ -57,5 +89,5 @@
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(29, 78, 216, 0.55);
+  background: rgba(91, 47, 152, 0.55);
 }

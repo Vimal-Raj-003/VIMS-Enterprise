@@ -27,7 +27,7 @@ const QUICK_PROMPTS = [
   'How does Jill-Jill Voice AI work?',
   'Show me MediCore HMS workflow',
   'Tell me about Embedded Skills & FDE',
-  'Who leads VIMS Enterprise?',
+  'Who leads VIMS?',
 ];
 
 function localSmartReply(input: string): { reply: string; suggestedPage?: { label: string; page: Page } } {
@@ -37,12 +37,12 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
 
   if (/(hosting|hostinger|vps|vims card|nfc|mocha)/i.test(q)) {
     sections.push(
-      'VIMS Enterprise focuses strictly on **Voice AI (Jill-Jill)**, **Custom Web Creation**, **AI Automations**, **MediCore HMS**, and **Academy (Embedded Skills & FDE)**. We do not offer hosting services or NFC cards.'
+      'VIMS focuses strictly on **Voice AI (Jill-Jill)**, **Custom Web Creation**, **AI Automations**, **MediCore HMS**, and **Academy (Embedded Skills & FDE)**. We do not offer hosting services or NFC cards.'
     );
   }
   if (/(award|social eagle|summit|ceo|gowtham|guru|team|about|who)/i.test(q)) {
     sections.push(
-      'VIMS Enterprise is led by **Gowthamraj Mahadevan (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
+      'VIMS is led by **Gowthamraj Mahadevan (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
     );
     suggestedPage = { label: 'About Leadership & Summit', page: Page.About };
   }
@@ -78,7 +78,7 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
   }
   if (/(price|pricing|cost|rate|fee|budget|package|how much|rupee|inr|\$|₹)/i.test(q)) {
     sections.push(
-      'Every VIMS Enterprise engagement is tailored around your exact workflows, modules, or cohort goals—so we never publish fixed price tags.\n\nTap **Book a Call** below to meet the **VIMS Enterprise leadership team** for a custom scope.'
+      'Every VIMS engagement is tailored around your exact workflows, modules, or cohort goals—so we never publish fixed price tags.\n\nTap **Book a Call** below to meet the **VIMS leadership team** for a custom scope.'
     );
   }
 
@@ -104,7 +104,7 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
       id: 'welcome',
       role: 'assistant',
       content:
-        'Hi! I’m the **VIMS Enterprise Assistant**. Ask about **Voice AI (Jill-Jill)**, **Web Creation**, **AI Automations**, **HMS**, or **Academy (Embedded Skills)**.',
+        'Hi! I’m the **VIMS Assistant**. Ask about **Voice AI (Jill-Jill)**, **Web Creation**, **AI Automations**, **HMS**, or **Academy (Embedded Skills)**.',
     },
   ]);
 
@@ -204,10 +204,10 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
             whileTap={{ scale: 0.97 }}
             onClick={() => setIsOpen(true)}
             aria-label="Open VIMS Assistant"
-            className="flex items-center gap-2 px-4 py-3 rounded-full bg-[#1D4ED8] hover:bg-[#1E40AF] text-white shadow-lg transition-all"
+            className="flex items-center justify-center gap-2 w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-3 rounded-full ring-1 ring-white/25 bg-[#5B2F98] hover:bg-[#4A2480] text-white shadow-lg transition-all"
           >
-            <MessageSquareText size={17} />
-            <span className="text-xs sm:text-sm font-semibold">Ask VIMS</span>
+            <MessageSquareText size={19} />
+            <span className="hidden sm:inline text-sm font-semibold">Ask VIMS</span>
           </motion.button>
         ) : null}
       </div>
@@ -219,19 +219,19 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[70] w-[calc(100vw-2rem)] sm:w-[390px] max-h-[82vh] bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[70] w-[calc(100vw-2rem)] sm:w-[390px] max-h-[82vh] bg-white dark:bg-[#1D1036] border border-slate-200 dark:border-slate-700 rounded-2xl shadow-2xl flex flex-col overflow-hidden"
           >
             {/* Header */}
-            <div className="px-5 py-4 bg-[#1D4ED8] flex items-center justify-between text-white">
+            <div className="px-5 py-4 bg-[#5B2F98] flex items-center justify-between text-white">
               <div>
                 <div className="text-sm font-display font-bold leading-none">VIMS Assistant</div>
-                <div className="text-[11px] text-blue-100 mt-1">Solutions &amp; Scheduling Desk</div>
+                <div className="text-[11px] text-violet-100 mt-1">Solutions &amp; Scheduling Desk</div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close VIMS Assistant"
-                className="p-1.5 rounded-lg text-blue-100 hover:text-white hover:bg-white/10 transition-colors"
+                className="p-1.5 rounded-lg text-violet-100 hover:text-white hover:bg-white/10 transition-colors"
               >
                 <X size={18} />
               </button>
@@ -247,8 +247,8 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
                   <div
                     className={`max-w-[88%] px-4 py-3 rounded-2xl text-xs sm:text-[13px] leading-relaxed ${
                       m.role === 'user'
-                        ? 'bg-[#1D4ED8] text-white rounded-br-sm'
-                        : 'bg-[#F8F7F4] dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-bl-sm'
+                        ? 'bg-[#5B2F98] text-white rounded-br-sm'
+                        : 'bg-[#F3EFF9] dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-bl-sm'
                     }`}
                   >
                     {m.role === 'assistant' ? renderFormattedText(m.content) : m.content}
@@ -261,7 +261,7 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
                         onNavigate(m.suggestedPage!.page);
                         setIsOpen(false);
                       }}
-                      className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline px-1"
+                      className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-semibold text-[#5B2F98] dark:text-violet-300 hover:underline px-1"
                     >
                       <span>{m.suggestedPage.label}</span>
                       <ArrowUpRight size={12} />
@@ -271,10 +271,10 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
               ))}
 
               {loading ? (
-                <div className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#F8F7F4] dark:bg-slate-800 text-xs text-slate-500">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] animate-bounce" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] animate-bounce [animation-delay:120ms]" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8] animate-bounce [animation-delay:240ms]" />
+                <div className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#F3EFF9] dark:bg-slate-800 text-xs text-slate-500">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5B2F98] animate-bounce" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5B2F98] animate-bounce [animation-delay:120ms]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#5B2F98] animate-bounce [animation-delay:240ms]" />
                 </div>
               ) : null}
 
@@ -285,7 +285,7 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
                       key={qp}
                       type="button"
                       onClick={() => sendQuestion(qp)}
-                      className="text-left px-2.5 py-1.5 rounded-lg bg-[#F8F7F4] dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-slate-700 text-[11px] text-slate-700 dark:text-slate-200 transition-colors"
+                      className="text-left px-2.5 py-1.5 rounded-lg bg-[#F3EFF9] dark:bg-slate-800 hover:bg-violet-50 dark:hover:bg-slate-700 text-[11px] text-slate-700 dark:text-slate-200 transition-colors"
                     >
                       {qp}
                     </button>
@@ -295,14 +295,14 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
             </div>
 
             {/* Direct Actions */}
-            <div className="px-4 py-2 bg-[#F8F7F4] dark:bg-slate-800/60 border-t border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-2">
+            <div className="px-4 py-2 bg-[#F3EFF9] dark:bg-slate-800/60 border-t border-slate-200/80 dark:border-slate-700 flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={() => {
                   setIsOpen(false);
                   onOpenBooking('Concierge Call');
                 }}
-                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline"
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5B2F98] dark:text-violet-300 hover:underline"
               >
                 <Calendar size={12} />
                 <span>Book a Call</span>
@@ -311,7 +311,7 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
                 href={COMPANY_CONTACT.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0F766E] dark:text-teal-400 hover:underline"
+                className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#1F6FAE] dark:text-sky-400 hover:underline"
               >
                 <MessageSquare size={12} />
                 <span>WhatsApp VIMS Team</span>
@@ -324,20 +324,20 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
                 e.preventDefault();
                 sendQuestion(input);
               }}
-              className="p-3 border-t border-slate-200 dark:border-slate-700 flex items-center gap-2 bg-white dark:bg-[#111827]"
+              className="p-3 border-t border-slate-200 dark:border-slate-700 flex items-center gap-2 bg-white dark:bg-[#1D1036]"
             >
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask about Voice AI, HMS, Academy..."
-                className="flex-1 px-3.5 py-2 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:ring-1 focus:ring-[#1D4ED8]"
+                className="flex-1 px-3.5 py-2 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 outline-none focus:ring-1 focus:ring-[#5B2F98]"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
                 aria-label="Send message"
-                className="p-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white disabled:opacity-40 transition-colors"
+                className="p-2.5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white disabled:opacity-40 transition-colors"
               >
                 <Send size={15} />
               </button>

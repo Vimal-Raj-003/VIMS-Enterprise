@@ -15,12 +15,12 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
     : [];
 
   return (
-    <div className="bg-white dark:bg-[#0B0F19] min-h-screen pt-12 pb-20 px-4 sm:px-6 lg:px-8">
+    <div className="bg-white dark:bg-[#130926] min-h-screen pt-12 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto">
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#1D4ED8] dark:text-blue-400 hover:underline mb-8"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#5B2F98] dark:text-violet-300 hover:underline mb-8"
         >
           <ArrowLeft size={17} />
           <span>Back to About &amp; Leadership</span>
@@ -34,7 +34,7 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
               className="w-full aspect-square rounded-2xl object-cover object-top shadow-md"
             />
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+              <span className="text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                 {member.badge}
               </span>
               <h1 className="text-2xl font-display font-bold text-slate-900 dark:text-white mt-0.5">
@@ -46,15 +46,15 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
             <div className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
               <a
                 href={`mailto:${member.email}`}
-                className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 hover:text-[#1D4ED8]"
+                className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 hover:text-[#5B2F98]"
               >
-                <Mail size={15} className="text-[#1D4ED8] shrink-0" />
+                <Mail size={15} className="text-[#5B2F98] shrink-0" />
                 <span className="truncate">{member.email}</span>
               </a>
               {member.phone ? (
                 <a
                   href={`tel:${member.phone.replace(/\s+/g, '')}`}
-                  className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 hover:text-[#1D4ED8]"
+                  className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 hover:text-[#5B2F98]"
                 >
                   <Phone size={15} className="text-slate-500 shrink-0" />
                   <span>{member.phone}</span>
@@ -65,7 +65,7 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
                   href={member.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 text-xs text-[#0F766E] dark:text-teal-400 font-semibold hover:underline"
+                  className="flex items-center gap-2.5 text-xs text-[#1F6FAE] dark:text-sky-400 font-semibold hover:underline"
                 >
                   <MessageSquare size={15} className="shrink-0" />
                   <span>Direct WhatsApp</span>
@@ -76,9 +76,9 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
                   href={member.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 hover:text-[#1D4ED8]"
+                  className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 hover:text-[#5B2F98]"
                 >
-                  <Linkedin size={15} className="text-[#1D4ED8] shrink-0" />
+                  <Linkedin size={15} className="text-[#5B2F98] shrink-0" />
                   <span>LinkedIn Profile</span>
                 </a>
               ) : null}
@@ -87,7 +87,7 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
             <button
               type="button"
               onClick={() => onOpenBooking(`Consultation with ${member.name}`)}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold transition-all shadow-sm"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-xs font-semibold transition-all shadow-sm"
             >
               <Calendar size={14} />
               <span>Schedule Call with {member.name.split(' ')[0]}</span>
@@ -100,7 +100,7 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
                 {headlineTags.map((tag) => (
                   <span
                     key={tag}
-                    className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F8F7F4] dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80"
+                    className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-[#F3EFF9] dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700/80"
                   >
                     {tag}
                   </span>
@@ -153,10 +153,10 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
                   {member.focusAreas.map((area) => (
                     <div
                       key={area.title}
-                      className="rounded-2xl bg-[#F8F7F4] dark:bg-[#111827] border border-slate-200/80 dark:border-slate-800 p-5 space-y-2"
+                      className="rounded-2xl bg-[#F3EFF9] dark:bg-[#1D1036] border border-slate-200/80 dark:border-slate-800 p-5 space-y-2"
                     >
                       <div className="flex items-start gap-2.5">
-                        <CheckCircle2 size={16} className="text-[#0F766E] dark:text-teal-400 shrink-0 mt-0.5" />
+                        <CheckCircle2 size={16} className="text-[#1F6FAE] dark:text-sky-400 shrink-0 mt-0.5" />
                         <h4 className="text-sm font-display font-bold text-slate-900 dark:text-white leading-snug">
                           {area.title}
                         </h4>
@@ -174,7 +174,7 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
                       key={skill}
                       className="flex items-center gap-2.5 py-2 border-b border-slate-100 dark:border-slate-800 text-sm font-medium text-slate-800 dark:text-slate-200"
                     >
-                      <CheckCircle2 size={15} className="text-[#0F766E] dark:text-teal-400 shrink-0" />
+                      <CheckCircle2 size={15} className="text-[#1F6FAE] dark:text-sky-400 shrink-0" />
                       <span>{skill}</span>
                     </div>
                   ))}
@@ -185,8 +185,8 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
             {member.vision ? (
               <>
                 <hr className="border-slate-200 dark:border-slate-800" />
-                <div className="rounded-2xl border-l-4 border-[#1D4ED8] bg-blue-50/50 dark:bg-blue-500/5 py-6 px-6 sm:px-7 space-y-2.5">
-                  <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                <div className="rounded-2xl border-l-4 border-[#5B2F98] bg-violet-50/50 dark:bg-violet-500/5 py-6 px-6 sm:px-7 space-y-2.5">
+                  <div className="inline-flex items-center gap-2 text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                     <Compass size={14} />
                     <span>Vision</span>
                   </div>

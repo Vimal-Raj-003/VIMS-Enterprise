@@ -42,21 +42,17 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
   };
 
   const whatsappPrefilled = `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(
-    `Hi VIMS Enterprise Team, I'm ${formData.name || 'reaching out'} (${formData.company || 'Business Enquiry'}) regarding ${formData.service}. ${formData.message}`
+    `Hi VIMS Team, I'm ${formData.name || 'reaching out'} (${formData.company || 'Business Enquiry'}) regarding ${formData.service}. ${formData.message}`
   )}`;
 
   return (
-    <div className="bg-white dark:bg-[#0B0F19]">
+    <div className="bg-white dark:bg-[#130926]">
       <HeroSection
-        badge="Direct Executive & Engineering Desk"
-        headline={
-          <>
-            Start the Conversation.{' '}
-            <span className="text-[#1D4ED8] dark:text-blue-400">Book Your VIMS Call.</span>
-          </>
-        }
+        headline="Start the conversation. Book your VIMS call."
         subtext="Bring your Voice AI call-flows, custom website goals, automation bottlenecks, MediCore HMS requirements, or Academy batch enquiries."
         primaryCta={{ text: 'Open Live Booking Calendar', onClick: () => onOpenBooking() }}
+        scene="meet"
+        ground="plum"
       />
 
       <section className="py-16 md:py-22 px-4 sm:px-6 lg:px-8">
@@ -68,24 +64,24 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                 Send a Project or Training Brief
               </h2>
               <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                Routed directly to Founder &amp; CEO Gowthamraj Mahadevan and the VIMS Enterprise delivery desk.
+                Routed directly to Founder &amp; CEO Gowthamraj Mahadevan and the VIMS delivery desk.
               </p>
             </div>
 
             {submitted ? (
-              <div className="p-6 rounded-2xl bg-[#F8F7F4] dark:bg-slate-800/60 space-y-4">
-                <div className="flex items-center gap-3 text-[#0F766E] dark:text-teal-400">
+              <div className="p-6 rounded-2xl bg-[#F3EFF9] dark:bg-slate-800/60 space-y-4">
+                <div className="flex items-center gap-3 text-[#1F6FAE] dark:text-sky-400">
                   <CheckCircle2 size={22} />
                   <span className="font-bold text-base">Brief Logged Successfully</span>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Thank you! Founder &amp; CEO Gowthamraj Mahadevan and the VIMS Enterprise engineering team will respond within one business day.
+                  Thank you! Founder &amp; CEO Gowthamraj Mahadevan and the VIMS engineering team will respond within one business day.
                 </p>
                 <div className="flex flex-wrap gap-3 pt-1">
                   <button
                     type="button"
                     onClick={() => onOpenBooking(formData.service)}
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-xs font-semibold"
                   >
                     <Calendar size={14} />
                     <span>Pick a 30-Min Meet Slot</span>
@@ -94,7 +90,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                     href={whatsappPrefilled}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-semibold"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#1F6FAE] hover:bg-sky-800 text-white text-xs font-semibold"
                   >
                     <MessageSquare size={14} />
                     <span>WhatsApp Directly</span>
@@ -115,7 +111,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Full name"
-                      className="w-full px-4 py-3 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                     />
                   </div>
                   <div>
@@ -129,7 +125,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="you@company.com"
-                      className="w-full px-4 py-3 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                     />
                   </div>
                 </div>
@@ -146,7 +142,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                       value={formData.phone}
                       onChange={handleChange}
                       placeholder="+91 97896 92447"
-                      className="w-full px-4 py-3 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                     />
                   </div>
                   <div>
@@ -159,7 +155,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                       value={formData.company}
                       onChange={handleChange}
                       placeholder="Organization name"
-                      className="w-full px-4 py-3 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                     />
                   </div>
                 </div>
@@ -172,7 +168,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                     name="service"
                     value={formData.service}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                   >
                     {CORE_PILLARS.map((p) => (
                       <option key={p.page} value={p.title}>
@@ -196,14 +192,14 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Share your requirements, preferred languages, integrations, or timeline..."
-                    className="w-full px-4 py-3 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                    className="w-full px-4 py-3 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm transition-all disabled:opacity-60"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white font-semibold text-sm transition-all disabled:opacity-60"
                 >
                   <Send size={15} />
                   <span>{submitting ? 'Sending...' : 'Send Enquiry'}</span>
@@ -223,7 +219,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                 />
                 <div>
                   <div className="text-lg font-display font-bold text-slate-900 dark:text-white">Gowthamraj Mahadevan</div>
-                  <div className="text-xs font-mono text-[#1D4ED8] dark:text-blue-400 font-semibold">
+                  <div className="text-xs text-[#5B2F98] dark:text-violet-300 font-semibold">
                     Founder &amp; CEO &middot; Direct Desk
                   </div>
                 </div>
@@ -232,14 +228,14 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
               <div className="space-y-3 pt-2 border-t border-slate-200 dark:border-slate-800 text-sm">
                 <a
                   href={`mailto:${COMPANY_CONTACT.email}`}
-                  className="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-[#1D4ED8]"
+                  className="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-[#5B2F98]"
                 >
-                  <Mail size={16} className="text-[#1D4ED8] shrink-0" />
+                  <Mail size={16} className="text-[#5B2F98] shrink-0" />
                   <span>{COMPANY_CONTACT.email}</span>
                 </a>
                 <a
                   href={`tel:+91${COMPANY_CONTACT.phone}`}
-                  className="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-[#1D4ED8]"
+                  className="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-[#5B2F98]"
                 >
                   <Phone size={16} className="text-slate-500 shrink-0" />
                   <span>{COMPANY_CONTACT.phoneFormatted}</span>
@@ -254,7 +250,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                 <button
                   type="button"
                   onClick={() => onOpenBooking()}
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-xs font-semibold"
                 >
                   <Calendar size={15} />
                   <span>Book 30-Min Meet</span>
@@ -263,7 +259,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                   href={COMPANY_CONTACT.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-semibold"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#1F6FAE] hover:bg-sky-800 text-white text-xs font-semibold"
                 >
                   <MessageSquare size={15} />
                   <span>WhatsApp Now</span>
@@ -272,7 +268,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
             </div>
 
             <div className="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
+              <div className="flex items-center gap-2 text-sm text-[#5B2F98] dark:text-violet-300 font-semibold">
                 <ShieldCheck size={15} />
                 <span>Call Prep Guide</span>
               </div>

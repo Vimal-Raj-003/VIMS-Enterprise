@@ -1,99 +1,130 @@
-import React from 'react';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { useTheme } from '../contexts/ThemeContext';
+import CapsuleCanvas from './home/CapsuleCanvas';
+import Scene, { SITES } from './home/Scene';
+import SolveSwitch from './home/SolveSwitch';
+import type { SceneState, SiteLayout, StageName } from './home/formations';
+import '../pages/home.css';
+
+export type Ground = 'plum' | 'night' | 'sky' | 'mist' | 'paper';
+interface Turn {
+  problem: string;
+  answer: string;
+}
+export interface Chapter {
+  scene: StageName;
+  ground: Ground;
+  title: string;
+  text: string;
+  turn?: Turn;
+}
 
 interface HeroSectionProps {
-  headline: React.ReactNode;
+  headline: string;
   subtext: string;
   primaryCta?: { text: string; onClick: () => void };
   secondaryCta?: { text: string; onClick: () => void; externalUrl?: string };
-  badge?: string;
-  imageUrl?: string;
-  altText?: string;
-  variant?: 'landing' | 'subpage';
+  scene: StageName;
+  ground: Ground;
+  /** Problem and answer, shown by the switch */
+  turn?: Turn;
+  /** The rest of the story, told while scrolling */
+  chapters?: Chapter[];
 }
 
+const GROUND: Record<Ground, string> = {
+  plum: 'vm-on-plum',
+  night: 'vm-night',
+  sky: 'vm-sky',
+  mist: 'vm-mist',
+  paper: 'vm-paper',
+};
+
+/** Opening of every page: a headline and a story acted out by the capsules. */
 const HeroSection: React.FC<HeroSectionProps> = ({
   headline,
   subtext,
   primaryCta,
   secondaryCta,
-  badge = 'VIMS Enterprise Group',
-  imageUrl,
-  altText = 'VIMS Enterprise Editorial Photo',
+  scene,
+  ground,
+  turn,
+  chapters = [],
 }) => {
+  const root = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
+  const [layout, setLayout] = useState<SiteLayout>(0);
+  const [solved, setSolved] = useState<Partial<Record<StageName, boolean>>>(() =>
+    Object.fromEntries([{ scene, turn }, ...chapters].filter((c) => c.turn).map((c) => [c.scene, false]))
+  );
+  const state = useMemo<SceneState>(
+    () => ({ dark: theme === 'dark' || ground === 'plum', turn: 1, voiceSeed: 0, layout, solved }),
+    [theme, ground, layout, solved]
+  );
+  const flip = (name: StageName, t?: Turn) =>
+    t ? (
+      <SolveSwitch
+        sceneId={`scene-${name}`}
+        on={!!solved[name]}
+        onChange={(on) => setSolved((all) => ({ ...all, [name]: on }))}
+        problem={t.problem}
+        answer={t.answer}
+      />
+    ) : null;
+
   return (
-    <section className="relative pt-12 pb-16 md:pt-18 md:pb-22 px-4 sm:px-6 lg:px-8 border-b border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#0B0F19]">
-      <div
-        className={`max-w-7xl mx-auto ${
-          imageUrl ? 'grid grid-cols-1 lg:grid-cols-12 gap-12 items-center' : 'max-w-4xl text-center'
-        }`}
-      >
-        <div className={imageUrl ? 'lg:col-span-6 space-y-5' : 'space-y-5'}>
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#1D4ED8] dark:text-blue-400 font-semibold">
-            <span>{badge}</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
-            {headline}
-          </h1>
-
-          <p
-            className={`text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed ${
-              imageUrl ? 'max-w-xl' : 'max-w-2xl mx-auto'
-            }`}
-          >
-            {subtext}
-          </p>
-
-          {primaryCta || secondaryCta ? (
-            <div className={`pt-2 flex flex-wrap items-center gap-4 ${imageUrl ? '' : 'justify-center'}`}>
+    <div ref={root} className="vm">
+      <CapsuleCanvas wrapper={root} scene={state} />
+      <section className={`vm-sec vm-open ${GROUND[ground]}`}>
+        <div className="vm-in">
+          <div className="vm-text">
+            <h1>{headline}</h1>
+            <p className="vm-lead">{subtext}</p>
+            {flip(scene, turn)}
+            {scene === 'web' ? (
+              <div className="vm-tabs" role="group" aria-label="Kind of website">
+                {SITES.map((s, i) => (
+                  <button key={s} type="button" aria-pressed={i === layout} onClick={() => setLayout(i as SiteLayout)}>
+                    {s}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            <div className="vm-actions">
               {primaryCta ? (
-                <button
-                  type="button"
-                  onClick={primaryCta.onClick}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-[#1D4ED8] hover:bg-[#1E40AF] text-white shadow-sm transition-all"
-                >
-                  <span>{primaryCta.text}</span>
-                  <ArrowRight size={16} />
+                <button type="button" className="vm-btn vm-btn-main" onClick={primaryCta.onClick}>
+                  {primaryCta.text}
                 </button>
               ) : null}
-
-              {secondaryCta ? (
-                secondaryCta.externalUrl ? (
-                  <a
-                    href={secondaryCta.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-[#F8F7F4] dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition-all"
-                  >
-                    <span>{secondaryCta.text}</span>
-                    <ExternalLink size={15} className="text-[#1D4ED8] dark:text-blue-400" />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={secondaryCta.onClick}
-                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-sm bg-[#F8F7F4] dark:bg-slate-800 hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition-all"
-                  >
-                    <span>{secondaryCta.text}</span>
-                  </button>
-                )
+              {secondaryCta?.externalUrl ? (
+                <a className="vm-btn vm-btn-line" href={secondaryCta.externalUrl} target="_blank" rel="noopener noreferrer">
+                  {secondaryCta.text}
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
+              ) : secondaryCta ? (
+                <button type="button" className="vm-btn vm-btn-line" onClick={secondaryCta.onClick}>
+                  {secondaryCta.text}
+                </button>
               ) : null}
             </div>
-          ) : null}
-        </div>
-
-        {imageUrl ? (
-          <div className="lg:col-span-6">
-            <img
-              src={imageUrl}
-              alt={altText}
-              className="w-full aspect-[4/3] rounded-2xl object-cover shadow-lg"
-            />
           </div>
-        ) : null}
-      </div>
-    </section>
+          <Scene name={scene} solved={solved[scene]} layout={layout} />
+        </div>
+      </section>
+      {chapters.map((c, i) => (
+        <section key={c.scene} className={`vm-sec ${GROUND[c.ground]}`}>
+          <div className={`vm-in ${i % 2 ? '' : 'vm-flip'}`}>
+            <div className="vm-text">
+              <h2>{c.title}</h2>
+              {flip(c.scene, c.turn)}
+              <p>{c.text}</p>
+            </div>
+            <Scene name={c.scene} solved={solved[c.scene]} />
+          </div>
+        </section>
+      ))}
+    </div>
   );
 };
 

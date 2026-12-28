@@ -72,7 +72,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
   };
 
   const whatsappDirectHref = `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(
-    `Hi VIMS Enterprise Team, I'm ${form.name || 'reaching out'} from ${form.company || 'our team'}. Interested in discussing: ${form.topic}. ${form.notes}`
+    `Hi VIMS Team, I'm ${form.name || 'reaching out'} from ${form.company || 'our team'}. Interested in discussing: ${form.topic}. ${form.notes}`
   )}`;
 
   return (
@@ -94,11 +94,11 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
             transition={{ duration: 0.22 }}
             role="dialog"
             aria-modal="true"
-            aria-label="Schedule a Strategy Call with VIMS Enterprise"
-            className="relative w-full max-w-5xl max-h-[92vh] bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+            aria-label="Schedule a Strategy Call with VIMS"
+            className="relative w-full max-w-5xl max-h-[92vh] bg-white dark:bg-[#1D1036] border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col"
           >
             {/* Header */}
-            <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-[#F8F7F4] dark:bg-[#0B0F19]">
+            <div className="flex flex-wrap items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-[#F3EFF9] dark:bg-[#130926]">
               <div className="flex items-center gap-3.5">
                 <img
                   src="/images/brand/gowtham-ceo.webp"
@@ -108,9 +108,9 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-base sm:text-lg font-display font-bold text-slate-900 dark:text-white">
-                      Book a Discovery Call with VIMS Enterprise
+                      Book a Discovery Call with VIMS
                     </h3>
-                    <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-teal-50 dark:bg-teal-500/15 text-[#0F766E] dark:text-teal-300">
+                    <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-50 dark:bg-sky-500/15 text-[#1F6FAE] dark:text-sky-300">
                       Executive Desk
                     </span>
                   </div>
@@ -135,7 +135,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                     onClick={() => setActiveTab('calendar')}
                     className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
                       activeTab === 'calendar'
-                        ? 'bg-white dark:bg-[#1D4ED8] text-slate-900 dark:text-white shadow-sm'
+                        ? 'bg-white dark:bg-[#5B2F98] text-slate-900 dark:text-white shadow-sm'
                         : 'text-slate-600 dark:text-slate-300'
                     }`}
                   >
@@ -147,7 +147,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                     onClick={() => setActiveTab('brief')}
                     className={`px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
                       activeTab === 'brief'
-                        ? 'bg-white dark:bg-[#1D4ED8] text-slate-900 dark:text-white shadow-sm'
+                        ? 'bg-white dark:bg-[#5B2F98] text-slate-900 dark:text-white shadow-sm'
                         : 'text-slate-600 dark:text-slate-300'
                     }`}
                   >
@@ -170,35 +170,35 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
             {/* Body */}
             <div className="flex-1 overflow-y-auto">
               {activeTab === 'calendar' ? (
-                <div className="flex flex-col h-[540px] sm:h-[580px] bg-white dark:bg-[#0B0F19]">
+                <div className="flex flex-col h-[540px] sm:h-[580px] bg-white dark:bg-[#130926]">
                   <iframe
                     src={`${COMPANY_CONTACT.bookingUrl}?layout=month_view&theme=${theme}`}
-                    title="VIMS Enterprise Strategy Call Calendar"
+                    title="VIMS Strategy Call Calendar"
                     style={{ colorScheme: theme }}
-                    className="w-full flex-1 border-0 bg-white dark:bg-[#0B0F19]"
+                    className="w-full flex-1 border-0 bg-white dark:bg-[#130926]"
                     loading="lazy"
                   />
-                  <div className="px-6 py-3 bg-[#F8F7F4] dark:bg-[#080C14] border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+                  <div className="px-6 py-3 bg-[#F3EFF9] dark:bg-[#0E061C] border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
                     <div className="flex flex-wrap items-center gap-4">
                       <a
                         href={`tel:+91${COMPANY_CONTACT.phone}`}
-                        className="inline-flex items-center gap-1.5 hover:text-[#1D4ED8] transition-colors font-medium"
+                        className="inline-flex items-center gap-1.5 hover:text-[#5B2F98] transition-colors font-medium"
                       >
-                        <Phone size={13} className="text-[#1D4ED8]" />
+                        <Phone size={13} className="text-[#5B2F98]" />
                         {COMPANY_CONTACT.phoneFormatted}
                       </a>
                       <a
                         href={COMPANY_CONTACT.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 hover:text-[#0F766E] transition-colors font-medium"
+                        className="inline-flex items-center gap-1.5 hover:text-[#1F6FAE] transition-colors font-medium"
                       >
-                        <MessageSquare size={13} className="text-[#0F766E]" />
+                        <MessageSquare size={13} className="text-[#1F6FAE]" />
                         Instant WhatsApp
                       </a>
                       <a
                         href={`mailto:${COMPANY_CONTACT.email}`}
-                        className="inline-flex items-center gap-1.5 hover:text-[#1D4ED8] transition-colors"
+                        className="inline-flex items-center gap-1.5 hover:text-[#5B2F98] transition-colors"
                       >
                         <Mail size={13} className="text-slate-500" />
                         {COMPANY_CONTACT.email}
@@ -208,7 +208,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                       href={COMPANY_CONTACT.bookingUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[#1D4ED8] dark:text-blue-400 hover:underline font-semibold"
+                      className="inline-flex items-center gap-1 text-[#5B2F98] dark:text-violet-300 hover:underline font-semibold"
                     >
                       <span>Open full-screen scheduler</span>
                       <ExternalLink size={12} />
@@ -219,22 +219,22 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                 <div className="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
                   <div className="lg:col-span-7">
                     {submitted ? (
-                      <div className="p-8 rounded-2xl bg-[#F8F7F4] dark:bg-slate-800/50 space-y-4">
-                        <div className="w-11 h-11 rounded-full bg-teal-100 dark:bg-teal-500/20 text-[#0F766E] dark:text-teal-300 flex items-center justify-center">
+                      <div className="p-8 rounded-2xl bg-[#F3EFF9] dark:bg-slate-800/50 space-y-4">
+                        <div className="w-11 h-11 rounded-full bg-sky-100 dark:bg-sky-500/20 text-[#1F6FAE] dark:text-sky-300 flex items-center justify-center">
                           <CheckCircle2 size={24} />
                         </div>
                         <h4 className="text-xl font-display font-bold text-slate-900 dark:text-white">
                           Brief Received — We&apos;ll Reach Out Shortly
                         </h4>
                         <p className="text-sm text-slate-600 dark:text-slate-300">
-                          Thank you! Founder &amp; CEO Gowthamraj Mahadevan and the VIMS Enterprise engineering team have logged your brief.
+                          Thank you! Founder &amp; CEO Gowthamraj Mahadevan and the VIMS engineering team have logged your brief.
                         </p>
                         <div className="flex flex-wrap gap-3 pt-2">
                           <a
                             href={whatsappDirectHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white text-sm font-semibold"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1F6FAE] hover:bg-sky-800 text-white text-sm font-semibold"
                           >
                             <MessageSquare size={16} />
                             <span>Continue on WhatsApp</span>
@@ -242,7 +242,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                           <button
                             type="button"
                             onClick={() => setActiveTab('calendar')}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-sm font-semibold"
+                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-sm font-semibold"
                           >
                             <Calendar size={16} />
                             <span>Pick a Meet Slot</span>
@@ -262,7 +262,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                               value={form.name}
                               onChange={(e) => setForm({ ...form, name: e.target.value })}
                               placeholder="Your full name"
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                             />
                           </div>
                           <div>
@@ -275,7 +275,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                               value={form.email}
                               onChange={(e) => setForm({ ...form, email: e.target.value })}
                               placeholder="you@company.com"
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                             />
                           </div>
                         </div>
@@ -291,7 +291,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                               value={form.phone}
                               onChange={(e) => setForm({ ...form, phone: e.target.value })}
                               placeholder="+91 98765 43210"
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                             />
                           </div>
                           <div>
@@ -303,7 +303,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                               value={form.company}
                               onChange={(e) => setForm({ ...form, company: e.target.value })}
                               placeholder="Company, Hospital, or College"
-                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                             />
                           </div>
                         </div>
@@ -315,7 +315,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                           <select
                             value={form.topic}
                             onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                           >
                             {CORE_PILLARS.map((p) => (
                               <option key={p.page} value={p.title}>
@@ -336,7 +336,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                             value={form.notes}
                             onChange={(e) => setForm({ ...form, notes: e.target.value })}
                             placeholder="Share your workflow, outcomes, languages, or cohort goals..."
-                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8F7F4] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#1D4ED8] outline-none"
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3EFF9] dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:border-[#5B2F98] outline-none"
                           />
                         </div>
 
@@ -344,7 +344,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                           <button
                             type="submit"
                             disabled={submitting}
-                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#1D4ED8] hover:bg-[#1E40AF] text-white font-semibold text-sm transition-all disabled:opacity-60"
+                            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white font-semibold text-sm transition-all disabled:opacity-60"
                           >
                             <Send size={15} />
                             <span>{submitting ? 'Submitting...' : 'Submit Brief'}</span>
@@ -354,7 +354,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                             href={whatsappDirectHref}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-teal-50 dark:bg-teal-500/15 text-[#0F766E] dark:text-teal-300 font-semibold text-sm transition-all"
+                            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-50 dark:bg-sky-500/15 text-[#1F6FAE] dark:text-sky-300 font-semibold text-sm transition-all"
                           >
                             <MessageSquare size={15} />
                             <span>WhatsApp Instead</span>
@@ -371,15 +371,15 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                       </h4>
                       <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                         <li className="flex items-start gap-2">
-                          <CheckCircle2 size={15} className="text-[#1D4ED8] shrink-0 mt-0.5" />
-                          <span>Direct architecture review with VIMS Enterprise leadership.</span>
+                          <CheckCircle2 size={15} className="text-[#5B2F98] shrink-0 mt-0.5" />
+                          <span>Direct architecture review with VIMS leadership.</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <CheckCircle2 size={15} className="text-[#1D4ED8] shrink-0 mt-0.5" />
+                          <CheckCircle2 size={15} className="text-[#5B2F98] shrink-0 mt-0.5" />
                           <span>Live walkthrough of Jill-Jill Voice AI, MediCore HMS, Web, or Embedded Skills labs.</span>
                         </li>
                         <li className="flex items-start gap-2">
-                          <CheckCircle2 size={15} className="text-[#1D4ED8] shrink-0 mt-0.5" />
+                          <CheckCircle2 size={15} className="text-[#5B2F98] shrink-0 mt-0.5" />
                           <span>Clear milestone roadmap &amp; integration plan tailored to your team.</span>
                         </li>
                       </ul>
@@ -388,7 +388,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                     <div className="pt-5 border-t border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
                       <div className="font-bold text-slate-900 dark:text-white">Direct Desk</div>
                       <div className="flex items-center gap-2 text-slate-600 dark:text-slate-300">
-                        <Phone size={14} className="text-[#1D4ED8]" />
+                        <Phone size={14} className="text-[#5B2F98]" />
                         <a href={`tel:+91${COMPANY_CONTACT.phone}`} className="hover:underline">
                           {COMPANY_CONTACT.phoneFormatted}
                         </a>
