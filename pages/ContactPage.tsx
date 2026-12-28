@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import HeroSection from '../components/HeroSection';
-import { Mail, Phone, MessageSquare, CheckCircle2, Calendar, Send, Clock, ShieldCheck } from 'lucide-react';
+import { Linkedin, Mail, Phone, MessageSquare, CheckCircle2, Calendar, Send, Clock, ShieldCheck } from 'lucide-react';
 import { COMPANY_CONTACT, CORE_PILLARS } from '../constants';
 
 interface ContactPageProps {
@@ -232,6 +232,15 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                 >
                   <Mail size={16} className="text-[#5B2F98] shrink-0" />
                   <span>{COMPANY_CONTACT.email}</span>
+                </a>
+                <a
+                  href={COMPANY_CONTACT.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-slate-700 dark:text-slate-300 hover:text-[#5B2F98]"
+                >
+                  <Linkedin size={16} className="text-[#5B2F98] shrink-0" />
+                  <span>VIMS on LinkedIn</span>
                 </a>
                 <a
                   href={`tel:+91${COMPANY_CONTACT.phone}`}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, Award, ExternalLink } from 'lucide-react';
+import { Linkedin, ShieldCheck, Award, ExternalLink } from 'lucide-react';
 import { Page } from '../types';
 import { CLINICS_URL, COMPANY_CONTACT, CORE_PILLARS, GROUP_PLATFORMS } from '../constants';
 
@@ -47,6 +47,14 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <ShieldCheck size={13} className="text-[#1F6FAE] dark:text-sky-400" /> MSME Registered
               </span>
             </div>
+            <a
+              href={COMPANY_CONTACT.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 min-h-[2.75rem] text-sm font-semibold text-[#5B2F98] dark:text-violet-300 hover:underline"
+            >
+              <Linkedin size={18} aria-hidden="true" /> Follow VIMS on LinkedIn
+            </a>
           </div>
 
           {/* 5 Specialized Niches */}

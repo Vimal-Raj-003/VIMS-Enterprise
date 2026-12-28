@@ -3,7 +3,7 @@
  * lamp into a small depth picture; every surface then looks up whether
  * something stands between it and the lamp.
  */
-export const SHADOW_SIZE = 1024;
+export const SHADOW_SIZE = { small: 1024, large: 2048 };
 
 /** For vertex shaders. `seen` places a point on the screen, or in the lamp's picture while that is drawn */
 export const CAST_V = `
@@ -28,6 +28,21 @@ float sunlight(float soft){
   float r=soft*lamp.z*.5, sum=0.;
   for(int i=0;i<8;i++){ float a=float(i)*2.39996, q=sqrt((float(i)+.5)/8.)*2.*r; sum+=texture(lampPicture,vec3(p.xy+vec2(cos(a),sin(a))*q,p.z)); }
   return sum/8.;
+}`;
+
+/** For the floor. A shadow is sharp where something touches the ground and melts away the higher that thing is */
+export const SOFT_F = `
+uniform highp sampler2D lampDepth;
+float softly(float turn){
+  if(rich<.5) return 1.;
+  vec3 p=inLamp; p.z-=.0022;
+  if(p.x<0.||p.x>1.||p.y<0.||p.y>1.) return 1.;
+  float px=lamp.z*.5, high=0., hits=0.;
+  for(int i=0;i<12;i++){ float a=float(i)*2.39996+turn, q=sqrt((float(i)+.5)/12.)*15.*px; float z=texture(lampDepth,p.xy+vec2(cos(a),sin(a))*q).r; if(z<p.z){ high+=p.z-z; hits+=1.; } }
+  if(hits<.5) return 1.;
+  float r=clamp(high/hits*2800.*.078,1.3,22.)*px, sum=0.;
+  for(int i=0;i<20;i++){ float a=float(i)*2.39996+turn, q=sqrt((float(i)+.5)/20.)*r; sum+=texture(lampPicture,vec3(p.xy+vec2(cos(a),sin(a))*q,p.z)); }
+  return sum/20.;
 }`;
 
 /** The room as a shiny surface sees it, x to the right, y up, z to the visitor: soft lamps above and at the side, a floor below */

@@ -1,5 +1,6 @@
 import React from 'react';
 import { CAN, FLOW, FRAME, MODULES, SLOTS, SiteLayout, StageName } from './formations';
+import { DEMOS } from './clinic';
 import { BLOCKS, GATES, MEET, PHONE, PLANS, STOPS, USERS } from './stories';
 
 export const SITES = ['Company site', 'Online store', 'Web app'] as const;
@@ -195,6 +196,18 @@ const Scene: React.FC<SceneProps> = ({ name, solved = true, layout = 0 }) => {
             l, PLANS.x[i] + 0.062, PLANS.floor - PLANS.n[i] * PLANS.step - 0.055,
           ])}
         />
+      );
+    case 'demos':
+      return (
+        <div id="scene-demos" className="vm-stage vm-stage-demos" data-stage="demos">
+          <div className="vm-layer vm-front vm-solid" data-tilt="">
+            {([['dental', 'Dental demo'], ['med-spa', 'Med spa demo']] as const).map(([path, label], i) => (
+              <a key={path} className="vm-screen" style={{ left: pct(0.5 + DEMOS.x[i]), top: pct(0.5 + DEMOS.y) }} href={`/clinics/${path}`} aria-label={label}>
+                <img src={`/clinics/shots/${path}-phone.webp`} width={480} height={1062} alt="" loading="lazy" decoding="async" />
+              </a>
+            ))}
+          </div>
+        </div>
       );
     default:
       return stage('People beside a large V made of blue and silver capsules');

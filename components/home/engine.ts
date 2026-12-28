@@ -6,7 +6,7 @@ import { THINGS } from './kit';
 import { SKELETON, pose } from './people';
 import { crewPainter } from './crew';
 import { thingPainter } from './things';
-import { CAST_V, SHADOW_F, SHADOW_SIZE } from './light';
+import { CAST_V, SHADOW_F, SHADOW_SIZE, SOFT_F } from './light';
 
 /** Same distance as the CSS perspective of the labels, so both tilt together */
 const EYE = 1400;
@@ -144,15 +144,16 @@ precision highp float;
 in vec2 w; uniform vec4 at_; uniform vec3 feet[3]; uniform vec3 power; // light, shadow, where the floor begins
 out vec4 o;
 ${SHADOW_F}
+${SOFT_F}
 void main(){
   vec2 e=vec2(w.x/at_.z, (w.y+20.)/250.);
   float far=dot(e,e);
   if(far>1.) discard;
   float fade=(1.-far)*(1.-far);
   float touch=0.;
-  for(int i=0;i<3;i++) if(feet[i].z>1.){ vec2 d=(w-feet[i].xy)/(feet[i].z*vec2(.135,.085)); touch=max(touch,exp(-dot(d,d))); }
+  for(int i=0;i<3;i++) if(feet[i].z>1.){ vec2 d=(w-feet[i].xy)/(feet[i].z*vec2(.105,.062)); touch=max(touch,exp(-dot(d,d))); }
   float here=smoothstep(power.z-30.,power.z+50.,w.y);
-  float dark=here*max((1.-sunlight(7.))*.50*smoothstep(0.,.35,1.-far),touch*.62)*power.y;
+  float dark=here*max((1.-softly(fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)*.5))*.58*smoothstep(0.,.45,1.-far),touch*.5)*power.y;
   float glow=here*fade*power.x*(1.-dark);
   o=vec4(vec3(.055,.015,.13)*dark+vec3(glow),min(1.,dark+glow));
 }`;
@@ -373,7 +374,12 @@ export const startEngine = (
       ]) gl.texParameteri(gl.TEXTURE_2D, k, v);
       return t;
     };
-    const lampPicture = picture(SHADOW_SIZE);
+    const lampSize = window.innerWidth < 768 ? SHADOW_SIZE.small : SHADOW_SIZE.large;
+    const lampPicture = picture(lampSize);
+    // The same picture once more, read as plain depth
+    const plain = gl.createSampler()!;
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_COMPARE_MODE, gl.NONE]]) gl.samplerParameteri(plain, k, v);
+    gl.bindSampler(4, plain);
     const blank = picture(1);
     const lampFrame = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, lampFrame);
@@ -383,6 +389,8 @@ export const startEngine = (
 
     const floor = program(FLOOR_V, FLOOR_F);
     const f = Object.fromEntries(['view', 'at_', 'turn', 'feet', 'power'].map((n) => [n, uni(floor, n)]));
+    gl.useProgram(floor);
+    gl.uniform1i(uni(floor, 'lampDepth'), 4);
     const lampOf = (p: WebGLProgram) => ({ p, lamp: uni(p, 'lamp'), slope: uni(p, 'slope'), rich: uni(p, 'rich') });
     const lit = [lampOf(body), lampOf(floor)];
     gl.enable(gl.BLEND);
@@ -413,7 +421,11 @@ export const startEngine = (
           // What hangs below the floor gets no shadow through it
           gl.uniform1f(q.rich, rich && !casting && !(room.split && q.p === body) ? 1 : 0);
         }
-        gl.bindTexture(gl.TEXTURE_2D, rich && !casting ? lampPicture : blank);
+        const seen = rich && !casting ? lampPicture : blank;
+        gl.activeTexture(gl.TEXTURE4);
+        gl.bindTexture(gl.TEXTURE_2D, seen);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, seen);
       };
       const solid = crewState === 'simple' ? 2 : 2 + crewRows;
       const from = (row: number) => {
@@ -440,7 +452,7 @@ export const startEngine = (
       if (rich) {
         under(true);
         gl.bindFramebuffer(gl.FRAMEBUFFER, lampFrame);
-        gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
+        gl.viewport(0, 0, lampSize, lampSize);
         gl.clear(gl.DEPTH_BUFFER_BIT);
         capsules();
         people(true);
@@ -512,9 +524,11 @@ export const startEngine = (
   let px = 0;
   let py = 0;
   let turn = 0;
-  let shown: SiteLayout = state.layout;
-  let from: SiteLayout = state.layout;
-  let layoutAt = -10;
+  /** What a tab has picked, what it was before, and since when */
+  const pick = (to: SiteLayout) => ({ to, from: to, at: -10 });
+  const site = pick(state.layout);
+  const kind = pick(state.clinic ?? 0);
+  const picked = (name: StageName) => (name === 'smile' ? kind : site);
   let last = 0;
   let frame = 0;
   let slow = 0;
@@ -556,8 +570,8 @@ export const startEngine = (
       if (none0 || none1 || other) {
         const src = none0 || (!none1 && m >= 0.5) ? q : p;
         for (let i = k; i < k + n; i++) o[i] = src[i];
-        const size = none0 ? m : none1 ? 1 - m : Math.abs(1 - 2 * m);
-        o[k + 3] = src[k + 3] * size;
+        // One goes, the other comes; nobody shrinks
+        o[k + 11] = src[k + 11] * (none0 ? m : none1 ? 1 - m : Math.abs(1 - 2 * m));
         // Somebody who is on the way in has a place already, only no size
         if ((!none0 || p[k + 10] > 0) && !none1) for (const i of [k, k + 1, k + 2, k + 18, k + 19]) o[i] = p[i] + (q[i] - p[i]) * m;
         continue;
@@ -574,6 +588,15 @@ export const startEngine = (
         o[h + 6] = m;
       }
       o[k + 2] += hump * arc * 0.8;
+      // Whoever changes places walks there
+      const way = q[k] - p[k];
+      if (Math.abs(way) > p[k + 3] * 0.3 && p[g + STRIDE + 3] < 0.5) {
+        const going = Math.min(1, hump * 2.4);
+        o[g + STRIDE + 8] = (Math.abs(way) / p[k + 3]) * m;
+        o[g + STRIDE + 9] = going;
+        o[k + 4] += (Math.sign(way) * 1.4 - o[k + 4]) * going;
+        o[k + 14] *= 1 - going;
+      }
       // Hands travel around the shoulder, not through it
       for (const h of [6, 9]) {
         const far = Math.min(1, Math.abs(q[g + h + 1] - p[g + h + 1]) / 0.3) * hump;
@@ -617,8 +640,9 @@ export const startEngine = (
     const away = -Math.min(420, far * far * 1500);
     if (s.name === 'v' || s.name === 'close')
       return [pitch - py * 0.14 + Math.sin(t * 0.43) * 0.02, -0.16 + px * 0.34 + Math.sin(t * 0.37) * 0.09 + orbit, away];
-    const sway = vw < 900 ? 0.05 : 0.028;
-    return [pitch - py * 0.06 + Math.sin(t * 0.5) * 0.012, px * 0.13 + Math.sin(t * 0.37 + s.y) * sway + orbit, away];
+    // What can be tapped stands still
+    const sway = s.name === 'tryit' || s.name === 'demos' ? 0 : vw < 900 ? 0.05 : 0.028;
+    return [pitch - py * 0.06 + (sway ? Math.sin(t * 0.5) * 0.012 : 0), px * 0.13 + Math.sin(t * 0.37 + s.y) * sway + orbit, away];
   };
 
   /** Turns the arrangement in space and moves it to its place on the canvas */
@@ -649,10 +673,11 @@ export const startEngine = (
   };
 
   const layoutFill = (o: Float32Array, s: Stage, t: number, now: number, ok: boolean) => {
-    const e = (s.name !== 'web' && s.name !== 'phone') || reduced ? 1 : clamp01((now - layoutAt) / 1.1);
-    if (e >= 1) return write(s.name, o, s.w, s.h, t, state, turn, shown, ok);
+    const e = (s.name !== 'web' && s.name !== 'phone' && s.name !== 'smile') || reduced ? 1 : clamp01((now - picked(s.name).at) / 1.1);
+    const { from, to } = picked(s.name);
+    if (e >= 1) return write(s.name, o, s.w, s.h, t, state, turn, to, ok);
     write(s.name, l1, s.w, s.h, t, state, turn, from, ok);
-    write(s.name, l2, s.w, s.h, t, state, turn, shown, ok);
+    write(s.name, l2, s.w, s.h, t, state, turn, to, ok);
     sweep(o, l1, l2, e, s.w, 0, 0.35);
   };
 
@@ -776,11 +801,8 @@ export const startEngine = (
     }
     const t = reduced ? 1.2 : now;
     turn += (state.turn - turn) * (reduced ? 1 : Math.min(1, dt * 5));
-    if (state.layout !== shown) {
-      from = shown;
-      shown = state.layout;
-      layoutAt = now;
-    }
+    for (const [p, to] of [[site, state.layout], [kind, state.clinic ?? 0]] as const)
+      if (p.to !== to) Object.assign(p, { from: p.to, to, at: now });
 
     let drawn = 0;
     const darkGround = (s: Stage) => state.dark || s.sec.matches('.vm-night, .vm-on-plum');
@@ -828,7 +850,8 @@ export const startEngine = (
       if (crew && !fetched.has(s.name) && s.y - s.h < top + vh * 2.2 && s.y + s.h > top - vh) {
         fetched.add(s.name);
         for (const ok of [true, false]) {
-          write(s.name, l1, s.w, s.h, t, state, turn, shown, ok);
+          // Of the clinic scene both kinds, so that its tab answers at once
+          write(s.name, l1, s.w, s.h, t, state, turn, s.name === 'smile' ? (ok ? 1 : 0) : site.to, ok);
           for (let n = 0; n < CREW; n++) if (l1[(CAST + n * SPAN) * STRIDE + 3] > 0) crew.want(crew.whoIs(l1, n));
           things!.wantAll(l1);
         }

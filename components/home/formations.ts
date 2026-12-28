@@ -1,4 +1,5 @@
 import { stories } from './stories';
+import { clinic, isClinic } from './clinic';
 import type { RGB, SceneState, SiteLayout, StageName } from './kit';
 import {
   COUNT, GROOVE, CAST, CREW, SPAN, PROPS, TOTAL, STRIDE, hex, BLUE, BLUE_DEEP, STEEL, SILVER, PLUM, PLUM_DEEP, LILAC, MIST, NO_CUT, put, rnd, hideGroove, hide, person, inBed, nobody, nothing, thing,
@@ -424,5 +425,6 @@ export const write = (
   else if (name === 'flow') flow(o, w, h, t, st, solved);
   else if (name === 'modules') modules(o, w, h, t, solved);
   else if (name === 'can') can(o, w, h, t, st, solved);
+  else if (isClinic(name)) clinic[name](o, w, h, t, st, solved, layout);
   else stories[name](o, w, h, t, st, solved);
 };

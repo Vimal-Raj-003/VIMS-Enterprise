@@ -1,0 +1,181 @@
+/* The page for US dental clinics and med spas. It stands on the home page's styles; what follows is its own. */
+@import '../pages/home.css';
+@font-face { font-family: 'Anek Latin'; src: url('/fonts/anek-latin.woff2') format('woff2'); font-weight: 400 800; font-stretch: 100% 125%; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: #1d0f38; font: 400 1.125rem/1.6 'Anek Latin', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+:where(h1, h2, h3, p, ol, ul, dl, figure) { margin: 0; padding: 0; }
+:where(ol, ul) { list-style: none; }
+:where(a) { color: inherit; text-decoration: none; }
+:where(button, input) { margin: 0; padding: 0; border: 0; background: none; font: inherit; color: inherit; }
+:where(button) { cursor: pointer; }
+img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+
+.cl-top {
+  position: fixed; z-index: 20; top: 0.75rem; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  width: min(76rem, 100% - 2rem); padding: 0.5rem 0.5rem 0.5rem 1.1rem;
+  border-radius: 99px; background: #fff; box-shadow: 0 1px 2px rgba(29, 8, 60, 0.14), 0 5px 10px -3px rgba(29, 8, 60, 0.1), 0 22px 36px -20px rgba(29, 8, 60, 0.35);
+}
+.cl-brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.35rem; font-weight: 700; font-stretch: 112%; color: #1d0f38; }
+.cl-top .vm-btn { min-height: 2.9rem; padding-inline: 1.3rem; font-size: 1.0625rem; background: #5b2f98; color: #fff; }
+.cl-top .vm-btn:hover { background: #4a2480; }
+:focus-visible { outline: 3px solid #38a5e3; outline-offset: 3px; }
+
+.vm-canvas { animation: cl-in 0.9s both; }
+@keyframes cl-in { from { opacity: 0; } }
+.vm h3 { font-stretch: 110%; font-weight: 650; letter-spacing: -0.018em; line-height: 1.12; text-wrap: balance; color: var(--ink); }
+.vm-in h3 { font-size: clamp(1.8rem, 3vw, 2.75rem); }
+.vm-hero h1 { font-size: clamp(2.15rem, 3.9vw, 3.65rem); }
+.vm-text > .cl-for { margin: 0 0 1.1rem; font-size: 1rem; font-weight: 600; letter-spacing: 0.02em; color: #cfe9fa; }
+.cl-loom { margin-top: 1.1rem; text-align: left; line-height: 1.35; }
+.cl-head { margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
+.cl-head h2 { max-width: 19em; }
+.cl-mid { text-align: center; }
+.cl-mid h2 { margin-inline: auto; }
+.cl-head p { max-width: 38rem; margin: 1.1rem auto 0; color: var(--soft); }
+.cl-head + .vm-in { min-height: 0; }
+
+/* The switch is drawn by the page's own script, not by React */
+.vm-switch .cl-again,
+.vm-switch[aria-checked='true'] b > span { display: none; }
+.vm-switch[aria-checked='true'] .cl-again { display: block; }
+.vm-text > .vm-switch + p { margin-top: 1.4rem; }
+
+/* The question leads, its first example follows */
+.vm-text > h2 + h3 { margin-top: 2rem; font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.vm-text > h2 { font-size: clamp(1.9rem, 3vw, 2.9rem); }
+
+/* What is said in a scene belongs to the problem or to the answer */
+.cl-bad { opacity: calc(1 - var(--live, 0) * 3); }
+.cl-good { opacity: calc(var(--live, 0) * 5 - 4); }
+.cl-big { font-stretch: 115%; font-size: clamp(1.8rem, 3.6vw, 3.2rem); }
+.vm-sky .cl-bad { font-size: clamp(1.05rem, 1.7vw, 1.5rem); }
+#scene-speed .cl-bad { color: #fff; font-size: calc(var(--h) * 0.062); font-variant-numeric: tabular-nums; }
+.cl-slot { color: #14092b; }
+
+.vm-stage-speed, .vm-stage-night, .vm-stage-desk, .vm-stage-tryit, .vm-stage-days { height: var(--h); }
+.vm-stage-speed { --h: min(72vh, 39rem); --phone: 0.94; }
+.vm-stage-night, .vm-stage-desk { --h: min(66vh, 35rem); }
+.vm-stage-tryit { --h: clamp(32rem, 76vh, 40rem); --phone: 0.98; }
+.vm-wide > .vm-stage-demos { --h: min(78vh, 42rem); }
+.vm-stage-days { --h: min(52vh, 28rem); }
+
+.cl-try { display: grid; grid-template-columns: minmax(0, 1fr); }
+.cl-four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 3vw, 2.75rem); margin-top: 2.5rem; position: relative; z-index: 2; }
+.cl-four > div { padding-top: 1.1rem; position: relative; }
+.cl-four > div::before { content: ''; position: absolute; top: 0; left: 0; width: 2.4rem; height: 0.55rem; border-radius: 99px; background: #d9cfea; transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s; }
+.cl-four > .is-on::before { width: 100%; background: linear-gradient(90deg, #5b2f98, #38a5e3); }
+.cl-four h3, .cl-two h3, .cl-steps h3 { font-size: 1.4rem; line-height: 1.2; }
+.cl-four p, .cl-steps p { margin-top: 0.6rem; font-size: 1.0625rem; line-height: 1.5; color: var(--soft); }
+
+/* The fast page is laid on the glass from the left */
+.cl-page-in { clip-path: inset(0 calc(100% - clamp(0%, (var(--live, 0) - 0.55) * 260%, 100%)) 0 0); }
+/* The tablet in the gate; its size follows the drawing: see DAYS in clinic.ts */
+.cl-tablet {
+  --p: calc(min(var(--h) * 0.4, var(--w) * 0.128) * 1.72);
+  left: 83.5%; top: calc(90% - min(var(--h) * 0.4, var(--w) * 0.128) * 0.9);
+  width: calc(var(--p) * 0.662); height: calc(var(--p) * 0.942); border-radius: calc(var(--p) * 0.022);
+  transform: translate(-50%, -50%) translateZ(calc(var(--p) * 0.0185));
+}
+
+/* Inside the phone */
+#phone { display: flex; flex-direction: column; font-size: 0.9375rem; line-height: 1.35; }
+#phone.spa { --a: #8c3f58; --pale: #f8edf0; }
+#phone { --a: #0f766e; --pale: #e9f5f3; }
+#phone header { padding: 1.1rem 1rem 0.7rem; background: var(--a); color: #fff; line-height: 1.25; }
+#phone header b { display: block; font-size: 1.0625rem; }
+#phone small { font-size: 0.875rem; }
+.cl-view { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0.9rem; animation: cl-view 0.4s both; }
+@keyframes cl-view { from { opacity: 0; transform: translateX(-1.2rem); } }
+.cl-page { display: grid; justify-items: start; gap: 0.7rem; margin: -0.9rem -0.9rem 0; padding: 1.6rem 1rem 1.3rem; background: var(--pale); }
+.cl-page strong { font-size: 1.7rem; line-height: 1.05; font-stretch: 110%; }
+.cl-page button, .cl-slots button[aria-pressed='true'] { background: var(--a); color: #fff; }
+.cl-page button { min-height: 2.75rem; padding: 0 1.1rem; border-radius: 99px; font-weight: 600; }
+.cl-view li { padding: 0.75rem 0.1rem; border-bottom: 1px solid #e6e2ee; font-weight: 600; font-size: 1.0625rem; }
+.cl-view > strong { font-size: 1.35rem; margin: 0.3rem 0 0.7rem; }
+.cl-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.cl-slots button { min-height: 2.75rem; border-radius: 99px; background: var(--pale); font-weight: 600; }
+.cl-slots button:disabled { opacity: 0.4; text-decoration: line-through; cursor: default; }
+.cl-done { margin-top: 1rem; }
+.cl-dial { display: grid; align-content: center; justify-items: center; text-align: center; }
+.cl-dial > * { grid-column: 1; }
+.cl-dial svg { width: 78%; grid-row: 1 / 4; }
+.cl-dial path { stroke-dasharray: 1; animation: cl-dial 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes cl-dial { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.cl-view.cl-dial > strong { grid-row: 1; align-self: end; margin: 0; font-size: 2rem; line-height: 1; }
+.cl-dial span { grid-row: 3; align-self: start; }
+#phone .log { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.45rem; overflow: hidden; }
+#phone .log p { max-width: 92%; padding: 0.5rem 0.8rem; border-radius: 1rem 1rem 1rem 0.3rem; background: #f1eef6; animation: cl-say 0.35s both; }
+#phone .log .me { align-self: flex-end; border-radius: 1rem 1rem 0.3rem 1rem; background: var(--a); color: #fff; }
+#phone .log .ok { background: #d9f0e6; }
+@keyframes cl-say { from { opacity: 0; transform: translateY(0.6rem); } }
+#phone .ask { display: grid; gap: 0.4rem; min-height: 9.4rem; align-content: end; padding-top: 0.7rem; }
+#phone .ask button { min-height: 2.75rem; padding: 0.3rem 0.9rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--a); color: var(--a); font-weight: 600; line-height: 1.15; }
+#phone button:focus-visible { outline-offset: 1px; }
+
+.cl-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-top: 4rem; }
+.cl-two > div { justify-self: center; width: min(25rem, 100%); position: relative; z-index: 2; }
+.cl-two .vm-points { margin: 0.8rem 0 1.5rem; }
+.cl-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 2.5rem; }
+.cl-steps span { display: block; margin-bottom: 0.4rem; font-weight: 650; color: #6a35a6; }
+
+.cl-faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 6vw, 6rem); }
+.cl-faq details { border-top: 1.5px solid var(--line); }
+.cl-faq details:last-child { border-bottom: 1.5px solid var(--line); }
+.cl-faq summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; font-size: 1.25rem; font-weight: 600; line-height: 1.3; cursor: pointer; list-style: none; }
+.cl-faq summary::-webkit-details-marker { display: none; }
+.cl-faq summary::after { content: '+'; font-size: 1.7rem; font-weight: 400; line-height: 1; color: #6a35a6; transition: transform 0.25s; }
+.cl-faq [open] summary::after { transform: rotate(45deg); }
+.cl-faq details p { padding: 0 2.5rem 1.4rem 0; color: var(--soft); }
+
+#calendar { position: relative; min-height: 640px; border-radius: 1.75rem; background: #fff; overflow: hidden; box-shadow: 0 2px 3px rgba(12, 2, 32, 0.25), 0 12px 22px -8px rgba(12, 2, 32, 0.3), 0 44px 80px -34px rgba(12, 2, 32, 0.7); }
+#calendar .wait { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1.2rem; padding: 1.5rem; text-align: center; color: #55486f; }
+#calendar .wait .vm-btn { background: #5b2f98; color: #fff; }
+#cal-room { position: relative; z-index: 1; }
+
+.cl-foot { padding: 2.75rem 2rem; background: #2a1250; color: #d6c9ec; font-size: 1rem; }
+.cl-foot > div { display: grid; gap: 1.1rem; max-width: 76rem; margin-inline: auto; }
+.cl-foot p { max-width: 52rem; }
+.cl-foot nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.75rem; }
+.cl-foot a { text-decoration: underline; text-underline-offset: 0.25em; }
+
+#loom { width: min(30rem, 100% - 2rem); padding: 2rem; border: 0; border-radius: 1.75rem; color: #1d0f38; box-shadow: 0 40px 90px -20px rgba(12, 2, 32, 0.7); }
+#loom::backdrop { background: rgba(29, 8, 60, 0.6); }
+#loom h2 { padding-right: 2rem; font-size: 1.7rem; line-height: 1.12; font-weight: 650; font-stretch: 110%; }
+#loom label { display: block; margin-top: 1rem; font-weight: 600; }
+#loom input { display: block; width: 100%; height: 3.1rem; margin-top: 0.3rem; padding: 0 1.1rem; border-radius: 99px; box-shadow: inset 0 0 0 1.5px #8d80a6; font-weight: 400; }
+#loom .vm-btn { width: 100%; margin: 1.4rem 0 0.9rem; background: #5b2f98; color: #fff; }
+#loom .vm-btn:disabled { opacity: 0.6; }
+#loom small { display: block; font-size: 1rem; color: #55486f; }
+#loom .bad { margin-bottom: 0.8rem; color: #a3123a; }
+#loom .shut { position: absolute; top: 0.9rem; right: 0.9rem; width: 2.75rem; height: 2.75rem; border-radius: 99px; font-size: 1.7rem; line-height: 1; }
+
+@media (max-width: 900px) {
+  .vm-stage-speed { --h: 25rem; }
+  .vm-stage-night, .vm-stage-desk { --h: 21rem; }
+  .vm-stage-tryit { --h: 35rem; }
+  .vm-stage-days { --h: 14rem; }
+  .vm-in:has(.vm-switch) > .vm-text > h2 { order: 0; }
+  .vm-in:has(.vm-switch) > .vm-text > h2 + h3 { margin-top: 0; }
+  .cl-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cl-steps, .cl-faq { grid-template-columns: minmax(0, 1fr); }
+  .vm-wide > .vm-stage-demos { --h: min(25rem, 106vw); }
+  .vm-hero .vm-stage-smile { height: min(31svh, 21rem); }
+}
+@media (max-width: 639px) {
+  .cl-top { padding-left: 0.8rem; }
+  .cl-top .vm-btn { padding-inline: 1rem; font-size: 1rem; }
+  .cl-four, .cl-two { grid-template-columns: minmax(0, 1fr); }
+  .cl-foot { padding-inline: 1rem; }
+  .vm-hero .vm-text > .cl-for { margin: 0 0 0.6rem; }
+  .vm-hero .vm-tabs-mid { margin-top: 0.4rem; }
+  .cl-try .vm-tabs { gap: 0.35rem; }
+  .cl-try .vm-tabs button { padding-inline: 0.95rem; }
+  #loom { padding: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { animation: none !important; }
+}

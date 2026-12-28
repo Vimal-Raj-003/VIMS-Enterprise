@@ -32,6 +32,12 @@ export default defineConfig(({ mode }) => {
         'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
         'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
       },
+      build: {
+        rollupOptions: {
+          // The page for clinics and its two examples are pages of their own, readable without JavaScript
+          input: ['index.html', 'clinics/index.html', 'clinics/dental/index.html', 'clinics/med-spa/index.html'].map((f) => path.resolve(__dirname, f)),
+        },
+      },
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),

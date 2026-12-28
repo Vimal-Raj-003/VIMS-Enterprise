@@ -24,7 +24,9 @@ export const STRIDE = 20;
 export type StageName =
   | 'v' | 'voice' | 'web' | 'flow' | 'modules' | 'can' | 'close'
   // told on the service pages, see stories.ts
-  | 'orb' | 'handover' | 'phone' | 'gauge' | 'belt' | 'journey' | 'apps' | 'loop' | 'meet' | 'plans';
+  | 'orb' | 'handover' | 'phone' | 'gauge' | 'belt' | 'journey' | 'apps' | 'loop' | 'meet' | 'plans'
+  // the page for clinics, see clinic.ts
+  | 'smile' | 'speed' | 'night' | 'desk' | 'tryit' | 'demos' | 'days';
 export type SiteLayout = 0 | 1 | 2;
 
 export interface SceneState {
@@ -34,6 +36,10 @@ export interface SceneState {
   /** Changes the rhythm of the wave with the language */
   voiceSeed: number;
   layout: SiteLayout;
+  /** The clinic scene shows a dental clinic (0) or a med spa (1) */
+  clinic?: 0 | 1;
+  /** Colours of an example clinic instead of ours */
+  tone?: 1 | 2;
   /** false shows the problem; a scene that is not listed shows its answer */
   solved: Partial<Record<StageName, boolean>>;
   /** Called when scrolling has brought a scene to its answer */

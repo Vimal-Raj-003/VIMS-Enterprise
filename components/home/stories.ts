@@ -1,8 +1,9 @@
 /** Scenes for the service pages, made of the same capsules as the home page. */
 import type { RGB, SceneState, StageName } from './kit';
+import type { ClinicName } from './clinic';
 import {
   BLUE, BLUE_DEEP, COUNT, LAMP, LILAC, MIST, PLUM, PLUM_DEEP, PROPS, SILVER, STEEL, TOTAL,
-  hide, hideGroove, nobody, nothing, person, put, rod,
+  hideGroove, nobody, nothing, person, put, rod,
 } from './kit';
 
 type Scene = (o: Float32Array, w: number, h: number, t: number, st: SceneState, solved: boolean) => void;
@@ -10,7 +11,7 @@ type Scene = (o: Float32Array, w: number, h: number, t: number, st: SceneState, 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 
 /** Jill-Jill: a ball of capsules that breathes and speaks */
-const ball = (
+export const ball = (
   o: Float32Array, fromRow: number, n: number, x: number, y: number, R: number, t: number, colour: (i: number) => RGB, loud = 1
 ) => {
   for (let i = 0; i < n; i++) {
@@ -61,7 +62,7 @@ const handover: Scene = (o, w, h, t, st) => {
 /** Middle of the phone as a share of the stage width; shared with the panel */
 export const PHONE = { x: -0.14 };
 type Box = [number, number, number, number, RGB];
-const SMALL: Box[] = [
+export const SMALL: Box[] = [
   [0.08, 0.05, 0.1, 0.05, PLUM], [0.8, 0.055, 0.12, 0.014, PLUM_DEEP], [0.8, 0.08, 0.12, 0.014, PLUM_DEEP],
   [0.08, 0.14, 0.76, 0.045, PLUM_DEEP], [0.08, 0.2, 0.56, 0.045, PLUM_DEEP],
   [0.08, 0.268, 0.8, 0.014, MIST], [0.08, 0.292, 0.7, 0.014, MIST],
@@ -294,6 +295,6 @@ const plans: Scene = (o, w, h, t) => {
   hideGroove(o);
 };
 
-export const stories: Record<Exclude<StageName, 'v' | 'voice' | 'web' | 'flow' | 'modules' | 'can' | 'close'>, Scene> = {
+export const stories: Record<Exclude<StageName, ClinicName | 'v' | 'voice' | 'web' | 'flow' | 'modules' | 'can' | 'close'>, Scene> = {
   orb, handover, phone, gauge, belt, journey, apps, loop, meet, plans,
 };

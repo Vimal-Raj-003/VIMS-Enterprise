@@ -62,6 +62,15 @@ const WhatsAppIcon: React.FC<{ size?: number; className?: string }> = ({ size = 
   </svg>
 );
 
+/** A card turns towards the pointer, and back when the pointer leaves */
+const lean = (e: React.PointerEvent<HTMLElement>) => {
+  if (e.pointerType !== 'mouse') return;
+  const r = e.currentTarget.getBoundingClientRect();
+  const on = e.type === 'pointermove';
+  e.currentTarget.style.setProperty('--ry', `${on ? ((e.clientX - r.left) / r.width - 0.5) * 9 : 0}deg`);
+  e.currentTarget.style.setProperty('--rx', `${on ? (0.5 - (e.clientY - r.top) / r.height) * 7 : 0}deg`);
+};
+
 const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLeader }) => {
   const root = useRef<HTMLDivElement>(null);
   const { theme } = useTheme();
@@ -226,7 +235,7 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
       </section>
 
       <section className="vm-sec vm-mist" id="clinics">
-        <div className="vm-in vm-clinics">
+        <div className="vm-in">
           <div className="vm-text">
             <h2>For US dental clinics and med spas</h2>
             <p className="vm-lead">
@@ -238,21 +247,16 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
                 See the clinics page
               </a>
             </div>
-          </div>
-          <div className="vm-phones">
-            {[
-              { href: `${CLINICS_URL}/dental`, src: '/clinics/shots/dental-phone.webp', name: 'Dental demo' },
-              { href: `${CLINICS_URL}/med-spa`, src: '/clinics/shots/med-spa-phone.webp', name: 'Med spa demo' },
-            ].map((d) => (
-              <a key={d.href} href={d.href}>
-                <img src={d.src} alt="" width={480} height={960} loading="lazy" />
-                <span>
-                  {d.name}
+            <div className="vm-links">
+              {([['dental', 'Dental demo'], ['med-spa', 'Med spa demo']] as const).map(([path, text]) => (
+                <a key={path} className="vm-link" href={`${CLINICS_URL}/${path}`}>
+                  {text}
                   <ArrowRight size={18} aria-hidden="true" />
-                </span>
-              </a>
-            ))}
+                </a>
+              ))}
+            </div>
           </div>
+          <Scene name="demos" />
         </div>
       </section>
 
@@ -355,15 +359,20 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
               <button
                 key={m.id}
                 type="button"
+                onPointerMove={lean}
+                onPointerLeave={lean}
                 onClick={() => (onViewLeader ? onViewLeader(m.id) : onNavigate(Page.About))}
               >
-                <Portrait name={m.name} src={m.imageUrl} loading="lazy" />
-                <span>
-                  <strong>{m.name}</strong>
-                  {m.badge}
-                  <small>{m.shortBio}</small>
+                <span className="vm-face">
+                  <Portrait name={m.name} src={m.imageUrl} loading="lazy" />
                 </span>
-                <ArrowRight size={20} aria-hidden="true" />
+                <strong>{m.name}</strong>
+                <em>{m.badge}</em>
+                <small>{m.shortBio}</small>
+                <span className="vm-more">
+                  View profile
+                  <ArrowRight size={18} aria-hidden="true" />
+                </span>
               </button>
             ))}
           </div>

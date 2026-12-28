@@ -1,4 +1,6 @@
+// @ts-nocheck plain page script, kept as it was written
 /* Both concept demos. Nothing a visitor taps or types here is sent anywhere. */
+import { draw } from './draw';
 (() => {
   const $ = (q) => document.querySelector(q);
   const make = (tag, text, cls = '') => Object.assign(document.createElement(tag), { textContent: text, className: cls });
@@ -55,8 +57,10 @@
   };
   document.querySelectorAll('[data-pick]').forEach((b) => { b.onclick = () => start(b.dataset.pick); });
 
-  /* Chat with written answers */
   const spa = document.body.classList.contains('spa');
+  draw($('.hero canvas'), $('.hero'), { dark: false, turn: 0, voiceSeed: 0, layout: 0, clinic: spa ? 1 : 0, tone: spa ? 2 : 1, solved: {} });
+
+  /* Chat with written answers */
   const CLINIC = spa
     ? [
         ['Botox', /botox|wrinkle|filler|inject/i, 'It starts with a consultation with a licensed provider, who tells you what suits you.'],
