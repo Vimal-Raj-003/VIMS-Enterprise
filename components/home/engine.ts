@@ -2,7 +2,10 @@ import {
   CAST, COUNT, CREW, GROOVE, PROPS, SPAN, STRIDE, TOTAL,
   SceneState, SiteLayout, StageName, write,
 } from './formations';
-import { SKELETON, crewPainter, loadPeople, pose } from './people';
+import { THINGS } from './kit';
+import { SKELETON, pose } from './people';
+import { crewPainter } from './crew';
+import { thingPainter } from './things';
 import { CAST_V, SHADOW_F, SHADOW_SIZE } from './light';
 
 /** Same distance as the CSS perspective of the labels, so both tilt together */
@@ -154,6 +157,7 @@ void main(){
   o=vec4(vec3(.055,.015,.13)*dark+vec3(glow),min(1.,dark+glow));
 }`;
 
+const CAR = THINGS.indexOf('car');
 const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
 /** A weight on a spring that never overshoots: movement starts and ends softly, however the wheel steps */
 interface Spring { at: number; speed: number }
@@ -296,10 +300,10 @@ export const startEngine = (
   const rows = new Float32Array(TOTAL * STRIDE);
   const outline = new Float32Array(CREW * SPAN * STRIDE);
   const bones = Array.from({ length: CREW }, () => new Float32Array(SKELETON));
-  let paintCrew: ReturnType<typeof crewPainter> | null = null;
-  /** People appear once their models have arrived */
-  let grown = 0;
-  let crewState: 'loading' | 'models' | 'simple' = 'loading';
+  let crew: ReturnType<typeof crewPainter> | null = null;
+  let things: ReturnType<typeof thingPainter> | null = null;
+  /** Simple figures take over where the models cannot be loaded or drawn */
+  let crewState: 'models' | 'simple' = 'models';
   const crewRows = CREW * SPAN;
   let wipe: () => void = () => {};
   let draw: (lx: number, ly: number, room: Room) => void = () => {};
@@ -402,7 +406,7 @@ export const startEngine = (
       const half = Math.max(room.w, room.h) * 0.72 + 60;
       const slope: [number, number] = [lx * 0.95, ly * 1.75];
       const under = (casting: boolean) => {
-        for (const q of [...lit, ...(paintCrew?.lit ?? [])]) {
+        for (const q of [...lit, crew!.lit, things!.lit]) {
           gl.useProgram(q.p);
           gl.uniform4f(q.lamp, room.x, room.y, 1 / half, casting ? 1 : 0);
           gl.uniform2f(q.slope, slope[0], slope[1]);
@@ -417,7 +421,7 @@ export const startEngine = (
         gl.bindBuffer(gl.ARRAY_BUFFER, inst);
         for (let k = 0; k < 5; k++) gl.vertexAttribPointer(k + 2, 4, gl.FLOAT, false, STRIDE * 4, row * STRIDE * 4 + k * 16);
       };
-      const things = () => {
+      const capsules = () => {
         gl.useProgram(body);
         gl.uniform2f(u.view, vw, ch);
         gl.uniform2f(u.light, lx, ly);
@@ -425,7 +429,11 @@ export const startEngine = (
         gl.drawElementsInstanced(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0, TOTAL - solid);
         from(0);
       };
-      const people = () => paintCrew?.paint(rows, bones, 1, vw, ch, lx, ly);
+      const people = (casting: boolean) => {
+        if (crewState === 'models') crew!.paint(rows, vw, ch, room.x, room.y, lx, ly, casting);
+        // Last, because of its glass
+        things!.paint(rows, crewState === 'models' ? crew!.figures.map((f) => f.held) : [], vw, ch, room.x, room.y, lx, ly, casting);
+      };
 
       gl.enable(gl.DEPTH_TEST);
       gl.depthFunc(gl.LESS);
@@ -434,8 +442,8 @@ export const startEngine = (
         gl.bindFramebuffer(gl.FRAMEBUFFER, lampFrame);
         gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
         gl.clear(gl.DEPTH_BUFFER_BIT);
-        things();
-        people();
+        capsules();
+        people(true);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, canvas.width, canvas.height);
       }
@@ -467,14 +475,11 @@ export const startEngine = (
 
       gl.enable(gl.DEPTH_TEST);
       gl.clear(gl.DEPTH_BUFFER_BIT);
-      things();
-      people();
+      capsules();
+      people(false);
     };
-    loadPeople().then((m) => {
-      if (!alive) return;
-      if (m) paintCrew = crewPainter(gl, program, m);
-      crewState = m ? 'models' : 'simple';
-    });
+    crew = crewPainter(gl, program, window.innerWidth < 768, () => { crewState = 'simple'; });
+    things = thingPainter(gl, program);
   } else if (flat) {
     crewState = 'simple';
     // No WebGL: the same arrangements as flat shapes
@@ -534,6 +539,7 @@ export const startEngine = (
     live?: number;
   }
   const progress: Partial<Record<StageName, Progress>> = {};
+  const fetched = new Set<StageName>();
   const room: Room = { x: 0, y: 0, w: 1, h: 1, floor: NaN, back: -900, split: false, tilt: [0, 0, 0], feet: new Float32Array(9), dark: false, lit: 1 };
 
   /** People change as a whole: joints stay joined, and nobody turns into somebody else halfway */
@@ -560,6 +566,13 @@ export const startEngine = (
       const holds = m < 0.5 ? p : q;
       o[g + STRIDE + 1] = holds[g + STRIDE + 1];
       o[g + STRIDE + 2] = holds[g + STRIDE + 2];
+      // One recorded movement runs over into the next
+      const h = g + STRIDE;
+      if (p[h + 4] !== q[h + 4]) {
+        o[h + 4] = q[h + 4];
+        o[h + 5] = p[h + 4];
+        o[h + 6] = m;
+      }
       o[k + 2] += hump * arc * 0.8;
       // Hands travel around the shoulder, not through it
       for (const h of [6, 9]) {
@@ -657,6 +670,14 @@ export const startEngine = (
       for (let i = 0; i < TOTAL; i++) {
         if (i >= CAST && i < PROPS) continue;
         const k = i * STRIDE;
+        if (a[k + 15] === CAR) {
+          // A car drives in, straight ahead, and its wheels turn as far as it goes
+          b[k] -= s.w * 0.6 * Math.cos(a[k + 6]);
+          b[k + 2] += s.w * 0.6 * Math.sin(a[k + 6]);
+          b[k + 7] = (-s.w * 0.6) / (a[k + 3] * 0.0881);
+          b[k + 11] = 0;
+          continue;
+        }
         b[k] -= s.w * 0.24;
         b[k + 2] -= 300;
         b[k + 10] = 0;
@@ -673,12 +694,15 @@ export const startEngine = (
           continue;
         }
         const m = clamp01((g.came - n * 0.09) / (1 - n * 0.09));
+        const h_ = g_ + STRIDE;
         const left = Math.pow(1 - m, 1.7) * s.w * 0.36;
         const step = clamp01(left / (a[k + 3] * 0.12));
         const phase = left / (a[k + 3] * 0.105);
         o[k] -= left;
-        o[k + 1] -= Math.abs(Math.cos(phase)) * a[k + 3] * 0.01 * step;
-        o[k + 4] += (1.05 - a[k + 4]) * step;
+        o[h_ + 8] = 9 - left / a[k + 3];
+        o[h_ + 9] = step;
+        if (crewState === 'simple') o[k + 1] -= Math.abs(Math.cos(phase)) * a[k + 3] * 0.01 * step;
+        o[k + 4] += (1.35 - a[k + 4]) * step;
         o[k + 14] *= 1 - step;
         o[k + 11] = clamp01(m * 3.2);
         for (const side of [0, 1]) {
@@ -698,7 +722,7 @@ export const startEngine = (
       room.feet[n * 3 + 2] = stands ? o[k + 3] * Math.min(1, o[k + 11]) : 0;
       if (stands && s.name !== 'flow') room.floor = Number.isNaN(room.floor) ? o[k + 1] : Math.max(room.floor, o[k + 1]);
     }
-    room.lit = clamp01(g.came * 1.6 - 0.2) * (crewState === 'models' ? 1 : 0.6);
+    room.lit = clamp01(g.came * 1.6 - 0.2);
     room.back = s.name === 'web' || s.name === 'phone' ? 14 : -900;
     room.split = s.name === 'modules' || s.name === 'can';
     room.x = s.x;
@@ -757,8 +781,6 @@ export const startEngine = (
       shown = state.layout;
       layoutAt = now;
     }
-    if (crewState !== 'loading') grown = reduced ? 1 : Math.min(1, grown + dt / 0.7);
-    const size = 1 - Math.pow(1 - grown, 3);
 
     let drawn = 0;
     const darkGround = (s: Stage) => state.dark || s.sec.matches('.vm-night, .vm-on-plum');
@@ -802,6 +824,15 @@ export const startEngine = (
       if (g.in_ !== g.came) s.sec.style.setProperty('--in', (g.in_ = g.came).toFixed(3));
       if (g.live !== g.solved) s.sec.style.setProperty('--live', (g.live = g.solved).toFixed(3));
       if (open && !reduced && g.solved >= 1) state.onSolved?.(s.name);
+      // People and things are fetched before their scene comes into the window
+      if (crew && !fetched.has(s.name) && s.y - s.h < top + vh * 2.2 && s.y + s.h > top - vh) {
+        fetched.add(s.name);
+        for (const ok of [true, false]) {
+          write(s.name, l1, s.w, s.h, t, state, turn, shown, ok);
+          for (let n = 0; n < CREW; n++) if (l1[(CAST + n * SPAN) * STRIDE + 3] > 0) crew.want(crew.whoIs(l1, n));
+          things!.wantAll(l1);
+        }
+      }
       if (!seen) return;
 
       if (!drawn++) {
@@ -829,10 +860,8 @@ export const startEngine = (
           rows[k + 1] += g.pull[n * 2 + 1];
         }
       }
-      for (let n = 0; n < CREW; n++) {
-        rows[(CAST + n * SPAN) * STRIDE + 11] *= size; // fades in once the models have arrived
-        pose(rows, n, bones[n], outline, 1);
-      }
+      if (crewState === 'models') crew!.move(rows, outline);
+      else for (let n = 0; n < CREW; n++) pose(rows, n, bones[n], outline, 1);
       room.dark = darkGround(s);
       draw(0.5 + px * 0.4, -0.66 + py * 0.22, room);
     });
@@ -867,6 +896,8 @@ export const startEngine = (
   return {
     destroy: () => {
       alive = false;
+      crew?.stop();
+      things?.stop();
       cancelAnimationFrame(frame);
       watch.disconnect();
       window.removeEventListener('resize', measure);

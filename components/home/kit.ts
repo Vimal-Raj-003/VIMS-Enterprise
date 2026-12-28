@@ -2,7 +2,7 @@
  * Forty capsules, one set for the whole home page. Every section has its own
  * arrangement of the same forty: the V of the logo, a voice wave, a web page,
  * a lead flow, the MediCore modules (21 + 19 = 40) and a CAN bus signal.
- * The people around them are modelled, see people.ts; things are made of capsules.
+ * The people around them are real figures, see crew.ts; cars, phones and beds are in things.ts.
  *
  * Each service has two arrangements: the problem (solved = false) and the
  * answer (solved = true). A row is in pixels from the centre of its stage,
@@ -56,7 +56,6 @@ export const PLUM = hex('#6A35A6');
 export const PLUM_DEEP = hex('#3A1C6B');
 export const LILAC = hex('#B592DE');
 export const MIST = hex('#D9CFEA');
-export const HAIR = hex('#23122F');
 export const LAMP = hex('#FFD27A');
 
 export const NO_CUT = 1e4;
@@ -127,45 +126,31 @@ export const rod = (o: Float32Array, i: number, p: P3, q: P3, r: number, c: RGB,
 };
 
 interface Look {
-  /** Models in people.bin: hair 0 short, 1 curls, 2 long, 3 plait, 4 bun, 5 older, 6 afro, 7 bob, 8 head scarf, 9 puff, 10 crop */
-  hair: number;
-  /** 0 shirt, 1 hoodie, 2 tunic, 3 doctor's coat, 4 jacket, 5 jumper */
-  body: number;
-  sleeves: boolean;
-  /** Small things from people.bin */
-  wears: string[];
-  /** 0 none, 1 full */
-  beard: number;
-  lashes: number;
-  freckles: number;
-  /** Width of the head, length of the head, width of the body */
-  shape: RGB;
+  /** Files in public/models/people */
+  name: string;
+  woman: boolean;
+  skirt?: boolean;
+  /** Skin, only for browsers that cannot draw the real figure */
   skin: RGB;
-  hairColour: RGB;
-  eyes: RGB;
-  /** Trim, badge ribbon or stethoscope */
-  accent: RGB;
-  scarf: RGB;
 }
-const BROWN = hex('#4A2817');
-const man = { beard: 0, lashes: 0, freckles: 0, sleeves: true, wears: [] as string[], shape: [1.02, 1.02, 1.04] as RGB, hairColour: hex('#241820'), eyes: BROWN, accent: BLUE, scarf: PLUM };
-const woman = { ...man, lashes: 1, shape: [0.965, 1, 0.93] as RGB, hairColour: hex('#231519'), wears: ['rings'] };
 /** The cast: people from all over the world who play every part on the site */
 export const PEOPLE: Look[] = [
-  { ...man, hair: 0, body: 0, sleeves: false, wears: ['watch'], beard: 0.6, skin: hex('#D3A17B'), hairColour: hex('#3A2318'), eyes: hex('#6A4A22') },
-  { ...man, hair: 1, body: 1, wears: ['glasses'], skin: hex('#7C4B32') },
-  { ...woman, hair: 2, body: 4, freckles: 1, skin: hex('#F0C7AC'), hairColour: hex('#8C3F20'), eyes: hex('#4F7A4A') },
-  { ...woman, hair: 3, body: 3, wears: ['rings', 'steth'], skin: hex('#B97C58'), accent: PLUM_DEEP },
-  { ...man, hair: 5, body: 5, wears: ['glasses'], shape: [1.04, 1, 1.09], skin: hex('#EDC4A8'), hairColour: hex('#C9C5CC'), eyes: hex('#4A7FA8') },
-  { ...woman, hair: 6, body: 5, shape: [0.98, 1, 0.95], skin: hex('#6C402B') },
-  { ...man, hair: 10, body: 3, wears: ['steth'], shape: [1, 1, 1], skin: hex('#EAC19C'), hairColour: hex('#1B1620'), accent: PLUM_DEEP },
-  { ...woman, hair: 8, body: 2, wears: [], skin: hex('#DDAE86'), scarf: PLUM, accent: SILVER },
-  { ...woman, hair: 7, body: 4, skin: hex('#F1CAA8'), hairColour: hex('#1C141C'), eyes: hex('#3A2114') },
-  { ...man, hair: 0, body: 0, wears: ['watch'], shape: [0.99, 1.03, 1], skin: hex('#F3CFB6'), hairColour: hex('#C9964A'), eyes: hex('#3F7FB0') },
-  { ...woman, hair: 9, body: 2, wears: ['rings', 'badge'], shape: [0.99, 1, 0.98], skin: hex('#8A5638'), accent: BLUE_DEEP },
+  { name: 'ben', woman: false, skin: hex('#D3A17B') },
+  { name: 'dayo', woman: false, skin: hex('#7C4B32') },
+  { name: 'clara', woman: true, skirt: true, skin: hex('#F0C7AC') },
+  { name: 'elena', woman: true, skin: hex('#B97C58') },
+  { name: 'henry', woman: false, skin: hex('#EDC4A8') },
+  { name: 'nia', woman: true, skin: hex('#6C402B') },
+  { name: 'arjun', woman: false, skin: hex('#EAC19C') },
+  { name: 'amira', woman: true, skin: hex('#DDAE86') },
+  { name: 'mei', woman: true, skirt: true, skin: hex('#F1CAA8') },
+  { name: 'lucas', woman: false, skin: hex('#F3CFB6') },
+  { name: 'zara', woman: true, skin: hex('#8A5638') },
 ];
 
-export type Pose = 'stand' | 'phone' | 'worry' | 'point' | 'raise' | 'tablet' | 'talk' | 'lie';
+/** What people can do; the recordings that belong to them are chosen in crew.ts */
+export const ACTS = ['stand', 'phone', 'worry', 'point', 'raise', 'tablet', 'talk', 'lie', 'listen', 'cheer'] as const;
+export type Pose = (typeof ACTS)[number];
 export interface Who {
   /** Which of the PEOPLE */
   who: number;
@@ -182,7 +167,7 @@ export interface Who {
   legs?: RGB;
   /** -1 upset to 1 happy; follows the pose if left out */
   mood?: number;
-  /** Steps: the legs swing with this phase */
+  /** How far somebody has walked, in pixels */
   walk?: number;
 }
 
@@ -193,7 +178,7 @@ export const person = (o: Float32Array, slot: number, t: number, w: Who) => {
   const look = w.look ?? 0;
   const act = w.pose ?? 'stand';
   const side = look < 0 ? -1 : 1;
-  const yaw = act === 'lie' ? 0 : look * 0.46;
+  const yaw = act === 'lie' ? 0 : look * 0.6;
   const beat = t + slot * 2.3;
   const legs = w.legs ?? PLUM_DEEP;
   o.fill(0, k, k + SPAN * STRIDE);
@@ -254,7 +239,7 @@ export const person = (o: Float32Array, slot: number, t: number, w: Who) => {
   } else if (act === 'point') {
     reach(aim(0.345, 0.715 + nod * 0.006, 0.1));
     mood = 0.8;
-  } else if (act === 'raise') {
+  } else if (act === 'raise' || act === 'cheer') {
     reach([0.225 + Math.sin(beat * 5.2) * 0.022, 0.95, 0.05]);
     mood = 1;
     mouth = 0.18;
@@ -271,7 +256,7 @@ export const person = (o: Float32Array, slot: number, t: number, w: Who) => {
     mood = 0.7;
   }
   if (w.walk !== undefined) {
-    const p = w.walk;
+    const p = (w.walk / w.s) * 6;
     for (const s of [0, 1]) {
       const q = p + s * Math.PI;
       o[g + 15 + s * 2] = Math.sin(q) * 0.42;
@@ -291,10 +276,34 @@ export const person = (o: Float32Array, slot: number, t: number, w: Who) => {
   // Eyes rest on something for a while, then move on
   o[k + 6] = look * 0.35 + Math.round(Math.sin(beat * 0.6) * 1.2) * 0.45;
   o[k + 7] = act === 'tablet' ? -0.8 : 0;
-  o[g + STRIDE] = w.who;
-  o[g + STRIDE + 1] = prop;
-  o[g + STRIDE + 2] = side;
-  o[g + STRIDE + 3] = act === 'lie' ? 1 : 0;
+  const h = g + STRIDE;
+  o[g + 19] = Math.max(0, Math.sin(beat * 6.3 + 1));
+  o[h] = w.who;
+  o[h + 1] = prop;
+  o[h + 2] = side;
+  o[h + 3] = act === 'lie' ? 1 : 0;
+  // The act, the one before it, how far one has become the other, the moment in the recording
+  o[h + 4] = o[h + 5] = ACTS.indexOf(act) * 2 + (side < 0 ? 1 : 0);
+  o[h + 6] = 1;
+  o[h + 7] = beat;
+  o[h + 8] = (w.walk ?? 0) / Math.max(1, w.s);
+  o[h + 9] = w.walk === undefined ? 0 : 1;
+};
+
+/** Real things, drawn by things.ts; the number says which one a row of the props shows */
+export const THINGS = ['', 'phone', 'tablet', 'car', 'wheel', 'bed', 'blanket', 'tooth', 'serum', 'drop', 'desk', 'telephone', 'clock'] as const;
+export type Thing = Exclude<(typeof THINGS)[number], ''>;
+interface Turned { z?: number; yaw?: number; roll?: number; pitch?: number; grey?: number; alpha?: number; shadow?: number }
+/** A thing that stands on (x, y), `size` pixels tall or long */
+export const thing = (o: Float32Array, i: number, kind: Thing, x: number, y: number, size: number, c: RGB, m: Turned = {}) => {
+  put(o, i, x, y, size, 0, c, m.yaw ?? 0, { z: m.z, tilt: m.roll, alpha: m.alpha, grey: m.grey, matte: m.pitch, shadow: m.shadow ?? 0, thick: 0, metal: THINGS.indexOf(kind) });
+};
+
+/** Somebody in a bed that stands on (x, y), head to the left; takes rows `i` and `i + 1` of the props */
+export const inBed = (o: Float32Array, slot: number, i: number, t: number, who: number, x: number, y: number, long: number, z: number, m: { mood?: number; grey?: number }) => {
+  thing(o, i, 'bed', x, y, long, BLUE, { z });
+  thing(o, i + 1, 'blanket', x, y, long, LILAC, { z, grey: m.grey });
+  person(o, slot, t, { who, x: x + long * 0.42, y: y - long * 0.352, z, s: long * 0.83, pose: 'lie', top: BLUE, mood: m.mood });
 };
 
 export const nobody = (o: Float32Array, fromSlot: number) => hide(o, CAST + fromSlot * SPAN, PROPS);

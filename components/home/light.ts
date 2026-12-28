@@ -29,3 +29,16 @@ float sunlight(float soft){
   for(int i=0;i<8;i++){ float a=float(i)*2.39996, q=sqrt((float(i)+.5)/8.)*2.*r; sum+=texture(lampPicture,vec3(p.xy+vec2(cos(a),sin(a))*q,p.z)); }
   return sum/8.;
 }`;
+
+/** The room as a shiny surface sees it, x to the right, y up, z to the visitor: soft lamps above and at the side, a floor below */
+export const ROOM_F = `
+vec3 roomLight(vec3 R, float rough){
+  float w=.03+rough*.55;
+  vec3 c=mix(vec3(.05,.035,.09),vec3(.30,.33,.46),smoothstep(-w,.10+w,R.y));
+  c=mix(c,vec3(.62,.66,.80),smoothstep(.05,1.,R.y)*.55);
+  // A long lamp over the scene and a tall one on each side
+  float bar=smoothstep(.62-w,.62+w,R.y)*smoothstep(.30+w,.30-w,abs(R.z-.12))*smoothstep(.95,.70,abs(R.x));
+  float left=smoothstep(-.62+w,-.62-w,R.x)*smoothstep(.06-w,.06+w,R.y)*smoothstep(.60+w,.60-w,R.y);
+  float right=smoothstep(.78-w,.78+w,R.x)*smoothstep(.02-w,.02+w,R.y)*smoothstep(.42+w,.42-w,R.y);
+  return c+vec3(2.7,2.65,2.6)*bar*(1.-rough*.55)+vec3(1.25,1.2,1.5)*left*(1.-rough*.5)+vec3(.8,.95,1.35)*right*(1.-rough*.5);
+}`;

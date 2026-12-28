@@ -162,6 +162,8 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="text-[11px]">GSTIN: {COMPANY_CONTACT.gstin}</span>
             <span className="hidden sm:inline text-slate-300 dark:text-slate-700">&bull;</span>
             <span className="text-[11px]">Udyam: {COMPANY_CONTACT.udyam}</span>
+            <span className="hidden sm:inline text-slate-300 dark:text-slate-700">&bull;</span>
+            <a href="/models/LICENSES.txt" className="text-[11px] hover:text-[#5B2F98] dark:hover:text-white transition-colors">3D model credits</a>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <a
