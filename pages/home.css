@@ -324,6 +324,10 @@
 /* ---- openings and stories on the other pages ---- */
 .vm-open { padding-top: 4.5rem; }
 .vm-open.vm-on-plum { padding-top: 8rem; }
+/* The colour of the opening runs on behind the floating bar */
+.vm:has(> .vm-open:not(.vm-on-plum)) { margin-top: -5rem; }
+.vm-open:not(.vm-on-plum) { padding-top: 9.5rem; }
+.vm .vm-open:has([data-stage='plans']) { padding-top: 8.5rem; }
 .vm-open h1 { font-size: clamp(2.2rem, 4vw, 3.8rem); }
 .vm-mist .vm-btn-main,
 .vm-paper .vm-btn-main,
@@ -391,6 +395,7 @@
   .vm-in:has(.vm-stage-plans) { gap: 1.5rem; }
   .vm-open { padding-top: 2.5rem; }
   .vm-open.vm-on-plum { padding-top: 6.5rem; }
+  .vm-open:not(.vm-on-plum) { padding-top: 7.5rem; }
   .vm-text > .vm-lead { font-size: 1.125rem; }
   .vm-quotes { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
   .vm-logos { justify-content: flex-start; }
