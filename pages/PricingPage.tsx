@@ -65,7 +65,7 @@ interface CurrencyConfig {
   flag: string;
   symbol: string;
   inrPerUnit: number;
-  markup: number; // 1.0 for INR, 1.20 (+20%) for foreign clients
+  markup: number; // 1.0 for INR, 3.0 (3x) for international clients
   taxNote: string;
   isInternational: boolean;
 }
@@ -89,7 +89,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'US',
     symbol: '$',
     inrPerUnit: 84,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -100,7 +100,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'AE',
     symbol: 'AED ',
     inrPerUnit: 22.87,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -111,7 +111,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'AU',
     symbol: 'A$',
     inrPerUnit: 55,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -122,7 +122,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'GB',
     symbol: '£',
     inrPerUnit: 106,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -133,7 +133,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'EU',
     symbol: '€',
     inrPerUnit: 91,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -144,7 +144,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'SG',
     symbol: 'S$',
     inrPerUnit: 63,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -155,7 +155,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'CA',
     symbol: 'C$',
     inrPerUnit: 61,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -166,7 +166,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'SA',
     symbol: 'SAR ',
     inrPerUnit: 22.4,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -177,7 +177,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'QA',
     symbol: 'QAR ',
     inrPerUnit: 23.07,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -188,7 +188,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'KW',
     symbol: 'KWD ',
     inrPerUnit: 274,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -199,7 +199,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'OM',
     symbol: 'OMR ',
     inrPerUnit: 218,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -210,7 +210,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'BH',
     symbol: 'BHD ',
     inrPerUnit: 223,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -221,7 +221,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'MY',
     symbol: 'RM ',
     inrPerUnit: 19,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -232,7 +232,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'NZ',
     symbol: 'NZ$',
     inrPerUnit: 50,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -243,7 +243,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'CH',
     symbol: 'CHF ',
     inrPerUnit: 96,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -254,7 +254,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'JP',
     symbol: '¥',
     inrPerUnit: 0.56,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -265,7 +265,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'HK',
     symbol: 'HK$',
     inrPerUnit: 10.8,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -276,7 +276,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'ZA',
     symbol: 'R',
     inrPerUnit: 4.6,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -287,7 +287,7 @@ const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
     flag: 'LK',
     symbol: 'LKR ',
     inrPerUnit: 0.28,
-    markup: 1.2,
+    markup: 3.0,
     taxNote: '+ Taxes',
     isInternational: true,
   },
@@ -319,6 +319,7 @@ const PRICING_PLANS: PricingPlan[] = [
     description:
       'Clean, responsive business website ideal for startups, portfolios, clinics, and local brands.',
     baseInr: 6999,
+    originalBaseInr: 9999,
     priceSuffix: '+ GST',
     supportBadge: '1 Month Support',
     timeline: '3–4 Days',
@@ -376,7 +377,8 @@ const PRICING_PLANS: PricingPlan[] = [
     tagline: 'Power Operations',
     description:
       'Full-stack custom web software engineered for dashboards, bookings, CRMs, and team workflows.',
-    baseInr: 30000,
+    baseInr: 29999,
+    originalBaseInr: 49999,
     priceSuffix: '+ GST',
     supportBadge: 'Full-Stack Portal',
     timeline: '2–4 Weeks',
@@ -405,6 +407,7 @@ const PRICING_PLANS: PricingPlan[] = [
     description:
       'Complete brand ecosystem pairing a high-converting SAAS platform with dedicated Android & iOS mobile apps.',
     baseInr: 49999,
+    originalBaseInr: 79999,
     priceSuffix: '+ GST',
     supportBadge: 'SAAS + Mobile Bundle',
     timeline: '4–6 Weeks',
@@ -685,28 +688,10 @@ const detectCurrencyFromTimezone = (): CurrencyCode => {
   try {
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     if (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta') return 'INR';
-    if (tz === 'Asia/Dubai' || tz === 'Asia/Muscat') return tz === 'Asia/Dubai' ? 'AED' : 'OMR';
-    if (tz.startsWith('Australia/')) return 'AUD';
-    if (tz === 'Europe/London') return 'GBP';
-    if (tz === 'Asia/Singapore') return 'SGD';
-    if (tz === 'Asia/Riyadh') return 'SAR';
-    if (tz === 'Asia/Qatar') return 'QAR';
-    if (tz === 'Asia/Kuwait') return 'KWD';
-    if (tz === 'Asia/Bahrain') return 'BHD';
-    if (tz === 'Asia/Kuala_Lumpur') return 'MYR';
-    if (tz.startsWith('Pacific/Auckland')) return 'NZD';
-    if (tz === 'Europe/Zurich') return 'CHF';
-    if (tz === 'Asia/Tokyo') return 'JPY';
-    if (tz === 'Asia/Hong_Kong') return 'HKD';
-    if (tz === 'Africa/Johannesburg') return 'ZAR';
-    if (tz === 'Asia/Colombo') return 'LKR';
-    if (tz.startsWith('Europe/')) return 'EUR';
-    if (tz.startsWith('America/Toronto') || tz.startsWith('America/Vancouver')) return 'CAD';
-    if (tz.startsWith('America/')) return 'USD';
+    return 'USD';
   } catch {
-    // Fallback cleanly to INR
+    return 'INR';
   }
-  return 'INR';
 };
 
 const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
@@ -1118,7 +1103,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                         className="w-full py-3.5 px-5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all"
                       >
                         <Calendar size={15} />
-                        <span>Schedule Strategy Call</span>
+                        <span>Book Free 15-Min Audit</span>
                         <ArrowRight size={15} />
                       </button>
 
@@ -1265,7 +1250,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                           className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"
                         >
                           <Calendar size={14} />
-                          <span>Book Call First</span>
+                          <span>Free 15-Min Audit</span>
                         </button>
 
                         <a
@@ -1356,12 +1341,17 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                   const price = plan.isCustomQuote
                     ? { main: '', note: '' }
                     : formatCurrencyPrice(plan.baseInr, currency);
+                  const originalPrice =
+                    !plan.isCustomQuote && plan.originalBaseInr
+                      ? formatCurrencyPrice(plan.originalBaseInr, currency).main
+                      : undefined;
                   return (
                     <PricingCard
                       key={plan.id}
                       plan={plan}
                       priceMain={price.main}
                       priceNote={price.note}
+                      originalPriceMain={originalPrice}
                       onSelect={() => handleSelectPlan(plan)}
                     />
                   );

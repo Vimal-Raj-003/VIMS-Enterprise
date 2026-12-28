@@ -14,7 +14,7 @@ OFFICIAL VIMS ENTERPRISE GROUP KNOWLEDGE BASE:
 - Direct Contact & Booking:
   - Email: gauthamraj@vimsenterprise.com
   - Direct WhatsApp / Phone: +91 97896 92447
-  - 30-Minute Google Meet Discovery Call: https://cal.com/vims-003/vims-enterprise
+  - Free 15-Minute Audit: https://cal.com/vims-003/vims-enterprise
 
 FIVE SPECIALIZED B2B NICHES:
 1. Voice AI (/ai-voice-agents · Powered by Jill-Jill: https://www.jilljill.in/):
@@ -90,7 +90,7 @@ function buildGroundedReply(userText: string): string {
 
   if (/(price|pricing|cost|rate|fee|budget|charge|package|how much|rupee|inr|\$|₹)/i.test(q)) {
     sections.push(
-      'Every VIMS engagement is tailored to your workflows, clinical modules, or cohort goals—so we never publish generic pricing. Tap **Book a Call** below to schedule a 30-minute session with the **VIMS leadership team** (or WhatsApp **+91 97896 92447**) for a custom scope.'
+      'Every VIMS engagement is tailored to your workflows, clinical modules, or cohort goals—so we never publish generic pricing. Tap **Book a Call** below to book a free 15-minute audit with the **VIMS leadership team** (or WhatsApp **+91 97896 92447**) for a custom scope.'
     );
   }
 

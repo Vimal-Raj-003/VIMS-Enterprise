@@ -25,7 +25,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({ onOpenBooking }) => {
 
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400 pt-1">
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 size={14} className="text-[#1F6FAE] dark:text-sky-400" /> 30-Min Google Meet
+              <CheckCircle2 size={14} className="text-[#1F6FAE] dark:text-sky-400" /> Free 15-Min Audit
             </span>
             <span className="inline-flex items-center gap-1.5">
               <CheckCircle2 size={14} className="text-[#1F6FAE] dark:text-sky-400" /> Clear Scope Walkthrough
@@ -43,7 +43,7 @@ const CtaSection: React.FC<CtaSectionProps> = ({ onOpenBooking }) => {
             className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white font-semibold text-sm shadow-sm transition-all"
           >
             <Calendar size={17} />
-            <span>Book a Discovery Call</span>
+            <span>Book Free 15-Min Audit</span>
             <ArrowRight size={16} />
           </button>
 

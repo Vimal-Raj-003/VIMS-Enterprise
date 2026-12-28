@@ -185,7 +185,7 @@ const Scene: React.FC<SceneProps> = ({ name, solved = true, layout = 0 }) => {
     case 'meet':
       return stage(
         'Two people talk in front of a calendar with one slot picked',
-        <Words list={[['30 min', ((MEET.pick % 7) - 3) * MEET.col * 1.35, MEET.y + (Math.floor(MEET.pick / 7) - 1.5) * MEET.row]]} depth={72} className="vm-word-slot" />
+        <Words list={[['15 min', ((MEET.pick % 7) - 3) * MEET.col * 1.35, MEET.y + (Math.floor(MEET.pick / 7) - 1.5) * MEET.row]]} depth={72} className="vm-word-slot" />
       );
     case 'plans':
       return stage(

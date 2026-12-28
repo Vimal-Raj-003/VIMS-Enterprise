@@ -178,8 +178,8 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                         className="group flex items-center justify-between p-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-left text-white transition-all"
                       >
                         <div>
-                          <div className="text-xs font-display font-bold">Book a Discovery Call</div>
-                          <div className="text-[11px] text-violet-100 mt-0.5">30-Min Architecture Sync</div>
+                          <div className="text-xs font-display font-bold">Book Free 15-Min Audit</div>
+                          <div className="text-[11px] text-violet-100 mt-0.5">Free 15-Min Audit</div>
                         </div>
                         <ArrowUpRight size={16} className="shrink-0" />
                       </button>
@@ -267,7 +267,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
               }`}
             >
               <Calendar size={14} />
-              <span>Book a Call</span>
+              <span>Free 15-Min Audit</span>
             </button>
           </div>
 
@@ -385,7 +385,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                   className="w-full py-3 rounded-full bg-[#5B2F98] hover:bg-[#4A2480] text-white text-sm font-semibold flex items-center justify-center gap-2"
                 >
                   <Calendar size={16} />
-                  <span>Book a Call</span>
+                  <span>Free 15-Min Audit</span>
                 </button>
               </div>
             </div>

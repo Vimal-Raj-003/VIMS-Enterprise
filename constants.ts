@@ -394,7 +394,7 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
   [Page.Contact]: {
     title: 'Contact VIMS — Book a Strategy Call',
     description:
-      'Schedule a 30-minute discovery call or message VIMS directly on WhatsApp (+91 97896 92447) or at gauthamraj@vimsenterprise.com.',
+      'Book a free 15-minute audit or message VIMS directly on WhatsApp (+91 97896 92447) or at gauthamraj@vimsenterprise.com.',
   },
   [Page.TeamProfile]: {
     title: 'Executive Leadership Profile | VIMS',

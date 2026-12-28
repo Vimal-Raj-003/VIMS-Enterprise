@@ -84,7 +84,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-xs font-semibold"
                   >
                     <Calendar size={14} />
-                    <span>Pick a 30-Min Meet Slot</span>
+                    <span>Pick a Free 15-Min Audit Slot</span>
                   </button>
                   <a
                     href={whatsappPrefilled}
@@ -262,7 +262,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
                   className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-xs font-semibold"
                 >
                   <Calendar size={15} />
-                  <span>Book 30-Min Meet</span>
+                  <span>Book Free 15-Min Audit</span>
                 </button>
                 <a
                   href={COMPANY_CONTACT.whatsappUrl}

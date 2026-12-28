@@ -137,14 +137,13 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
       <section className="vm-sec vm-hero vm-on-plum">
         <div className="vm-in">
           <div className="vm-text">
-            <h1>One team for voice&nbsp;AI, websites, automation and hospital software</h1>
+            <h1>Voice&nbsp;AI, websites, automation &amp; hospital software.</h1>
             <p className="vm-lead">
-              VIMS builds it, launches it and stays on to support it. Since March 2022 we have served 30+
-              organizations in healthcare, manufacturing and commerce.
+              Built, launched, and supported by one team. Trusted by 30+ businesses since 2022.
             </p>
             <div className="vm-actions">
-              <button type="button" className="vm-btn vm-btn-main" onClick={() => onOpenBooking()}>
-                Book a call
+              <button type="button" className="vm-btn vm-btn-main" onClick={() => onOpenBooking('Free 15-Min Audit')}>
+                Book Free 15-Min Audit
               </button>
               <a className="vm-btn vm-btn-line" href={COMPANY_CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Message VIMS on WhatsApp">
                 <WhatsAppIcon />
@@ -159,7 +158,7 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
       <section className="vm-sec vm-mist" id="services">
         <div className="vm-in vm-flip">
           <div className="vm-text">
-            <h2>A receptionist that speaks your caller’s language</h2>
+            <h2>24/7 AI receptionist in your caller’s language</h2>
             {solve('voice', 'You are with a customer. The phone rings out.', 'Jill-Jill picks up and books the slot.')}
             {points([
               'English, Tamil, Hindi and regional languages, day and night',
@@ -208,7 +207,7 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
       <section className="vm-sec vm-sky">
         <div className="vm-in">
           <div className="vm-text">
-            <h2>Websites and stores designed around your brand</h2>
+            <h2>Fast websites &amp; stores built for your brand</h2>
             {solve('web', 'Your site feels broken, so visitors leave.', 'Everything in place, built around your brand.')}
             {points([
               'Company sites and web apps in React',
@@ -239,8 +238,7 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
           <div className="vm-text">
             <h2>For US dental clinics and med spas</h2>
             <p className="vm-lead">
-              Patients look for a clinic after hours, and a missed call goes to a competitor. We build fast clinic
-              websites with 24/7 online booking and AI patient intake.
+              Fast clinic websites with 24/7 online booking and AI patient intake.
             </p>
             <div className="vm-actions">
               <a className="vm-btn vm-btn-main" href={CLINICS_URL}>
@@ -398,11 +396,11 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
           <div className="vm-text">
             <h2>Tell us what you want built</h2>
             <p className="vm-lead">
-              Thirty minutes on Google Meet with {COMPANY_CONTACT.ceoName} and the team. You leave with a clear scope.
+              Free 15-minute audit on Google Meet with {COMPANY_CONTACT.ceoName} and our team. Leave with a clear scope.
             </p>
             <div className="vm-actions">
-              <button type="button" className="vm-btn vm-btn-main" onClick={() => onOpenBooking()}>
-                Book a call
+              <button type="button" className="vm-btn vm-btn-main" onClick={() => onOpenBooking('Free 15-Min Audit')}>
+                Book Free 15-Min Audit
               </button>
               <a className="vm-btn vm-btn-line" href={COMPANY_CONTACT.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
                 <WhatsAppIcon />

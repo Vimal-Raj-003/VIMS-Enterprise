@@ -108,7 +108,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-base sm:text-lg font-display font-bold text-slate-900 dark:text-white">
-                      Book a Discovery Call with VIMS
+                      Book a Free 15-Min Audit with VIMS
                     </h3>
                     <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-50 dark:bg-sky-500/15 text-[#1F6FAE] dark:text-sky-300">
                       Executive Desk
@@ -116,7 +116,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                   </div>
                   <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-3 mt-0.5">
                     <span className="inline-flex items-center gap-1">
-                      <Clock size={12} /> 30 Minutes
+                      <Clock size={12} /> 15 Minutes (Free)
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <Video size={12} /> Google Meet
@@ -367,7 +367,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                   <div className="lg:col-span-5 space-y-6 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800 pt-6 lg:pt-0 lg:pl-8">
                     <div className="space-y-3">
                       <h4 className="text-sm font-display font-bold text-slate-900 dark:text-white">
-                        On Your 30-Min Discovery Call
+                        On Your Free 15-Min Audit
                       </h4>
                       <ul className="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                         <li className="flex items-start gap-2">

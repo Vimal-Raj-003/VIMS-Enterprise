@@ -4,12 +4,12 @@
 const PLAN_BASE_INR: Record<string, { name: string; baseInr: number }> = {
   'static-website': { name: 'Website', baseInr: 6999 },
   ecommerce: { name: 'E-Commerce Website', baseInr: 9999 },
-  'web-application': { name: 'SAAS', baseInr: 30000 },
+  'web-application': { name: 'SAAS', baseInr: 29999 },
   'website-plus-app': { name: 'SAAS + App', baseInr: 49999 },
 };
 
 const ADVANCE_RATIO = 0.4; // 40% initial kickoff payment
-const INTL_MARKUP = 1.2; // +20% for non-INR currencies
+const INTL_MARKUP = 3.0; // 3x India pricing for international (USD) clients
 
 const INR_PER_UNIT: Record<string, number> = {
   INR: 1,
