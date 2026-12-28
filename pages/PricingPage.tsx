@@ -838,7 +838,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
         amount: orderData.amount,
         currency: orderData.currency,
         name: 'VIMS',
-        description: `${plan.name} — 40% Initial Kickoff Payment`,
+        description: `${plan.name}, 40% Initial Kickoff Payment`,
         order_id: orderData.orderId,
         image: '/images/brand/vims-logo.webp',
         prefill: {
@@ -1117,7 +1117,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                       <button
                         type="button"
                         onClick={() =>
-                          onOpenBooking(`${selectedPlan.name} — Custom Quote (${currency.code})`)
+                          onOpenBooking(`${selectedPlan.name}, Custom Quote (${currency.code})`)
                         }
                         className="w-full py-3.5 px-5 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md shadow-blue-600/20 transition-all"
                       >
@@ -1263,7 +1263,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                           type="button"
                           onClick={() =>
                             onOpenBooking(
-                              `${selectedPlan.name} — ${selectedPlanPricing.main} ${selectedPlanPricing.note} (${currency.code})`
+                              `${selectedPlan.name}, ${selectedPlanPricing.main} ${selectedPlanPricing.note} (${currency.code})`
                             )
                           }
                           className="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 font-semibold text-xs flex items-center justify-center gap-1.5 transition-all"

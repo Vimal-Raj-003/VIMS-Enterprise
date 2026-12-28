@@ -214,7 +214,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ onOpenBooking }) => {
               <div className="flex items-center gap-3.5">
                 <img
                   src="/images/brand/gowtham-ceo.webp"
-                  alt="Gautham Raj M — CEO"
+                  alt="Gautham Raj M, CEO"
                   className="w-14 h-14 rounded-2xl object-cover object-top"
                 />
                 <div>

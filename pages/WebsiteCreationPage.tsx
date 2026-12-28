@@ -75,7 +75,7 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
     <div className="bg-white dark:bg-[#130926]">
       <HeroSection
         headline="Human-centered websites, built from scratch"
-        subtext="Clean, responsive B2B corporate websites, web apps, and online stores built around human trust—never generic template clutter."
+        subtext="Clean, responsive B2B corporate websites, web apps, and online stores built around human trust, never generic template clutter."
         primaryCta={{
           text: 'Scope Your Website',
           onClick: () => onOpenBooking('Custom Website & E-Commerce Consultation'),

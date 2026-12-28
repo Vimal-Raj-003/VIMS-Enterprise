@@ -89,7 +89,7 @@ const TermsOfServicePage: React.FC<TermsOfServicePageProps> = ({ onNavigate }) =
         <section className="space-y-3">
           <h2 className="text-2xl font-display font-bold text-slate-900 dark:text-white">4. Clinical &amp; AI Advisory Disclaimers</h2>
           <p>
-            Automated AI demos, chatbot responses, and MediCore HMS decision-support tools assist trained professionals and administrators—they never replace licensed medical judgment or independent legal/regulatory counsel.
+            Automated AI demos, chatbot responses, and MediCore HMS decision-support tools assist trained professionals and administrators; they never replace licensed medical judgment or independent legal/regulatory counsel.
           </p>
         </section>
 

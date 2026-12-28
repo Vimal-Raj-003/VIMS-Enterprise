@@ -87,7 +87,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
         }`}
       >
         <div className="flex items-center justify-between h-[3.75rem]">
-          {/* Brand Logo — Clean Single Line, Zero Subtitle */}
+          {/* Brand Logo, Clean Single Line, Zero Subtitle */}
           <button
             type="button"
             onClick={() => handleLinkClick(Page.Home)}

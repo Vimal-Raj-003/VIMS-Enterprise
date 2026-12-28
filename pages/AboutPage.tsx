@@ -74,7 +74,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
         ground="plum"
       />
 
-      {/* Executive Leadership Team — Open Editorial Columns */}
+      {/* Executive Leadership Team, Open Editorial Columns */}
       <section id="leadership" className="py-16 md:py-22 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
@@ -106,7 +106,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
                     <Portrait
                       name={member.name}
                       src={member.imageUrl}
-                      alt={`${member.name} — ${member.role}`}
+                      alt={`${member.name}, ${member.role}`}
                       className="w-full aspect-[4/4.2] object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                     />
                   </div>

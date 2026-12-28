@@ -114,7 +114,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
         ]}
       />
 
-      {/* Live CAN Bus & MATLAB Lab Preview — Clean Light Surface */}
+      {/* Live CAN Bus & MATLAB Lab Preview, Clean Light Surface */}
       <section className="py-16 md:py-22 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 space-y-4">
@@ -134,7 +134,7 @@ const MatlabAcademyPage: React.FC<MatlabAcademyPageProps> = ({ onOpenBooking }) 
               >
                 embskills.vimsenterprise.com
               </a>
-              —learners decode real ECUs, build Simulink models, and deploy real software.
+              , where learners decode real ECUs, build Simulink models, and deploy real software.
             </p>
 
             <div className="flex flex-wrap gap-2 pt-2">

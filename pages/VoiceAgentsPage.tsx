@@ -190,7 +190,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
         ]}
       />
 
-      {/* Interactive Voice Recognition Console — Open Editorial */}
+      {/* Interactive Voice Recognition Console, Open Editorial */}
       <section className="py-16 md:py-22 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
@@ -235,7 +235,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
                 </button>
                 {liveStatus === 'unsupported' ? (
                   <p className="text-xs text-[#B45309] dark:text-amber-300">
-                    Microphone capture is unavailable in this browser context—try any preset scenario below.
+                    Microphone capture is unavailable in this browser context. Try any preset scenario below.
                   </p>
                 ) : null}
               </div>
@@ -305,7 +305,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
                   </div>
                   <p className="text-sm sm:text-base text-slate-800 dark:text-slate-100 leading-relaxed">
                     {liveTranscript
-                      ? 'Intent detected. Google Calendar availability verified—ready to lock booking and sync CRM.'
+                      ? 'Intent detected. Google Calendar availability verified. Ready to lock booking and sync CRM.'
                       : activeSim.agentReply}
                   </p>
                 </div>

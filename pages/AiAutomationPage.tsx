@@ -71,7 +71,7 @@ const WORKFLOWS = [
     icon: <Star size={18} />,
     title: 'Feedback & Review Routing',
     tag: 'CX Intelligence',
-    description: 'Collect pulse checks—guiding satisfied clients to Google and issues to priority support.',
+    description: 'Collect pulse checks, guiding satisfied clients to Google and issues to priority support.',
     nodes: ['Delivery Complete', 'Pulse Check Sent', '5-Star Review Link', 'Priority Escalation'],
     details: [
       'Triggers automatically after project or visit sign-off.',

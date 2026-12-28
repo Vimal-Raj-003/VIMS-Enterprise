@@ -53,13 +53,13 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
   }
   if (/(voice|call|inbound|outbound|tamil|multilingual|jill)/i.test(q)) {
     sections.push(
-      'Our **Voice AI** (**Jill-Jill** · jilljill.in) handles 24/7 multilingual calls in English, Tamil & Hindi—answering FAQs, checking live calendar slots, handing off VIP callers, and syncing your CRM.'
+      'Our **Voice AI** (**Jill-Jill** · jilljill.in) handles 24/7 multilingual calls in English, Tamil & Hindi, answering FAQs, checking live calendar slots, handing off VIP callers, and syncing your CRM.'
     );
     suggestedPage = { label: 'Open Voice AI', page: Page.VoiceAgents };
   }
   if (/(hms|hospital|clinic|emr|opd|ipd|icu|pharmacy|abdm|doctor)/i.test(q)) {
     sections.push(
-      '**VIMS MediCore HMS** connects 40+ OP & IP clinical modules—from Patient App & Ambient AI SOAP Scribe to Cloud PACS/LIS, ICU telemetry, FEFO Pharmacy, and Cashless TPA (ABDM & DPDPA ready).'
+      '**VIMS MediCore HMS** connects 40+ OP & IP clinical modules, from Patient App & Ambient AI SOAP Scribe to Cloud PACS/LIS, ICU telemetry, FEFO Pharmacy, and Cashless TPA (ABDM & DPDPA ready).'
     );
     suggestedPage = { label: 'Inspect HMS Ecosystem', page: Page.HospitalManagement };
   }
@@ -71,7 +71,7 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
   }
   if (/(website|web|ecommerce|e-commerce|store|shop|portal)/i.test(q)) {
     sections.push(
-      'We engineer bespoke B2B corporate websites, custom React web apps, and full e-commerce stores—built cleanly with fast mobile UX, payment checkout, SEO, and admin handover.'
+      'We engineer bespoke B2B corporate websites, custom React web apps, and full e-commerce stores, built cleanly with fast mobile UX, payment checkout, SEO, and admin handover.'
     );
     suggestedPage = { label: 'Open Web Creation', page: Page.WebsiteCreation };
   }
@@ -83,7 +83,7 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
   }
   if (/(price|pricing|cost|rate|fee|budget|package|how much|rupee|inr|\$|₹)/i.test(q)) {
     sections.push(
-      'Every VIMS engagement is tailored around your exact workflows, modules, or cohort goals—so we never publish fixed price tags.\n\nTap **Book a Call** below to meet the **VIMS leadership team** for a custom scope.'
+      'Every VIMS engagement is tailored around your exact workflows, modules, or cohort goals, so we never publish fixed price tags.\n\nTap **Book a Call** below to meet the **VIMS leadership team** for a custom scope.'
     );
   }
 
@@ -92,7 +92,7 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
   }
 
   return {
-    reply: `Ask me about **Voice AI (${GROUP_PLATFORMS.jilljill.name})**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (${GROUP_PLATFORMS.embskills.name})**—or tap **Book a Call** below.`,
+    reply: `Ask me about **Voice AI (${GROUP_PLATFORMS.jilljill.name})**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (${GROUP_PLATFORMS.embskills.name})**, or tap **Book a Call** below.`,
   };
 }
 

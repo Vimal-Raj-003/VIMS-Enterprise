@@ -102,7 +102,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
               <div className="flex items-center gap-3.5">
                 <img
                   src="/images/brand/gowtham-ceo.webp"
-                  alt="Gautham Raj M — CEO"
+                  alt="Gautham Raj M, CEO"
                   className="w-11 h-11 rounded-full object-cover object-top border border-slate-300 dark:border-slate-700"
                 />
                 <div>
@@ -224,7 +224,7 @@ const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, defaultTop
                           <CheckCircle2 size={24} />
                         </div>
                         <h4 className="text-xl font-display font-bold text-slate-900 dark:text-white">
-                          Brief Received — We&apos;ll Reach Out Shortly
+                          Brief Received. We&apos;ll Reach Out Shortly
                         </h4>
                         <p className="text-sm text-slate-600 dark:text-slate-300">
                           Thank you! CEO Gautham Raj M and the VIMS engineering team have logged your brief.

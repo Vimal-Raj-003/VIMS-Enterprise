@@ -5,9 +5,9 @@ OFFICIAL VIMS ENTERPRISE GROUP KNOWLEDGE BASE:
 - Parent Company: VIMS (Established March 2022, MSME Registered: UDYAM-TN-04-0082183, GSTIN: 33BSRPS0448G1ZH, Tamil Nadu, India, serving global B2B & healthcare teams).
 - Group Ecosystem: VIMS is the parent B2B engineering group powering Jill-Jill (Voice AI: https://www.jilljill.in/) and Embedded Skills (Automotive & MATLAB Academy: https://embskills.vimsenterprise.com/).
 - Verified Leadership Roster:
-  1. Sathya M — Founder of VIMS · Guides the vision, governance and long-term growth of the company.
-  2. Gautham Raj M — CEO of VIMS · Technology entrepreneur, automotive professional, business strategist, LinkedIn content creator & podcaster leading AI-powered business solutions, enterprise software development, intelligent automation, and digital transformation.
-  3. GuruPrasath S — Project Manager · Leads sprint execution across voice, web, CRM & automation delivery.
+  1. Sathya M, Founder of VIMS · Guides the vision, governance and long-term growth of the company.
+  2. Gautham Raj M, CEO of VIMS · Technology entrepreneur, automotive professional, business strategist, LinkedIn content creator & podcaster leading AI-powered business solutions, enterprise software development, intelligent automation, and digital transformation.
+  3. GuruPrasath S, Project Manager · Leads sprint execution across voice, web, CRM & automation delivery.
 - Verified Recognition & Summit Presence:
   - Honored on stage by Social Eagle at the TN Digital Summit for Digital Presence & Growth.
 - Verified Clients (30+ organizations): Hexuno Technologies, Radent Engineering, Piest Systems, Nangai Pharmacy, Ameer Jewellery, ChipTip, and multi-specialty hospitals.
@@ -60,25 +60,25 @@ function buildGroundedReply(userText: string): string {
 
   if (/(voice|call|reception|inbound|outbound|telephony|tamil|jill)/i.test(q)) {
     sections.push(
-      'Our **Voice AI** platform (**Jill-Jill**, https://www.jilljill.in/) handles 24/7 inbound and outbound conversations in English, Tamil, Hindi & regional languages—with verified calendar booking, human handoff, and automatic CRM sync.'
+      'Our **Voice AI** platform (**Jill-Jill**, https://www.jilljill.in/) handles 24/7 inbound and outbound conversations in English, Tamil, Hindi & regional languages, with verified calendar booking, human handoff, and automatic CRM sync.'
     );
   }
 
   if (/(hms|hospital|clinic|emr|ehr|opd|ipd|icu|pharmacy|abdm|abha|doctor|patient)/i.test(q)) {
     sections.push(
-      '**VIMS MediCore HMS** connects **40+ OP and IP clinical modules**—uniting Patient Apps, Ambient AI SOAP Scribe, Cloud PACS/LIS, ICU Telemetry, OT, FEFO Pharmacy, and Cashless TPA with ABDM & DPDPA 2023 compliance.'
+      '**VIMS MediCore HMS** connects **40+ OP and IP clinical modules**, uniting Patient Apps, Ambient AI SOAP Scribe, Cloud PACS/LIS, ICU Telemetry, OT, FEFO Pharmacy, and Cashless TPA with ABDM & DPDPA 2023 compliance.'
     );
   }
 
   if (/(matlab|simulink|stateflow|mbd|hil|sil|mil|student|training|academy|workshop|college|fde|forward|embedded|embskills)/i.test(q)) {
     sections.push(
-      'Our **VIMS Academy** pairs **Embedded Skills** (https://embskills.vimsenterprise.com/ — 24 automotive ECU protocol & MATLAB/Simulink MBD modules) with our **Forward Deployed Engineer (FDE)** AI bootcamp for students and colleges.'
+      'Our **VIMS Academy** pairs **Embedded Skills** (https://embskills.vimsenterprise.com/, 24 automotive ECU protocol & MATLAB/Simulink MBD modules) with our **Forward Deployed Engineer (FDE)** AI bootcamp for students and colleges.'
     );
   }
 
   if (/(website|web|ecommerce|e-commerce|store|shop|landing|portal|redesign)/i.test(q)) {
     sections.push(
-      'We architect custom B2B websites, React web apps, and end-to-end e-commerce stores—built cleanly with responsive speed, search filters, verified payment checkout, SEO foundations, and full admin handover.'
+      'We architect custom B2B websites, React web apps, and end-to-end e-commerce stores, built cleanly with responsive speed, search filters, verified payment checkout, SEO foundations, and full admin handover.'
     );
   }
 
@@ -90,7 +90,7 @@ function buildGroundedReply(userText: string): string {
 
   if (/(price|pricing|cost|rate|fee|budget|charge|package|how much|rupee|inr|\$|₹)/i.test(q)) {
     sections.push(
-      'Every VIMS engagement is tailored to your workflows, clinical modules, or cohort goals—so we never publish generic pricing. Tap **Book a Call** below to book a free 15-minute audit with the **VIMS leadership team** (or WhatsApp **+91 97896 92447**) for a custom scope.'
+      'Every VIMS engagement is tailored to your workflows, clinical modules, or cohort goals, so we never publish generic pricing. Tap **Book a Call** below to book a free 15-minute audit with the **VIMS leadership team** (or WhatsApp **+91 97896 92447**) for a custom scope.'
     );
   }
 
@@ -98,7 +98,7 @@ function buildGroundedReply(userText: string): string {
     return sections.join('\n\n');
   }
 
-  return 'Hello! I’m the **VIMS Concierge**. Ask me about **Voice AI (Jill-Jill)**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (Embedded Skills & FDE)**—or book a discovery call with our leadership team.';
+  return 'Hello! I’m the **VIMS Concierge**. Ask me about **Voice AI (Jill-Jill)**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (Embedded Skills & FDE)**, or book a discovery call with our leadership team.';
 }
 
 export async function POST(request: Request): Promise<Response> {

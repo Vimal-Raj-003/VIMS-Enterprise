@@ -196,7 +196,7 @@ export const CLIENT_FEEDBACK = [
     company: 'Hexuno Technologies',
     sector: 'Engineering Systems',
     quote:
-      'We discussed technical requirements openly with their team—and they delivered a clean, reliable platform on schedule.',
+      'We discussed technical requirements openly with their team, and they delivered a clean, reliable platform on schedule.',
   },
   {
     company: 'Radent Engineering',
@@ -318,7 +318,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     shortBio:
       'Orchestrates sprint execution across Voice AI, custom websites, CRM pipelines, and live client onboarding.',
     description:
-      'GuruPrasath leads project delivery and operational execution across VIMS—turning technical blueprints into thoroughly tested web platforms, multilingual voice call flows, and reliable multi-system CRM automations.',
+      'GuruPrasath leads project delivery and operational execution across VIMS, turning technical blueprints into thoroughly tested web platforms, multilingual voice call flows, and reliable multi-system CRM automations.',
     expertise: [
       'Agile Sprint & Delivery Management',
       'Voice Agent QA & Call-Flow Mapping',
@@ -359,7 +359,7 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
   [Page.VoiceAgents]: {
     title: 'Voice AI · Powered by Jill-Jill | VIMS',
     description:
-      'Multilingual B2B AI voice agents for inbound enquiries, outbound sales, live calendar booking, and automatic CRM sync — powered by Jill-Jill.',
+      'Multilingual B2B AI voice agents for inbound enquiries, outbound sales, live calendar booking, and automatic CRM sync, powered by Jill-Jill.',
   },
   [Page.WebsiteCreation]: {
     title: 'Custom Website & E-Commerce Creation | VIMS',
@@ -382,7 +382,7 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
       'Hands-on automotive ECU protocols, MATLAB, Simulink & Stateflow MBD via Embedded Skills, plus Forward Deployed Engineer (FDE) AI mentorship.',
   },
   [Page.About]: {
-    title: 'About VIMS — Leadership, Story & Summit Recognition',
+    title: 'About VIMS | Leadership, Story & Summit Recognition',
     description:
       'Meet Founder Sathya M, CEO Gautham Raj M and Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
   },
@@ -392,7 +392,7 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
       'Transparent pricing for Websites, E-Commerce Stores, SAAS, SAAS + Mobile Apps, and Enterprise Custom solutions in INR, USD, AED & AUD.',
   },
   [Page.Contact]: {
-    title: 'Contact VIMS — Book a Strategy Call',
+    title: 'Contact VIMS | Book a Free 15-Min Audit',
     description:
       'Book a free 15-minute audit or message VIMS directly on WhatsApp (+91 97896 92447) or at gauthamraj@vimsenterprise.com.',
   },

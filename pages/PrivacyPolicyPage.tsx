@@ -334,7 +334,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
                 Third-Party Service Providers &amp; Data Sharing
               </h2>
               <p>
-                We share minimum necessary data only with vetted infrastructure partners strictly required to operate our communications, scheduling, and application services—including <strong>Meta Platforms</strong> (Facebook/Instagram Ads &amp; WhatsApp Business), <strong>Google Workspace / Calendar</strong>, <strong>Cal.com</strong>, <strong>Vercel</strong> (cloud edge/serverless hosting), and authorized CRM/AI inference providers operating under confidentiality obligations. We do not sell personal data.
+                We share minimum necessary data only with vetted infrastructure partners strictly required to operate our communications, scheduling, and application services, including <strong>Meta Platforms</strong> (Facebook/Instagram Ads &amp; WhatsApp Business), <strong>Google Workspace / Calendar</strong>, <strong>Cal.com</strong>, <strong>Vercel</strong> (cloud edge/serverless hosting), and authorized CRM/AI inference providers operating under confidentiality obligations. We do not sell personal data.
               </p>
             </section>
 
@@ -426,7 +426,7 @@ const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate }) => 
 
               <div className="pt-2 space-y-2.5 text-sm border-l-2 border-[#5B2F98] pl-5">
                 <p className="font-bold text-slate-900 dark:text-white text-base">
-                  VIMS &mdash; Attention: Gautham Raj M (CEO &amp; Privacy Officer)
+                  VIMS, Attention: Gautham Raj M (CEO &amp; Privacy Officer)
                 </p>
                 <p className="text-slate-600 dark:text-slate-400">
                   MSME: {COMPANY_CONTACT.udyam} &middot; GSTIN: {COMPANY_CONTACT.gstin} &middot; Tamil Nadu, India
