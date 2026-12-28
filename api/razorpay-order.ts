@@ -1,11 +1,11 @@
 // Server-side Razorpay Order Creator (Vercel Web Standard API Route)
 // Reads RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET strictly from server env vars.
 
-const PLAN_BASE_INR: Record<string, { name: string; baseInr: number }> = {
-  'static-website': { name: 'Website', baseInr: 6999 },
-  ecommerce: { name: 'E-Commerce Website', baseInr: 9999 },
-  'web-application': { name: 'SAAS', baseInr: 29999 },
-  'website-plus-app': { name: 'SAAS + App', baseInr: 49999 },
+const PLAN_BASE_INR: Record<string, { name: string; baseInr: number; baseUsd: number }> = {
+  'static-website': { name: 'Website', baseInr: 6999, baseUsd: 1200 },
+  ecommerce: { name: 'E-Commerce Website', baseInr: 9999, baseUsd: 1500 },
+  'web-application': { name: 'SAAS', baseInr: 29999, baseUsd: 2500 },
+  'website-plus-app': { name: 'SAAS + App', baseInr: 49999, baseUsd: 4500 },
 };
 
 const ADVANCE_RATIO = 0.4; // 40% initial kickoff payment
@@ -67,7 +67,7 @@ export async function POST(request: Request): Promise<Response> {
 
     // Always charge in a valid Razorpay-supported currency; default to INR
     const isIntl = requestedCurrency !== 'INR' && Boolean(INR_PER_UNIT[requestedCurrency]);
-    const inrTotal = isIntl ? Math.round(plan.baseInr * INTL_MARKUP) : plan.baseInr;
+    const inrTotal = isIntl ? Math.round(plan.baseUsd * INR_PER_UNIT.USD) : plan.baseInr;
     const inrAdvance = Math.round(inrTotal * ADVANCE_RATIO);
 
     // Charge Razorpay order in INR paise for maximum payment-method compatibility (UPI, Cards, NetBanking, Intl Cards)

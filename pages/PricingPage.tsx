@@ -300,6 +300,8 @@ interface PricingPlan {
   description: string;
   baseInr: number;
   originalBaseInr?: number;
+  baseUsd?: number;
+  originalBaseUsd?: number;
   isCustomQuote?: boolean;
   priceSuffix: string;
   supportBadge?: string;
@@ -320,6 +322,8 @@ const PRICING_PLANS: PricingPlan[] = [
       'Clean, responsive business website ideal for startups, portfolios, clinics, and local brands.',
     baseInr: 6999,
     originalBaseInr: 9999,
+    baseUsd: 1200,
+    originalBaseUsd: 1800,
     priceSuffix: '+ GST',
     supportBadge: '1 Month Support',
     timeline: '3–4 Days',
@@ -349,6 +353,8 @@ const PRICING_PLANS: PricingPlan[] = [
       'Sub-second online storefront with product catalog, secure payment gateway, and order management.',
     baseInr: 9999,
     originalBaseInr: 14999,
+    baseUsd: 1500,
+    originalBaseUsd: 2200,
     priceSuffix: '+ GST',
     supportBadge: '2 Months Support',
     popular: true,
@@ -379,6 +385,8 @@ const PRICING_PLANS: PricingPlan[] = [
       'Full-stack custom web software engineered for dashboards, bookings, CRMs, and team workflows.',
     baseInr: 29999,
     originalBaseInr: 49999,
+    baseUsd: 2500,
+    originalBaseUsd: 3800,
     priceSuffix: '+ GST',
     supportBadge: 'Full-Stack Portal',
     timeline: '2–4 Weeks',
@@ -408,6 +416,8 @@ const PRICING_PLANS: PricingPlan[] = [
       'Complete brand ecosystem pairing a high-converting SAAS platform with dedicated Android & iOS mobile apps.',
     baseInr: 49999,
     originalBaseInr: 79999,
+    baseUsd: 4500,
+    originalBaseUsd: 6500,
     priceSuffix: '+ GST',
     supportBadge: 'SAAS + Mobile Bundle',
     timeline: '4–6 Weeks',
@@ -463,15 +473,24 @@ const PRICING_PLANS: PricingPlan[] = [
 const formatInr = (amount: number) =>
   new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(Math.round(amount));
 
-const formatCurrencyPrice = (baseInr: number, currency: CurrencyConfig) => {
-  const adjustedInr = Math.round(baseInr * currency.markup);
+const formatCurrencyPrice = (baseInr: number, currency: CurrencyConfig, baseUsd?: number) => {
   if (currency.code === 'INR') {
     return {
-      main: `${currency.symbol}${formatInr(adjustedInr)}`,
-      adjustedInr,
+      main: `${currency.symbol}${formatInr(baseInr)}`,
+      adjustedInr: baseInr,
       note: '+ GST',
     };
   }
+  const usdAmount = baseUsd !== undefined ? baseUsd : Math.round((baseInr * currency.markup) / 84);
+  if (currency.code === 'USD') {
+    const formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(usdAmount);
+    return {
+      main: `${currency.symbol}${formatted}`,
+      adjustedInr: Math.round(usdAmount * 84),
+      note: currency.taxNote,
+    };
+  }
+  const adjustedInr = Math.round(usdAmount * 84);
   const converted = Math.round(adjustedInr / currency.inrPerUnit);
   const formatted = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(converted);
   return {
@@ -767,12 +786,12 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
     if (selectedPlan.isCustomQuote) {
       return { main: 'Get a Quote', adjustedInr: 0, note: '' };
     }
-    return formatCurrencyPrice(selectedPlan.baseInr, currency);
+    return formatCurrencyPrice(selectedPlan.baseInr, currency, selectedPlan.baseUsd);
   }, [selectedPlan, currency]);
 
   const selectedAdvancePricing = useMemo(() => {
     if (!selectedPlan || selectedPlan.isCustomQuote) return null;
-    return formatCurrencyPrice(Math.round(selectedPlan.baseInr * 0.4), currency);
+    return formatCurrencyPrice(Math.round(selectedPlan.baseInr * 0.4), currency, selectedPlan.baseUsd ? Math.round(selectedPlan.baseUsd * 0.4) : undefined);
   }, [selectedPlan, currency]);
 
   const handlePayInitialAdvance = async (plan: PricingPlan) => {
@@ -791,7 +810,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
       return;
     }
 
-    const advanceDisplay = formatCurrencyPrice(Math.round(plan.baseInr * 0.4), currency).main;
+    const advanceDisplay = formatCurrencyPrice(Math.round(plan.baseInr * 0.4), currency, plan.baseUsd ? Math.round(plan.baseUsd * 0.4) : undefined).main;
     setPaying(true);
 
     try {
@@ -903,7 +922,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
       const message = `Hi VIMS, I'd like to request a custom quote for *${plan.name}* (${regionLabel}). Please share the next steps and timeline.`;
       return `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(message)}`;
     }
-    const price = formatCurrencyPrice(plan.baseInr, currency);
+    const price = formatCurrencyPrice(plan.baseInr, currency, plan.baseUsd);
     const message = `Hi VIMS, I'm interested in the *${plan.name}* plan (${price.main} ${price.note}) for ${regionLabel}. Please share the next steps and timeline.`;
     return `https://wa.me/91${COMPANY_CONTACT.phone}?text=${encodeURIComponent(message)}`;
   };
@@ -1155,7 +1174,7 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                       <div className="flex items-baseline gap-2.5 flex-wrap">
                         {selectedPlan.originalBaseInr && (
                           <span className="text-xl sm:text-2xl font-display font-semibold text-slate-400 dark:text-slate-500 line-through">
-                            {formatCurrencyPrice(selectedPlan.originalBaseInr, currency).main}
+                            {formatCurrencyPrice(selectedPlan.originalBaseInr, currency, selectedPlan.originalBaseUsd).main}
                           </span>
                         )}
                         <span className="text-3xl sm:text-4xl font-display font-bold tracking-tight text-slate-900 dark:text-white">
@@ -1316,9 +1335,9 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
             <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
                 {PRICING_PLANS.slice(0, 3).map((plan) => {
-                  const price = formatCurrencyPrice(plan.baseInr, currency);
+                  const price = formatCurrencyPrice(plan.baseInr, currency, plan.baseUsd);
                   const originalPrice = plan.originalBaseInr
-                    ? formatCurrencyPrice(plan.originalBaseInr, currency).main
+                    ? formatCurrencyPrice(plan.originalBaseInr, currency, plan.originalBaseUsd).main
                     : undefined;
                   return (
                     <PricingCard
@@ -1340,10 +1359,10 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                 {PRICING_PLANS.slice(3).map((plan) => {
                   const price = plan.isCustomQuote
                     ? { main: '', note: '' }
-                    : formatCurrencyPrice(plan.baseInr, currency);
+                    : formatCurrencyPrice(plan.baseInr, currency, plan.baseUsd);
                   const originalPrice =
                     !plan.isCustomQuote && plan.originalBaseInr
-                      ? formatCurrencyPrice(plan.originalBaseInr, currency).main
+                      ? formatCurrencyPrice(plan.originalBaseInr, currency, plan.originalBaseUsd).main
                       : undefined;
                   return (
                     <PricingCard
