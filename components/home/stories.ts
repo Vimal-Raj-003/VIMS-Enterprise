@@ -30,7 +30,7 @@ const orb: Scene = (o, w, h, t, st) => {
   const R = Math.min(h * 0.33, w * 0.24);
   ball(o, 0, COUNT, w * 0.18, -h * 0.02, R, t, (i) => [BLUE, st.dark ? LILAC : PLUM, BLUE_DEEP][i % 3], 1.2);
   const tall = Math.min(h * 0.72, w * 0.42);
-  person(o, 0, t, { x: -w * 0.34, y: h * 0.46, s: tall, look: 1, pose: 'phone', top: LILAC, legs: PLUM, skin: 0, long: true });
+  person(o, 0, t, { who: 2, x: -w * 0.34, y: h * 0.46, s: tall, look: 1, pose: 'phone', top: LILAC, legs: PLUM });
   nobody(o, 1);
   nothing(o);
   hideGroove(o);
@@ -50,7 +50,7 @@ const handover: Scene = (o, w, h, t, st) => {
       z: 14, shadow: 0.5, alpha: 0.25 + 0.75 * show,
     });
   }
-  person(o, 0, t, { x: w * 0.34, y: h * 0.47, s: tall, look: -1, pose: 'tablet', top: PLUM, skin: 1 });
+  person(o, 0, t, { who: 0, x: w * 0.34, y: h * 0.47, s: tall, look: -1, pose: 'tablet', top: PLUM });
   nobody(o, 1);
   nothing(o);
   hideGroove(o);
@@ -92,13 +92,13 @@ const phone: Scene = (o, w, h, t) => {
       z: 8 + (r > 10 ? Math.sin(t * 1.3 + i) * 5 : 0), thick: 0.45, shadow: r > 6 ? 0.55 : 0,
     });
   }
-  person(o, 0, t, { x: cx + pw / 2 + Math.min(h * 0.62, w * 0.42) * 0.36, y: h / 2 + 10, z: 60, s: Math.min(h * 0.62, w * 0.42), look: -1, pose: 'point', top: BLUE_DEEP, skin: 0 });
+  person(o, 0, t, { who: 1, x: cx + pw / 2 + Math.min(h * 0.62, w * 0.42) * 0.36, y: h / 2 + 10, z: 60, s: Math.min(h * 0.62, w * 0.42), look: -1, pose: 'point', top: BLUE_DEEP });
   nobody(o, 1);
   nothing(o);
   hideGroove(o);
 };
 
-const gauge: Scene = (o, w, h, t, st) => {
+const gauge: Scene = (o, w, h, t) => {
   const R = Math.min(w * 0.42, h * 0.66);
   const cy = h * 0.3;
   const reach = 0.93 + Math.sin(t * 1.1) * 0.025;
@@ -107,12 +107,12 @@ const gauge: Scene = (o, w, h, t, st) => {
     const a = Math.PI * (1 + u);
     const lit = u <= reach;
     const p = [Math.cos(a), Math.sin(a)];
-    rod(o, i, [p[0] * R * 0.8, cy + p[1] * R * 0.8, 10], [p[0] * R * (lit ? 0.99 : 0.93), cy + p[1] * R * (lit ? 0.99 : 0.93), 10], R * 0.026, lit ? (u < 0.5 ? LILAC : BLUE) : st.dark ? PLUM : MIST);
+    rod(o, i, [p[0] * R * 0.8, cy + p[1] * R * 0.8, 10], [p[0] * R * (lit ? 0.99 : 0.93), cy + p[1] * R * (lit ? 0.99 : 0.93), 10], R * 0.026, lit ? (u < 0.5 ? LILAC : BLUE) : PLUM);
   }
-  person(o, 0, t, { x: 0, y: cy + R * 0.1, z: 60, s: R * 0.62, look: 1, pose: 'raise', top: PLUM, skin: 2, long: true });
+  person(o, 0, t, { who: 5, x: 0, y: cy + R * 0.1, z: 60, s: R * 0.76, look: 1, pose: 'raise', top: PLUM });
   nobody(o, 1);
   const a = Math.PI * (1 + reach);
-  rod(o, PROPS, [Math.cos(a) * R * 0.42, cy + Math.sin(a) * R * 0.42, 6], [Math.cos(a) * R * 0.7, cy + Math.sin(a) * R * 0.7, 6], R * 0.022, st.dark ? SILVER : PLUM_DEEP);
+  rod(o, PROPS, [Math.cos(a) * R * 0.42, cy + Math.sin(a) * R * 0.42, 6], [Math.cos(a) * R * 0.7, cy + Math.sin(a) * R * 0.7, 6], R * 0.022, SILVER);
   nothing(o, 1);
   hideGroove(o);
 };
@@ -149,7 +149,7 @@ const belt: Scene = (o, w, h, t) => {
     const edge = clamp01(Math.min(u, 1 - u) * 14);
     put(o, i, x, y - r * 1.05 - Math.abs(Math.sin(t * 3 + n)) * 2, r * 0.7, r * edge, c, 0, { z: lane ? 34 : -4, thick: 0.9 });
   }
-  person(o, 0, t, { x: GATES[2] * w + w * 0.15, y: h * 0.47, z: 90, s: Math.min(h * 0.56, w * 0.38), look: -1, pose: 'raise', top: BLUE_DEEP, skin: 1 });
+  person(o, 0, t, { who: 0, x: GATES[2] * w + w * 0.15, y: h * 0.47, z: 90, s: Math.min(h * 0.56, w * 0.38), look: -1, pose: 'raise', top: BLUE_DEEP });
   nobody(o, 1);
   nothing(o);
   hideGroove(o);
@@ -180,9 +180,9 @@ const journey: Scene = (o, w, h, t) => {
     rod(o, 26 + k * 4, [x + wide * 0.8, y, -10], [x + wide * 0.8, floor, -10], tall * 0.032, STEEL);
     put(o, 27 + k * 4, x + wide * 0.45, y - tall * 0.13, tall * 0.035, tall * 0.05, lit ? LAMP : LILAC, Math.PI / 2, { z: 0, thick: 0.5 });
   });
-  person(o, 0, t, { x: px, y: floor + h * 0.06, z: 80, s: tall * fade, look: 1, pose: 'stand', top: LILAC, legs: PLUM, skin: 0, walk: t * 5 });
-  person(o, 1, t, { x: STOPS[1] * w - w * 0.02, y: floor, z: -40, s: tall, look: 0, pose: 'tablet', top: SILVER, legs: BLUE_DEEP, skin: 2, long: true });
-  person(o, 2, t, { x: STOPS[3] * w - w * 0.02, y: floor, z: -40, s: tall, look: 0, pose: 'talk', top: BLUE, skin: 1 });
+  person(o, 0, t, { who: 4, x: px, y: floor + h * 0.06, z: 80, s: tall * fade, look: 1, pose: 'stand', top: LILAC, legs: PLUM, walk: t * 5 });
+  person(o, 1, t, { who: 3, x: STOPS[1] * w - w * 0.02, y: floor, z: -40, s: tall, look: 0, pose: 'tablet', top: BLUE, legs: BLUE_DEEP });
+  person(o, 2, t, { who: 6, x: STOPS[3] * w - w * 0.02, y: floor, z: -40, s: tall, look: 0, pose: 'talk', top: BLUE });
   nothing(o);
   hideGroove(o);
 };
@@ -199,13 +199,13 @@ const apps: Scene = (o, w, h, t) => {
     const k = (n / 8 + t * 0.13) % 1;
     const back = n % 2 === 0 ? k : 1 - k;
     const x1 = USERS[lane] * w;
-    const y1 = floor - tall * 0.55;
+    const y1 = floor - tall * 1.09; // stops above the head, never across a face
     const r = Math.min(w * 0.012, 7) * clamp01(Math.min(k, 1 - k) * 8);
     put(o, i, x1 * back, by + (y1 - by) * back * back, r * 0.6, r, [BLUE, LILAC, LAMP][lane], 0, { z: 40 + Math.sin(Math.PI * back) * 50, thick: 1, shadow: 0.4 });
   }
-  person(o, 0, t, { x: USERS[0] * w, y: floor, s: tall, look: 1, pose: 'tablet', top: SILVER, legs: BLUE_DEEP, skin: 2, long: true });
-  person(o, 1, t, { x: 0, y: floor, z: 50, s: tall, look: 1, pose: 'tablet', top: BLUE, legs: BLUE_DEEP, skin: 1 });
-  person(o, 2, t, { x: USERS[2] * w, y: floor, s: tall, look: -1, pose: 'phone', top: LILAC, legs: PLUM, skin: 0 });
+  person(o, 0, t, { who: 6, x: USERS[0] * w, y: floor, s: tall, look: 1, pose: 'tablet', top: BLUE, legs: BLUE_DEEP });
+  person(o, 1, t, { who: 5, x: 0, y: floor, z: 50, s: tall, look: 1, pose: 'tablet', top: LILAC, legs: BLUE_DEEP });
+  person(o, 2, t, { who: 2, x: USERS[2] * w, y: floor, s: tall, look: -1, pose: 'phone', top: LILAC, legs: PLUM });
   nothing(o);
   hideGroove(o);
 };
@@ -242,7 +242,7 @@ const loop: Scene = (o, w, h, t, st, solved) => {
     const u = (i - 12) / 28;
     rod(o, i, at(u), at(u + 1 / 28), Math.min(h * 0.014, 7), st.dark ? BLUE : BLUE_DEEP, { grey: grey * 0.6 });
   }
-  person(o, 0, t, { x: w * 0.38, y: h * 0.47, z: 40, s: Math.min(h * 0.58, w * 0.36), look: -1, pose: solved ? 'point' : 'worry', top: BLUE, skin: 1 });
+  person(o, 0, t, { who: 1, x: w * 0.38, y: h * 0.47, z: 40, s: Math.min(h * 0.58, w * 0.36), look: -1, pose: solved ? 'point' : 'worry', top: BLUE });
   nobody(o, 1);
   rod(o, PROPS, [-w / 2, target, -8], [-w / 2 + wide, target, -8], 2.5, LILAC, { shadow: 0.2 });
   nothing(o, 1);
@@ -254,9 +254,10 @@ const loop: Scene = (o, w, h, t, st, solved) => {
 export const MEET = { y: -0.27, col: 0.082, row: 0.082, pick: 15 };
 const meet: Scene = (o, w, h, t) => {
   const tall = Math.min(h * 0.6, w * 0.4);
-  person(o, 0, t, { x: -w * 0.2, y: h * 0.48, z: 40, s: tall, look: 1, pose: 'talk', top: BLUE, skin: 0 });
-  person(o, 1, t, { x: w * 0.2, y: h * 0.48, z: 40, s: tall * 0.96, look: -1, pose: 'raise', top: LILAC, legs: PLUM_DEEP, skin: 2, long: true });
-  hide(o, 58, TOTAL);
+  person(o, 0, t, { who: 0, x: -w * 0.2, y: h * 0.48, z: 40, s: tall, look: 1, pose: 'talk', top: BLUE });
+  person(o, 1, t, { who: 5, x: w * 0.2, y: h * 0.48, z: 40, s: tall * 0.96, look: -1, pose: 'raise', top: LILAC, legs: PLUM_DEEP });
+  nobody(o, 2);
+  nothing(o);
   const col = MEET.col * w;
   const row = MEET.row * h;
   const r = Math.min(row * 0.38, col * 0.42);
@@ -287,7 +288,7 @@ const plans: Scene = (o, w, h, t) => {
       });
     }
   });
-  person(o, 0, t, { x: -w * 0.405, y: floor + h * 0.02, z: 50, s: Math.min(h * 0.62, w * 0.36), look: 1, pose: 'point', top: BLUE, skin: 0 });
+  person(o, 0, t, { who: 2, x: -w * 0.405, y: floor + h * 0.02, z: 50, s: Math.min(h * 0.62, w * 0.36), look: 1, pose: 'point', top: BLUE });
   nobody(o, 1);
   nothing(o);
   hideGroove(o);

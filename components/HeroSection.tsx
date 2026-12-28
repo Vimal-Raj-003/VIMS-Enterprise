@@ -59,13 +59,13 @@ const HeroSection: React.FC<HeroSectionProps> = ({
     Object.fromEntries([{ scene, turn }, ...chapters].filter((c) => c.turn).map((c) => [c.scene, false]))
   );
   const state = useMemo<SceneState>(
-    () => ({ dark: theme === 'dark' || ground === 'plum', turn: 1, voiceSeed: 0, layout, solved }),
+    () => ({ dark: theme === 'dark' || ground === 'plum', turn: 1, voiceSeed: 0, layout, solved, onSolved: (name) => setSolved((all) => ({ ...all, [name]: true })) }),
     [theme, ground, layout, solved]
   );
   const flip = (name: StageName, t?: Turn) =>
     t ? (
       <SolveSwitch
-        sceneId={`scene-${name}`}
+        name={name}
         on={!!solved[name]}
         onChange={(on) => setSolved((all) => ({ ...all, [name]: on }))}
         problem={t.problem}

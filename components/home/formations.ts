@@ -1,10 +1,10 @@
 import { stories } from './stories';
 import type { More, RGB, SceneState, SiteLayout, StageName } from './kit';
 import {
-  COUNT, GROOVE, CAST, PROPS, TOTAL, STRIDE, hex, BLUE, BLUE_DEEP, STEEL, SILVER, PLUM, PLUM_DEEP, LILAC, MIST, SKIN, HAIR, LAMP, NO_CUT, put, rnd, hideGroove, hide, rod, person, nobody, nothing,
+  COUNT, GROOVE, CAST, CREW, SPAN, PROPS, TOTAL, STRIDE, hex, BLUE, BLUE_DEEP, STEEL, SILVER, PLUM, PLUM_DEEP, LILAC, MIST, HAIR, LAMP, NO_CUT, put, rnd, hideGroove, hide, rod, person, nobody, nothing,
 } from './kit';
 
-export { CAST, COUNT, GROOVE, STRIDE, TOTAL } from './kit';
+export { CAST, COUNT, CREW, GROOVE, PROPS, SPAN, STRIDE, TOTAL } from './kit';
 export type { SceneState, SiteLayout, StageName } from './kit';
 
 /* ------------------------------------------------------------------ V --- */
@@ -71,11 +71,11 @@ const vShape = (o: Float32Array, w: number, h: number, t: number) => {
     }
   });
   // One team, standing next to what it builds
-  const tall = Math.min(h * 0.3, w * 0.3);
+  const tall = Math.min(h * 0.36, w * 0.36);
   const floor = Math.min(h / 2, 74 * s);
-  person(o, 0, t, { x: -58 * s, y: floor, z: 40, s: tall, look: 1, pose: 'point', top: BLUE, skin: 0 });
-  person(o, 1, t, { x: 47 * s, y: floor, z: 50, s: tall * 0.94, look: -1, pose: 'tablet', top: SILVER, legs: PLUM_DEEP, skin: 2, long: true });
-  person(o, 2, t, { x: 68 * s, y: floor, z: 30, s: tall, look: 0, pose: 'raise', top: LILAC, skin: 1 });
+  person(o, 0, t, { who: 0, x: -58 * s, y: floor, z: 40, s: tall, look: 1, pose: 'point', top: BLUE });
+  person(o, 1, t, { who: 5, x: 47 * s, y: floor, z: 50, s: tall * 0.94, look: -1, pose: 'tablet', top: SILVER, legs: BLUE_DEEP });
+  person(o, 2, t, { who: 1, x: 68 * s, y: floor, z: 30, s: tall, look: 0, pose: 'raise', top: LILAC });
   nothing(o);
   const groove = (row: number, ax: number, ay: number, bx: number, by: number, r: number) =>
     put(
@@ -101,11 +101,11 @@ const voice = (o: Float32Array, w: number, h: number, t: number, st: SceneState,
   const floor = h * 0.49;
   const tall = Math.min(h * 0.82, w * 0.5);
   const callerX = -w / 2 + tall * 0.24;
-  person(o, 0, t, { x: callerX, y: floor, s: tall, look: 1, pose: 'phone', top: BLUE_DEEP, skin: 0, grey: solved ? 0 : 0.8 });
+  person(o, 0, t, { who: 4, x: callerX, y: floor, s: tall, look: 1, pose: 'phone', top: BLUE_DEEP });
   // The owner is with a customer, and can stay with them
   const small = Math.min(tall * 0.68, w * 0.36);
-  person(o, 1, t, { x: w * 0.2, y: floor, s: small, look: 1, pose: 'talk', top: PLUM, skin: 1 });
-  person(o, 2, t, { x: w * 0.2 + small * 0.62, y: floor, s: small * 0.96, look: -1, pose: 'stand', top: st.dark ? LILAC : MIST, legs: BLUE_DEEP, skin: 2, long: true });
+  person(o, 1, t, { who: 0, x: w * 0.2, y: floor, s: small, look: 1, pose: 'talk', top: PLUM });
+  person(o, 2, t, { who: 2, x: w * 0.2 + small * 0.62, y: floor, s: small * 0.96, look: -1, pose: 'stand', top: st.dark ? LILAC : MIST, legs: BLUE_DEEP });
   nothing(o);
 
   const left = callerX + tall * 0.24;
@@ -213,9 +213,9 @@ const web = (o: Float32Array, w: number, h: number, t: number, layout: SiteLayou
   const top = -h / 2 + PANEL_BAR;
   const ph = h - PANEL_BAR;
   const tall = Math.min(h * 0.56, w * 0.44);
-  person(o, 0, t, {
+  person(o, 0, t, { who: 5,
     x: w / 2 - tall * 0.27, y: h / 2 + 22, z: 70, s: tall, look: -1, pose: solved ? 'point' : 'worry',
-    top: PLUM, legs: PLUM_DEEP, skin: 2, long: true,
+    top: PLUM, legs: PLUM_DEEP,
   });
   nobody(o, 1);
   nothing(o);
@@ -276,9 +276,9 @@ const flow = (o: Float32Array, w: number, h: number, t: number, st: SceneState, 
   put(o, 4, 0, 0, h * 0.17 * hub, Math.min(w * 0.105, h * 0.13) * hub, BLUE, Math.PI / 2, { thick: 0.42, grey, z: solved ? 10 : -10 });
   FLOW.out.forEach((y, k) => put(o, 5 + k, FLOW.x * w, y * h, half, r, PLUM, 0, { z: 8, grey }));
   const tall = Math.min(h * 0.42, box * 1.5);
-  person(o, 0, t, {
+  person(o, 0, t, { who: 1,
     x: FLOW.x * w, y: (FLOW.out[2] - 0.075) * h, z: 16, s: tall, look: -1, pose: solved ? 'raise' : 'worry',
-    top: st.dark ? LILAC : BLUE_DEEP, skin: 1,
+    top: st.dark ? LILAC : BLUE_DEEP,
   });
   nobody(o, 1);
   nothing(o);
@@ -326,25 +326,23 @@ const modules = (o: Float32Array, w: number, h: number, t: number, solved: boole
   // Doctor, patient and bed, on a floor above the modules
   const floor = (MODULES.sceneH - 0.5) * h;
   const tall = Math.min(h * 0.325, w * 0.46);
-  person(o, 0, t, { x: w * 0.06, y: floor, z: 60, s: tall, look: -1, pose: 'tablet', top: SILVER, legs: BLUE_DEEP, skin: 2, long: true });
-  person(o, 1, t, { x: w * 0.36, y: floor, z: 30, s: tall * 0.98, look: -1, pose: solved ? 'raise' : 'worry', top: LILAC, legs: PLUM, skin: 1 });
+  person(o, 0, t, { who: 3, x: w * 0.06, y: floor, z: 60, s: tall, look: -1, pose: 'tablet', top: BLUE, legs: BLUE_DEEP });
+  person(o, 1, t, { who: 2, x: w * 0.36, y: floor, z: 30, s: tall * 0.98, look: -1, pose: solved ? 'raise' : 'worry', top: LILAC, legs: PLUM });
   const bx = -w * 0.25;
   const by = floor - tall * 0.3;
   const half = Math.min(tall * 0.52, w * 0.2);
-  const k = CAST + 16;
-  const lie = Math.sin(t * 1.6) * 1.2;
-  const calm: More = { matte: 1, grey: solved ? 0 : 0.5 };
-  put(o, k, bx - half * 0.82, by - tall * 0.16, 0, tall * 0.1, SKIN[0], 0, { ...calm, z: 30, thick: 1 });
-  put(o, k + 1, bx - half * 0.88, by - tall * 0.17, 0, tall * 0.103, HAIR, 0, { ...calm, z: 22, thick: 1 });
-  rod(o, k + 2, [bx - half * 0.5, by - tall * 0.13 - lie, 30], [bx - half * 0.1, by - tall * 0.12 - lie, 30], tall * 0.105, BLUE, calm);
-  rod(o, k + 3, [bx - half * 0.05, by - tall * 0.1, 40], [bx + half * 0.85, by - tall * 0.09, 40], tall * 0.075, BLUE, calm);
-  rod(o, k + 4, [bx - half * 0.45, by - tall * 0.1, 62], [bx - half * 0.05, by - tall * 0.05, 66], tall * 0.036, BLUE, calm);
-  hide(o, k + 5, PROPS);
+  const calm: More = { grey: solved ? 0 : 0.5 };
+  const long = Math.min(tall * 0.95, half * 1.8);
+  const feet = bx - half * 0.86 + long * 0.86;
+  const lie = by - tall * 0.075 - long * 0.052;
+  person(o, 2, t, { who: 4, x: feet, y: lie, z: 30, s: long, pose: 'lie', top: BLUE, legs: BLUE_DEEP, mood: solved ? 0.6 : -0.5 });
   rod(o, PROPS, [bx - half, by, 24], [bx + half, by, 24], tall * 0.075, SILVER, { thick: 1.6 });
   put(o, PROPS + 1, bx - half * 0.86, by - tall * 0.075, tall * 0.07, tall * 0.045, MIST, 0, { z: 40 });
   rod(o, PROPS + 2, [bx - half * 0.9, by, 40], [bx - half * 0.9, floor, 40], tall * 0.026, STEEL);
   rod(o, PROPS + 3, [bx + half * 0.9, by, 40], [bx + half * 0.9, floor, 40], tall * 0.026, STEEL);
-  nothing(o, 4);
+  // A blanket over the legs
+  rod(o, PROPS + 4, [feet - long * 0.44, lie - long * 0.035, 46], [feet + long * 0.0, lie - long * 0.02, 46], long * 0.092, LILAC, { ...calm, matte: 1, thick: 0.9 });
+  nothing(o, 5);
   for (let i = 0; i < COUNT; i++) {
     const op = i < 21;
     const n = op ? i : i - 21;
@@ -407,8 +405,8 @@ const can = (o: Float32Array, w: number, h: number, t: number, st: SceneState, s
   const floor = (CAN.sceneH - 0.5) * h;
   const tall = Math.min(h * 0.44, w * 0.42);
   car(o, -w * 0.17, floor, Math.min(w * 0.6, h * 0.95), t, solved);
-  person(o, 0, t, { x: Math.min(w * 0.29, w / 2 - tall * 0.67), y: floor, z: 40, s: tall, look: -1, pose: 'tablet', top: BLUE, skin: 1 });
-  person(o, 1, t, { x: Math.min(w * 0.43, w / 2 - tall * 0.25), y: floor, z: 20, s: tall * 0.95, look: -1, pose: solved ? 'raise' : 'worry', top: LILAC, legs: BLUE_DEEP, skin: 2, long: true });
+  person(o, 0, t, { who: 1, x: Math.min(w * 0.29, w / 2 - tall * 0.67), y: floor, z: 40, s: tall, look: -1, pose: 'tablet', top: BLUE });
+  person(o, 1, t, { who: 2, x: Math.min(w * 0.43, w / 2 - tall * 0.25), y: floor, z: 20, s: tall * 0.95, look: -1, pose: solved ? 'raise' : 'worry', top: LILAC, legs: BLUE_DEEP });
   nobody(o, 2);
   for (let i = 0; i < COUNT; i++) {
     const wire = i < 20 ? -1 : 1;
@@ -443,27 +441,20 @@ const can = (o: Float32Array, w: number, h: number, t: number, st: SceneState, s
 
 /* ------------------------------------------------------------ scatter --- */
 
-/** Where the capsules come from before they build the V. */
+/** Where the capsules start before they build the V: just in front of their own place */
 export const scatter = (o: Float32Array, w: number, h: number) => {
   vShape(o, w, h, 0);
-  for (let i = 0; i < COUNT; i++) {
+  for (let i = 0; i < TOTAL; i++) {
     const k = i * STRIDE;
-    const a = i * 2.399963;
-    const d = (0.35 + 0.6 * ((i * 0.618) % 1)) * Math.max(w, h);
-    o[k] = Math.cos(a) * d;
-    o[k + 1] = Math.sin(a) * d * 0.8;
-    o[k + 2] = 200 + rnd(i) * 420;
-    o[k + 3] *= 0.8;
-    o[k + 6] += (rnd(i, 1) - 0.5) * 5;
-    o[k + 7] = (rnd(i, 2) - 0.5) * 6;
-    o[k + 8] = NO_CUT;
+    if (i >= CAST && i < PROPS) {
+      if ((i - CAST) % SPAN === 0) o[k + 3] = 0;
+      continue;
+    }
+    o[k] *= 1.22;
+    o[k + 1] = o[k + 1] * 1.22 - h * 0.05;
+    o[k + 2] += 190;
     o[k + 10] = 0;
     o[k + 11] = 0;
-  }
-  for (let i = GROOVE; i < TOTAL; i++) {
-    o[i * STRIDE + 10] = 0;
-    o[i * STRIDE + 11] = 0;
-    if (i >= CAST) o[i * STRIDE + 1] += 60;
   }
 };
 

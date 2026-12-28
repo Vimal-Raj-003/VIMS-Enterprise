@@ -1,7 +1,8 @@
 import {
-  CAST, COUNT, GROOVE, STRIDE, TOTAL,
+  CAST, COUNT, CREW, GROOVE, PROPS, SPAN, STRIDE, TOTAL,
   SceneState, SiteLayout, StageName, scatter, write,
 } from './formations';
+import { SKELETON, crewPainter, loadPeople, pose } from './people';
 
 /** Same distance as the CSS perspective of the labels, so both tilt together */
 const EYE = 1400;
@@ -145,6 +146,8 @@ interface Stage {
   el: HTMLElement;
   name: StageName;
   tilted: HTMLElement[];
+  /** The button of this scene; it shows how far the scene has come */
+  knob: HTMLElement | null;
   x: number;
   y: number; // centre, measured from the top of the wrapper
   w: number;
@@ -199,6 +202,7 @@ export const startEngine = (
       return {
         el,
         name: el.dataset.stage as StageName,
+        knob: document.getElementById(`switch-${el.dataset.stage}`),
         tilted: [...el.querySelectorAll<HTMLElement>('[data-tilt]')],
         x: r.left - box.left + r.width / 2,
         y: r.top - box.top + r.height / 2,
@@ -210,6 +214,13 @@ export const startEngine = (
 
   /* ---- drawing ---- */
   const rows = new Float32Array(TOTAL * STRIDE);
+  const outline = new Float32Array(CREW * SPAN * STRIDE);
+  const bones = Array.from({ length: CREW }, () => new Float32Array(SKELETON));
+  let paintCrew: ReturnType<typeof crewPainter> | null = null;
+  /** People grow into place once their models have arrived */
+  let grown = 0;
+  let crewState: 'loading' | 'models' | 'simple' = 'loading';
+  const crewRows = CREW * SPAN;
   let draw: (lx: number, ly: number) => void = () => {};
 
   const program = (vs: string, fs: string) => {
@@ -270,6 +281,7 @@ export const startEngine = (
     draw = (lx, ly) => {
       // The channel first, then people and things, then the forty
       ordered.set(rows.subarray(GROOVE * STRIDE), 0);
+      ordered.set(outline, 2 * STRIDE);
       ordered.set(rows.subarray(0, COUNT * STRIDE), (TOTAL - COUNT) * STRIDE);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.depthMask(true);
@@ -295,18 +307,27 @@ export const startEngine = (
       gl.enable(gl.DEPTH_TEST);
       gl.clear(gl.DEPTH_BUFFER_BIT);
       gl.bindVertexArray(bodyVao);
-      // Skip the channel: it is already there
+      // The channel is already there, and modelled people are drawn below
+      const skip = crewState === 'simple' ? 2 : 2 + crewRows;
       gl.bindBuffer(gl.ARRAY_BUFFER, inst);
-      for (let k = 0; k < 5; k++) gl.vertexAttribPointer(k + 2, 4, gl.FLOAT, false, STRIDE * 4, 2 * STRIDE * 4 + k * 16);
-      gl.drawElementsInstanced(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0, TOTAL - 2);
+      for (let k = 0; k < 5; k++) gl.vertexAttribPointer(k + 2, 4, gl.FLOAT, false, STRIDE * 4, skip * STRIDE * 4 + k * 16);
+      gl.drawElementsInstanced(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0, TOTAL - skip);
       for (let k = 0; k < 5; k++) gl.vertexAttribPointer(k + 2, 4, gl.FLOAT, false, STRIDE * 4, k * 16);
+      paintCrew?.(rows, bones, 1 - Math.pow(1 - grown, 3), vw, ch, lx, ly);
     };
+    loadPeople().then((m) => {
+      if (!alive) return;
+      if (m) paintCrew = crewPainter(gl, program, m);
+      crewState = m ? 'models' : 'simple';
+    });
   } else if (flat) {
+    crewState = 'simple';
     // No WebGL: the same arrangements as flat shapes
     draw = () => {
       flat.setTransform(dpr, 0, 0, dpr, 0, 0);
       flat.clearRect(0, 0, vw, ch);
       flat.lineCap = 'round';
+      rows.set(outline, CAST * STRIDE);
       for (let i = 0; i < TOTAL; i++) {
         const k = i * STRIDE;
         if (rows[k + 4] < 0.3 || rows[k + 11] < 0.02 || i === GROOVE || i === GROOVE + 1) continue;
@@ -340,27 +361,60 @@ export const startEngine = (
   let last = 0;
   let frame = 0;
   let slow = 0;
-  const solved: Partial<Record<StageName, number>> = {};
+  type PerScene<T> = Partial<Record<StageName, T>>;
+  const solved: PerScene<number> = {};
+  const shownM: PerScene<number> = {};
+  const peak: PerScene<number> = {};
+  const askedAt: PerScene<number> = {};
+  const wasSolved: PerScene<boolean> = {};
 
-  const blend = (o: Float32Array, p: Float32Array, q: Float32Array, e: number, arc: number, spread = 0.45) => {
+  /** People change as a whole: joints stay joined, and nobody turns into somebody else halfway */
+  const blendCrew = (o: Float32Array, p: Float32Array, q: Float32Array, m: number, arc: number) => {
+    const hump = Math.sin(Math.PI * m);
+    for (let slot = 0; slot < CREW; slot++) {
+      const k = (CAST + slot * SPAN) * STRIDE;
+      const g = k + STRIDE;
+      const n = SPAN * STRIDE;
+      const none0 = p[k + 3] <= 0;
+      const none1 = q[k + 3] <= 0;
+      const other = p[g + STRIDE] !== q[g + STRIDE] || p[g + STRIDE + 3] !== q[g + STRIDE + 3];
+      if (none0 || none1 || other) {
+        const src = none0 || (!none1 && m >= 0.5) ? q : p;
+        for (let i = k; i < k + n; i++) o[i] = src[i];
+        const size = none0 ? m : none1 ? 1 - m : Math.abs(1 - 2 * m);
+        o[k + 3] = src[k + 3] * size;
+        if (!none0 && !none1) for (const i of [k, k + 1, k + 2, k + 18, k + 19]) o[i] = p[i] + (q[i] - p[i]) * m;
+        continue;
+      }
+      for (let i = k; i < k + n; i++) o[i] = p[i] + (q[i] - p[i]) * m;
+      const holds = m < 0.5 ? p : q;
+      o[g + STRIDE + 1] = holds[g + STRIDE + 1];
+      o[g + STRIDE + 2] = holds[g + STRIDE + 2];
+      o[k + 2] += hump * arc * 0.8;
+      // Hands travel around the shoulder, not through it
+      for (const h of [6, 9]) {
+        const far = Math.min(1, Math.abs(q[g + h + 1] - p[g + h + 1]) / 0.3) * hump;
+        o[g + h] += (h === 6 ? -1 : 1) * 0.06 * far;
+        o[g + h + 2] += 0.13 * far;
+      }
+    }
+  };
+
+  const blend = (o: Float32Array, p: Float32Array, q: Float32Array, e: number, arc: number, spread = 0.45, inOrder = false) => {
     if (e <= 0) return void o.set(p);
     if (e >= 1) return void o.set(q);
     for (let i = 0; i < TOTAL; i++) {
-      const late = i >= CAST ? spread * 0.5 : ((i * 0.618) % 1) * spread;
+      if (i >= CAST && i < PROPS) continue;
+      const late = i >= CAST ? spread * 0.5 : (inOrder ? i / COUNT : (i * 0.618) % 1) * spread;
       const m = smooth(clamp01((e - late) / (1 - spread)));
       const k = i * STRIDE;
       for (let n = 0; n < STRIDE; n++) o[k + n] = p[k + n] + (q[k + n] - p[k + n]) * m;
       const hump = Math.sin(Math.PI * m);
-      if (arc) {
-        // Out towards the visitor, turning over once
-        const crew = i >= CAST;
-        o[k] += crew ? 0 : hump * arc * (i % 2 ? 0.8 : -0.5);
-        o[k + 2] += hump * arc * (crew ? 0.8 : 2.2);
-        if (i < COUNT) o[k + 7] += m * Math.PI * 2 * (i % 3 ? 1 : -1);
-      }
+      if (arc) o[k + 2] += hump * arc * (i >= CAST ? 0.8 : 1.3);
       // Trimmed edges are released first, so nothing looks sliced in flight
-      if (m > 0.02 && m < 0.98) o[k + 8] = Math.max(o[k + 8], 400 * hump);
+      if (m > 0.02 && m < 0.98 && Math.abs(p[k + 8] - q[k + 8]) > 1) o[k + 8] = Math.max(o[k + 8], 400 * hump);
     }
+    blendCrew(o, p, q, smooth(clamp01((e - spread * 0.25) / (1 - spread * 0.5))), arc);
   };
 
   const tiltOf = (s: Stage, t: number): [number, number] => {
@@ -379,6 +433,7 @@ export const startEngine = (
     const cx = Math.cos(rx);
     const sx = Math.sin(rx);
     for (let i = 0; i < TOTAL; i++) {
+      if (i >= CAST && i < PROPS && (i - CAST) % SPAN) continue; // numbers, not places
       const k = i * STRIDE;
       const x = o[k];
       const z0 = o[k + 2];
@@ -416,6 +471,40 @@ export const startEngine = (
     place(o, s, anchor, t);
   };
 
+  /** The first picture of a page rises gently out of its own place, so it is readable from the start */
+  const begin = (o: Float32Array, s: Stage, anchor: number, t: number) => {
+    if (s.name === 'v') {
+      scatter(o, s.w, s.h);
+      return place(o, s, anchor, t);
+    }
+    o.set(out2);
+    for (let i = 0; i < TOTAL; i++) {
+      const k = i * STRIDE;
+      if (i >= CAST && i < PROPS) {
+        if ((i - CAST) % SPAN === 0) o[k + 3] = 0;
+        continue;
+      }
+      o[k + 1] += 26;
+      o[k + 10] = 0;
+      o[k + 11] = 0;
+    }
+  };
+
+  /** How far scrolling has solved a scene that still shows its problem, from 0 to 1 */
+  const byScroll = (i: number, top: number) => {
+    const s = stages[i];
+    const from_ = askedAt[s.name] ?? (i === 0 ? 0 : undefined);
+    if (from_ !== undefined) return clamp01((Math.abs(window.scrollY - from_) / vh - 0.04) / 0.3);
+    const gap = s.y - stages[i - 1].y;
+    // Start when the capsules have landed, finish when the picture is in the middle
+    const landed = gap > vh * 2 ? 0.92 : 0.5 + (1 - turnPoint(gap) - 0.12) * (gap / vh);
+    const start = Math.min(0.9, landed - 0.02);
+    return clamp01((start - (s.y - top) / vh) / Math.max(0.2, start - 0.58));
+  };
+  // A short stretch of scrolling sets the flight off, so it never rests over
+  // text. On phones it waits until the next picture is coming into view.
+  const turnPoint = (gap: number) => (gap > vh * 1.1 ? Math.max(0.46, 1 - (0.42 * vh) / gap) : 0.46);
+
   const tick = (ms: number) => {
     if (!alive) return;
     frame = requestAnimationFrame(tick);
@@ -449,11 +538,26 @@ export const startEngine = (
     const raw = gap > 0 ? clamp01((centre - s0.y) / gap) : 0;
     const far = only || gap > vh * 2;
 
-    for (const { name } of stages) {
-      const goal = state.solved[name] === false ? 0 : 1;
-      const at = solved[name] ?? goal;
-      solved[name] = reduced ? goal : clamp01(at + (goal ? dt / 1.5 : -dt / 1.1));
-    }
+    stages.forEach(({ name, knob }, i) => {
+      const open = state.solved[name] === false;
+      if (open && wasSolved[name]) {
+        // Asked to see the problem again: only new scrolling counts from here
+        askedAt[name] = window.scrollY;
+        peak[name] = 0;
+      }
+      wasSolved[name] = !open;
+      const at = solved[name] ?? (open ? 0 : 1);
+      // Never back to the problem while scrolling, so a scene cannot stop half done and fall apart
+      if (open && !reduced) peak[name] = Math.max(peak[name] ?? 0, byScroll(i, top));
+      const goal = open ? peak[name] ?? 0 : 1;
+      const m = reduced ? (open ? 0 : 1) : goal > at ? Math.min(goal, at + dt / 1.1) : Math.max(goal, at - dt / 0.9);
+      solved[name] = m;
+      if (knob && m !== shownM[name]) {
+        shownM[name] = m;
+        knob.style.setProperty('--live', m.toFixed(3));
+      }
+      if (open && !reduced && m >= 1) state.onSolved?.(name);
+    });
 
     // Nothing to draw while only photos and text are on screen
     const seen = (s: Stage) => s.y + s.h * 0.7 > top && s.y - s.h * 0.7 < top + vh;
@@ -482,12 +586,11 @@ export const startEngine = (
       const s = raw < 0.5 ? s0 : s1;
       fill(rows, s, t, now, anchor);
       ease = -1;
-      const first = clamp01((now - introAt - 0.15) / 2.1);
+      const first = clamp01((now - introAt - 0.1) / 1.5);
       if (only && !reduced && first < 1) {
         out2.set(rows);
-        scatter(a, s.w, s.h);
-        place(a, s, anchor, t);
-        blend(rows, a, out2, first, 0, 0.5);
+        begin(a, s, anchor, t);
+        blend(rows, a, out2, first, 0, 0.6, true);
       }
       if (s.name === 'close') {
         const goal = top + vh > s.y - s.h * 0.1;
@@ -496,13 +599,11 @@ export const startEngine = (
           out2.set(rows);
           scatter(b, s.w, s.h);
           place(b, s, anchor, t);
-          blend(rows, b, out2, closeE, 0, 0.5);
+          blend(rows, b, out2, closeE, 0, 0.6, true);
         }
       }
     } else {
-      // A short stretch of scrolling sets the flight off, so it never rests over
-      // text. On phones it waits until the next picture is coming into view.
-      const turnAt = gap > vh * 1.1 ? Math.max(0.46, 1 - (0.42 * vh) / gap) : 0.46;
+      const turnAt = turnPoint(gap);
       const want = reduced ? (raw < 0.5 ? 0 : 1) : clamp01((raw - turnAt) / 0.12);
       const key = k + want;
       if (ease < 0 || Math.abs(key - ease) > 1.5 || reduced) ease = key;
@@ -516,14 +617,13 @@ export const startEngine = (
       else {
         fill(a, sa, t, now, anchor);
         fill(out2, sb, t, now, anchor);
-        blend(rows, a, out2, e, Math.min(90, vw * 0.06));
+        blend(rows, a, out2, e, Math.min(90, vw * 0.06), 0.5, true);
       }
-      const intro = reduced ? 1 : clamp01((now - introAt - 0.15) / 2.1);
+      const intro = reduced ? 1 : clamp01((now - introAt - 0.1) / 1.5);
       if (intro < 1 && base === 0) {
         out2.set(rows);
-        scatter(a, sa.w, sa.h);
-        place(a, sa, anchor, t);
-        blend(rows, a, out2, intro, 0, 0.5);
+        begin(a, sa, anchor, t);
+        blend(rows, a, out2, intro, 0, 0.6, true);
       }
     }
 
@@ -545,6 +645,10 @@ export const startEngine = (
       }
     }
 
+    if (crewState !== 'loading') grown = reduced ? 1 : Math.min(1, grown + dt / 0.7);
+    const size = 1 - Math.pow(1 - grown, 3);
+    for (let i = 0; i < CREW; i++) pose(rows, i, bones[i], outline, size);
+
     canvas.style.transform = `translate3d(0,${anchor}px,0)`;
     draw(0.5 + px * 0.5, -0.62 + py * 0.3);
   };
@@ -561,6 +665,8 @@ export const startEngine = (
     alive = false;
     cancelAnimationFrame(frame);
     canvas.style.display = 'none';
+    // The buttons go on working without the picture
+    stages.forEach((s) => s.knob?.style.removeProperty('--live'));
   };
 
   measure();

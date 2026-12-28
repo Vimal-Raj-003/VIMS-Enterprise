@@ -70,13 +70,16 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
   }, [lang]);
 
   const scene = useMemo<SceneState>(
-    () => ({ dark: theme === 'dark', turn, voiceSeed: lang, layout, solved }),
+    () => ({
+      dark: theme === 'dark', turn, voiceSeed: lang, layout, solved,
+      onSolved: (name) => setSolved((all) => ({ ...all, [name]: true })),
+    }),
     [theme, turn, lang, layout, solved]
   );
 
   const solve = (name: StageName, problem: string, answer: string) => (
     <SolveSwitch
-      sceneId={`scene-${name}`}
+      name={name}
       on={!!solved[name]}
       onChange={(on) => setSolved((all) => ({ ...all, [name]: on }))}
       problem={problem}

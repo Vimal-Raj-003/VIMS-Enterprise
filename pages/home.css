@@ -222,8 +222,12 @@
 
 /* ---- the switch: problem or answer ---- */
 .vm-switch {
+  /* 0 the problem, 1 the answer; the drawing sets --live while scrolling */
+  --m: var(--live, 0);
+  --w: 6.25rem;
+  --k: 2.75rem;
   display: grid;
-  grid-template-columns: 6rem 1fr;
+  grid-template-columns: var(--w) 1fr;
   align-items: center;
   gap: 1.1rem;
   width: 100%;
@@ -231,30 +235,38 @@
   margin-top: 1.75rem;
   text-align: left;
 }
+.vm-switch[aria-checked='true'] { --m: var(--live, 1); }
 .vm-switch i {
   position: relative;
-  height: 3.25rem;
+  height: calc(var(--k) + 0.6rem);
   border-radius: 99px;
-  background: #8d83a3;
+  background: color-mix(in srgb, var(--on, #7a3fbd) calc(var(--m) * 100%), #857a9c);
   box-shadow: inset 0 4px 10px rgba(20, 5, 45, 0.45), inset 0 -2px 3px rgba(255, 255, 255, 0.25);
-  transition: background-color 0.5s;
 }
-.vm-switch i::after {
-  content: '';
+.vm-sky .vm-switch,
+.vm-paper .vm-switch { --on: #5b2f98; }
+.vm-night .vm-switch { --on: #2f9fe0; }
+.vm-switch b {
   position: absolute;
-  inset: 0.3rem auto 0.3rem 0.3rem;
-  width: 2.65rem;
+  inset: 0.3rem auto auto 0.3rem;
+  display: grid;
+  place-items: center;
+  width: var(--k);
+  height: var(--k);
   border-radius: 99px;
   background: #f4f1f9;
+  color: #3a1c6b;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   box-shadow: 0 5px 10px rgba(20, 5, 45, 0.4), inset 0 -6px 8px rgba(110, 90, 150, 0.35), inset 0 3px 3px #fff;
-  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transform: translateX(calc(var(--m) * (var(--w) - var(--k) - 0.6rem)));
 }
-.vm-switch[aria-checked='true'] i { background: #7a3fbd; }
-.vm-sky .vm-switch[aria-checked='true'] i,
-.vm-paper .vm-switch[aria-checked='true'] i { background: #5b2f98; }
-.vm-night .vm-switch[aria-checked='true'] i { background: #2f9fe0; }
-.vm-switch[aria-checked='true'] i::after { transform: translateX(2.75rem); }
-.vm-switch span { display: grid; }
+.vm-switch b > * { grid-area: 1 / 1; }
+.vm-switch b > svg:first-child { width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke: #7a3fbd; stroke-width: 3.5; stroke-linecap: round; opacity: 0; }
+.vm-switch.is-counting b > svg:first-child { opacity: 1; stroke-dasharray: 1; animation: vm-count var(--seconds) linear forwards; }
+@keyframes vm-count { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 1; } }
+.vm-switch > span { display: grid; }
 .vm-switch em {
   grid-area: 1 / 1;
   align-self: center;
@@ -263,11 +275,10 @@
   font-weight: 550;
   line-height: 1.3;
   color: var(--ink);
-  opacity: 0;
-  transform: translateY(0.5rem);
-  transition: opacity 0.35s, transform 0.35s;
 }
-.vm-switch em.is-on { opacity: 1; transform: none; transition-delay: 0.15s; }
+/* One sentence leaves before the other arrives */
+.vm-switch em:first-child { opacity: calc(1 - var(--m) * 2.4); transform: translateY(calc(var(--m) * -0.6rem)); }
+.vm-switch em:last-child { opacity: calc(var(--m) * 2.4 - 1.4); transform: translateY(calc((1 - var(--m)) * 0.6rem)); }
 
 .vm-points { margin-top: 1.6rem; max-width: 33rem; color: var(--soft); }
 .vm-points li { position: relative; padding: 0.3rem 0 0.3rem 1.6rem; line-height: 1.45; }
@@ -391,10 +402,16 @@
   .vm-team,
   .vm-photos { grid-template-columns: minmax(0, 1fr); }
   .vm-team button { grid-template-columns: 5rem 1fr auto; gap: 1rem; padding-right: 1.25rem; }
-  .vm-switch { grid-template-columns: 5.25rem 1fr; }
-  .vm-switch i { height: 2.85rem; }
-  .vm-switch i::after { width: 2.25rem; }
-  .vm-switch[aria-checked='true'] i::after { transform: translateX(2.4rem); }
+  .vm-switch { --w: 5.5rem; --k: 2.4rem; margin: 0 0 0.5rem; }
+  /* The button stands right under its picture, so both are seen together */
+  .vm-in:has(.vm-switch) > .vm-text,
+  .vm-in:has(.vm-switch) > .vm-show { display: contents; }
+  .vm-in:has(.vm-switch) .vm-show > .vm-tabs { margin-bottom: 1rem; }
+  .vm-in:has(.vm-switch) { row-gap: 0; }
+  .vm-in:has(.vm-switch) > .vm-text > *,
+  .vm-in:has(.vm-switch) > .vm-show > :not(.vm-tabs, .vm-stage) { position: relative; z-index: 2; order: 3; }
+  .vm-in:has(.vm-switch) > .vm-text > :first-child { margin-top: 0.5rem; }
+  .vm-in:has(.vm-switch) > .vm-text > .vm-switch { order: 2; margin-block: 1.25rem 1.75rem; }
   .vm-switch em { font-size: 1.1875rem; }
   .vm-team img { width: 5rem; height: 5rem; }
   .vm-team strong { font-size: 1.2rem; }
