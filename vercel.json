@@ -26,35 +26,7 @@
       "destination": "/clinics/med-spa/index.html"
     },
     {
-      "source": "/(.*)",
-      "has": [
-        {
-          "type": "host",
-          "value": "ads\\\\.vimsenterprise\\\\.com"
-        }
-      ],
-      "destination": "/ads/"
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "host",
-          "value": "ads\\\\.vimsenterprise\\\\.com"
-        }
-      ],
-      "destination": "/ads/index.html"
-    },
-    {
-      "source": "/ads",
-      "destination": "/ads/index.html"
-    },
-    {
-      "source": "/ads/",
-      "destination": "/ads/index.html"
-    },
-    {
-      "source": "/((?!api/|ads/|assets/|images/|.*\\\\..*).*)",
+      "source": "/((?!api/|assets/|images/|.*\\\\..*).*)",
       "destination": "/index.html"
     }
   ]
