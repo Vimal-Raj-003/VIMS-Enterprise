@@ -40,9 +40,14 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
       'VIMS focuses strictly on **Voice AI (Jill-Jill)**, **Custom Web Creation**, **AI Automations**, **MediCore HMS**, and **Academy (Embedded Skills & FDE)**. We do not offer hosting services or NFC cards.'
     );
   }
-  if (/(award|social eagle|summit|ceo|gowtham|gautham|guru|team|about|who)/i.test(q)) {
+  if (/(dental|dentist|med ?spa|medspa|aesthetic)/i.test(q)) {
     sections.push(
-      'VIMS is led by **Gautham Raj M (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
+      'For **US dental clinics and med spas** we build fast clinic websites with 24/7 online booking and AI patient intake. See the page and two demos: https://www.vimsenterprise.com/clinics'
+    );
+  }
+  if (/(award|social eagle|summit|founder|sathya|ceo|gowtham|gautham|guru|team|about|who)/i.test(q)) {
+    sections.push(
+      'VIMS is led by **Sathya M (Founder)**, **Gautham Raj M (CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
     );
     suggestedPage = { label: 'About Leadership & Summit', page: Page.About };
   }

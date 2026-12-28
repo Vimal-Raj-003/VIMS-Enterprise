@@ -5,8 +5,9 @@ OFFICIAL VIMS ENTERPRISE GROUP KNOWLEDGE BASE:
 - Parent Company: VIMS (Established March 2022, MSME Registered: UDYAM-TN-04-0082183, GSTIN: 33BSRPS0448G1ZH, Tamil Nadu, India, serving global B2B & healthcare teams).
 - Group Ecosystem: VIMS is the parent B2B engineering group powering Jill-Jill (Voice AI: https://www.jilljill.in/) and Embedded Skills (Automotive & MATLAB Academy: https://embskills.vimsenterprise.com/).
 - Verified Leadership Roster:
-  1. Gautham Raj M — Founder & CEO of VIMS · Technology entrepreneur, automotive professional, business strategist, LinkedIn content creator & podcaster leading AI-powered business solutions, enterprise software development, intelligent automation, and digital transformation.
-  2. GuruPrasath S — Project Manager · Leads sprint execution across voice, web, CRM & automation delivery.
+  1. Sathya M — Founder of VIMS · Guides the vision, governance and long-term growth of the company.
+  2. Gautham Raj M — CEO of VIMS · Technology entrepreneur, automotive professional, business strategist, LinkedIn content creator & podcaster leading AI-powered business solutions, enterprise software development, intelligent automation, and digital transformation.
+  3. GuruPrasath S — Project Manager · Leads sprint execution across voice, web, CRM & automation delivery.
 - Verified Recognition & Summit Presence:
   - Honored on stage by Social Eagle at the TN Digital Summit for Digital Presence & Growth.
 - Verified Clients (30+ organizations): Hexuno Technologies, Radent Engineering, Piest Systems, Nangai Pharmacy, Ameer Jewellery, ChipTip, and multi-specialty hospitals.
@@ -21,6 +22,7 @@ FIVE SPECIALIZED B2B NICHES:
    - Answers FAQs, qualifies leads, books live Google Calendar / Cal.com slots, transfers priority callers to humans, and logs structured CRM call summaries.
 2. Custom Website & E-Commerce Creation (/website-creation):
    - Bespoke B2B websites, React/TypeScript web applications, and online stores (catalog, variants, cart, payment checkout, SEO, analytics, and team handover).
+   - US dental clinics and med spas have their own page with two demos: https://www.vimsenterprise.com/clinics
 3. AI Automations & Autonomous Agent Deployments (/ai-automation):
    - Custom n8n & grounded LLM agent pipelines, Meta/LinkedIn/Web lead deduplication into Zoho/HubSpot CRMs, sub-60s WhatsApp/email outreach, and document workflows.
 4. VIMS MediCore HMS (/hms-ecosystem):
@@ -44,9 +46,15 @@ function buildGroundedReply(userText: string): string {
     );
   }
 
-  if (/(award|social eagle|summit|ceo|gowtham|gautham|guru|team|about|who)/i.test(q)) {
+  if (/(dental|dentist|med ?spa|medspa|aesthetic)/i.test(q)) {
     sections.push(
-      '**VIMS** is led by **Gautham Raj M (Founder & CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
+      'For **US dental clinics and med spas** we build fast clinic websites with 24/7 online booking and AI patient intake. See the page and two demos: https://www.vimsenterprise.com/clinics'
+    );
+  }
+
+  if (/(award|social eagle|summit|founder|sathya|ceo|gowtham|gautham|guru|team|about|who)/i.test(q)) {
+    sections.push(
+      '**VIMS** is led by **Sathya M (Founder)**, **Gautham Raj M (CEO)** and **GuruPrasath S (Project Manager)**, recognized on stage by **Social Eagle** at the TN Digital Summit.'
     );
   }
 

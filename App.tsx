@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useState, useCallback, useEffect } from 'react';
 import { Page } from './types';
-import { PAGE_META, PAGE_PATHS } from './constants';
+import { PAGE_META, PAGE_PATHS, TEAM_MEMBERS } from './constants';
 import { ThemeProvider } from './contexts/ThemeContext';
 import Navbar, { PLUM_PAGES } from './components/Navbar';
 import Footer from './components/Footer';
@@ -69,7 +69,7 @@ const getPageFromLocation = (): Page => {
 
 const App = () => {
   const [activePage, setActivePage] = useState<Page>(() => getPageFromLocation());
-  const [selectedMemberId, setSelectedMemberId] = useState<string>('gowtham');
+  const [selectedMemberId, setSelectedMemberId] = useState<string>(() => window.history.state?.memberId || TEAM_MEMBERS[0].id);
   const [bookingOpen, setBookingOpen] = useState<boolean>(false);
   const [bookingTopic, setBookingTopic] = useState<string>('');
 
@@ -93,6 +93,7 @@ const App = () => {
     const handlePopState = (event: PopStateEvent) => {
       if (event.state && event.state.page) {
         setActivePage(event.state.page as Page);
+        if (event.state.memberId) setSelectedMemberId(event.state.memberId);
       } else {
         setActivePage(getPageFromLocation());
       }

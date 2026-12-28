@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Page } from '../types';
-import { CORE_PILLARS, GROUP_PLATFORMS } from '../constants';
+import { CLINICS_URL, CORE_PILLARS, GROUP_PLATFORMS } from '../constants';
 import {
   Menu,
   X,
@@ -213,6 +213,15 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
               </AnimatePresence>
             </div>
 
+            <a
+              href={CLINICS_URL}
+              className={`px-4 py-2 rounded-full text-[0.95rem] font-medium whitespace-nowrap transition-colors ${
+                clear ? 'text-white/90 hover:text-white' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              Dental &amp; Med Spa
+            </a>
+
             {[
               { page: Page.Pricing, label: 'Pricing' },
               { page: Page.About, label: 'About' },
@@ -327,6 +336,14 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
                   <span className="text-[11px] text-slate-400">{pillar.badge}</span>
                 </button>
               ))}
+
+              <a
+                href={CLINICS_URL}
+                className="w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+              >
+                <span className="text-sm">Dental &amp; Med Spa</span>
+                <span className="text-[11px] text-slate-400">US clinics</span>
+              </a>
 
               <div className="border-t border-slate-200 dark:border-slate-800 pt-2 mt-2 space-y-1">
                 <button

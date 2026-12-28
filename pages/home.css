@@ -220,6 +220,23 @@
 }
 .vm-logos img { width: auto; height: auto; max-height: 4rem; max-width: 12rem; object-fit: contain; }
 
+/* ---- clinics: two phones standing in the same space ---- */
+.vm-phones { position: relative; z-index: 2; display: flex; justify-content: center; gap: clamp(1rem, 3vw, 2.75rem); perspective: 1500px; }
+.vm-phones a { flex: 0 1 15.5rem; min-width: 0; transform: rotateY(-17deg) rotateX(3deg); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.vm-phones a + a { margin-top: 3.25rem; }
+.vm-phones a:hover,
+.vm-phones a:focus-visible { transform: rotateY(-4deg) rotateX(0deg) translateY(-6px); }
+.vm .vm-phones a:focus-visible { border-radius: 2.25rem; }
+.vm-phones img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0.55rem solid #1d0f38;
+  border-radius: 2.25rem;
+  box-shadow: 0.35rem 0.1rem 0 #0d0520, 1.6rem 2.2rem 2.8rem -1.1rem rgba(29, 8, 60, 0.45);
+}
+.vm-phones span { display: flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; margin-top: 1.1rem; font-size: 1.0625rem; font-weight: 600; }
+
 /* ---- people ---- */
 .vm-team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: 3rem; align-items: stretch; }
 .vm-team button {
@@ -239,9 +256,11 @@
   border-color: color-mix(in srgb, var(--ink) 26%, transparent);
   box-shadow: 0 12px 28px -12px rgba(20, 20, 70, 0.2);
 }
-.vm-team svg { transition: transform 0.25s; flex-shrink: 0; }
-.vm-team button:hover svg { transform: translateX(5px); }
-.vm-team img {
+.vm-team button:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.vm-team > button > svg:last-child { transition: transform 0.25s; flex-shrink: 0; }
+.vm-team button:hover > svg:last-child { transform: translateX(5px); }
+.vm-team img,
+.vm-team .portrait-initials {
   width: 6.75rem;
   height: 6.75rem;
   border-radius: 1rem;
@@ -466,7 +485,8 @@
   .vm-in:has(.vm-switch) > .vm-text > :first-child { margin-top: 0.5rem; }
   .vm-in:has(.vm-switch) > .vm-text > .vm-switch { order: 2; margin-block: 1.25rem 1.75rem; }
   .vm-switch em { font-size: 1.1875rem; }
-  .vm-team img { width: 5rem; height: 5rem; }
+  .vm-team img,
+  .vm-team .portrait-initials { width: 5rem; height: 5rem; }
   .vm-team strong { font-size: 1.2rem; }
   .vm-actions .vm-btn { flex: 1 1 100%; }
 }

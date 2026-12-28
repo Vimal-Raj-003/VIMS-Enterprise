@@ -34,7 +34,7 @@ export interface TeamMember {
   role: string;
   badge: string;
   headline?: string;
-  imageUrl: string;
+  imageUrl?: string;
   shortBio: string;
   description: string;
   bioParagraphs?: string[];
@@ -42,7 +42,7 @@ export interface TeamMember {
   focusAreas?: FocusArea[];
   experience: string;
   vision?: string;
-  email: string;
+  email?: string;
   phone?: string;
   whatsappUrl?: string;
   linkedin?: string;

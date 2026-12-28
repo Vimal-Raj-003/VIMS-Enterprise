@@ -15,6 +15,7 @@ export const GROUP_PLATFORMS = {
 
 export const COMPANY_CONTACT = {
   companyName: 'VIMS',
+  founderName: 'Sathya M',
   ceoName: 'Gautham Raj M',
   pmName: 'GuruPrasath S',
   email: 'gauthamraj@vimsenterprise.com',
@@ -125,6 +126,9 @@ export const CORE_PILLARS: SolutionPillarMeta[] = [
   },
 ];
 
+/** The separate landing page for US dental clinics and med spas (public/clinics) */
+export const CLINICS_URL = '/clinics';
+
 export const PAGE_PATHS: Record<Page, string> = {
   [Page.Home]: '/',
   [Page.VoiceAgents]: '/ai-voice-agents',
@@ -203,19 +207,53 @@ export const CLIENT_FEEDBACK = [
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
+    id: 'sathya',
+    name: 'Sathya M',
+    role: 'Founder of VIMS',
+    badge: 'Founder',
+    shortBio: 'Founded VIMS and guides its vision, governance and long-term growth.',
+    description:
+      'Sathya M is the Founder of VIMS, the technology group behind Jill-Jill voice AI, MediCore hospital software, custom websites, AI automation and the Embedded Skills academy.',
+    bioParagraphs: [
+      'Sathya M is the Founder of VIMS, the technology group behind Jill-Jill voice AI, MediCore hospital software, custom websites, AI automation and the Embedded Skills academy.',
+      'As Founder, Sathya M guides the long-term direction of the company: the vision it works towards, the markets it serves and the standards every delivery is held to.',
+      'CEO Gautham Raj M leads the business, and Project Manager GuruPrasath S leads delivery. Direction, management and delivery each have one accountable person.',
+    ],
+    expertise: ['Vision & Long-Term Strategy', 'Governance & Accountability', 'Leadership & Culture', 'Growth & Investment'],
+    focusAreas: [
+      {
+        title: 'Vision & Long-Term Strategy',
+        description: 'Setting where the company is going and which opportunities it takes on.',
+      },
+      {
+        title: 'Governance & Accountability',
+        description: 'Keeping responsibilities clear and major decisions well considered.',
+      },
+      {
+        title: 'Leadership & Culture',
+        description: 'Supporting the leadership team and the way people at VIMS work together.',
+      },
+      {
+        title: 'Growth & Investment',
+        description: 'Guiding how the company grows and where it puts its resources.',
+      },
+    ],
+    experience: '',
+  },
+  {
     id: 'gowtham',
     name: 'Gautham Raj M',
-    role: 'Founder & CEO of VIMS',
-    badge: 'Founder & CEO',
+    role: 'CEO of VIMS',
+    badge: 'CEO',
     headline:
       'Technology Entrepreneur | Automotive Professional | Business Strategist | LinkedIn Content Creator | Podcaster',
     imageUrl: '/images/brand/gowtham-ceo.webp',
     shortBio:
       'Leads AI-powered business solutions, enterprise software, and digital transformation across healthcare, automotive, and commerce.',
     description:
-      'Gautham Raj M is the Founder and CEO of VIMS, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
+      'Gautham Raj M is the CEO of VIMS, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
     bioParagraphs: [
-      'Gautham Raj M is the Founder and CEO of VIMS, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
+      'Gautham Raj M is the CEO of VIMS, a technology-driven company focused on AI-powered business solutions, enterprise software development, intelligent automation and digital transformation.',
       'With a professional background in automotive engineering and technology, Gautham Raj M brings together engineering expertise, business strategy and entrepreneurial thinking to develop innovative solutions for modern businesses.',
       'At VIMS, he leads business strategy, product innovation, business development, strategic partnerships and technology initiatives. His focus is on helping businesses leverage Artificial Intelligence (AI), software solutions and automation to improve operational efficiency, strengthen their digital presence and create new growth opportunities.',
       'Beyond entrepreneurship, Gautham Raj M is an active LinkedIn content creator, working professional and podcast host. He enjoys connecting with entrepreneurs, business leaders, technology professionals and industry experts to exchange ideas, explore opportunities and share knowledge.',
@@ -345,7 +383,7 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
   [Page.About]: {
     title: 'About VIMS — Leadership, Story & Summit Recognition',
     description:
-      'Meet Founder & CEO Gautham Raj M, Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
+      'Meet Founder Sathya M, CEO Gautham Raj M and Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
   },
   [Page.Pricing]: {
     title: 'Pricing & Packages | VIMS',

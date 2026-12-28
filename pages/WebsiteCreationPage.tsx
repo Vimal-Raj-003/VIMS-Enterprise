@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import HeroSection from '../components/HeroSection';
+import { CLINICS_URL } from '../constants';
 import {
   CheckCircle2,
   ArrowRight,
@@ -112,6 +113,12 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
             <h2 className="mt-2 text-3xl sm:text-4xl font-display font-bold text-slate-900 dark:text-white">
               Select the Digital Platform Your Business Needs
             </h2>
+            <p className="mt-3 text-slate-600 dark:text-slate-300">
+              Run a US dental clinic or med spa?{' '}
+              <a href={CLINICS_URL} className="font-semibold text-[#5B2F98] dark:text-violet-300 underline underline-offset-4">
+                See the clinics page
+              </a>
+            </p>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

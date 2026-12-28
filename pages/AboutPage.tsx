@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import HeroSection from '../components/HeroSection';
+import Portrait from '../components/Portrait';
 import { TEAM_MEMBERS, COMPANY_CONTACT, SUMMIT_GALLERY, GROUP_PLATFORMS } from '../constants';
 import {
   Award,
@@ -93,7 +94,7 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto gap-8 lg:gap-10">
             {TEAM_MEMBERS.map((member) => (
               <div
                 key={member.id}
@@ -102,7 +103,8 @@ const AboutPage: React.FC<AboutPageProps> = ({ onProfileClick, onOpenBooking }) 
               >
                 <div className="space-y-4">
                   <div className="relative overflow-hidden rounded-2xl">
-                    <img
+                    <Portrait
+                      name={member.name}
                       src={member.imageUrl}
                       alt={`${member.name} — ${member.role}`}
                       className="w-full aspect-[4/4.2] object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Linkedin, Mail, ArrowLeft, Calendar, CheckCircle2, MessageSquare, Phone, Compass } from 'lucide-react';
 import { TEAM_MEMBERS } from '../constants';
+import Portrait from '../components/Portrait';
 
 interface TeamProfilePageProps {
   memberId: string;
@@ -28,7 +29,8 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 lg:sticky lg:top-28 space-y-5">
-            <img
+            <Portrait
+              name={member.name}
               src={member.imageUrl}
               alt={member.name}
               className="w-full aspect-square rounded-2xl object-cover object-top shadow-md"
@@ -43,14 +45,16 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
               <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mt-0.5">{member.role}</p>
             </div>
 
-            <div className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800">
-              <a
-                href={`mailto:${member.email}`}
-                className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 hover:text-[#5B2F98]"
-              >
-                <Mail size={15} className="text-[#5B2F98] shrink-0" />
-                <span className="truncate">{member.email}</span>
-              </a>
+            <div className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-slate-800 empty:hidden">
+              {member.email ? (
+                <a
+                  href={`mailto:${member.email}`}
+                  className="flex items-center gap-2.5 text-xs text-slate-700 dark:text-slate-300 hover:text-[#5B2F98]"
+                >
+                  <Mail size={15} className="text-[#5B2F98] shrink-0" />
+                  <span className="truncate">{member.email}</span>
+                </a>
+              ) : null}
               {member.phone ? (
                 <a
                   href={`tel:${member.phone.replace(/\s+/g, '')}`}
@@ -86,11 +90,11 @@ const TeamProfilePage: React.FC<TeamProfilePageProps> = ({ memberId, onBack, onO
 
             <button
               type="button"
-              onClick={() => onOpenBooking(`Consultation with ${member.name}`)}
+              onClick={() => onOpenBooking(member.email ? `Consultation with ${member.name}` : '')}
               className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white text-xs font-semibold transition-all shadow-sm"
             >
               <Calendar size={14} />
-              <span>Schedule Call with {member.name.split(' ')[0]}</span>
+              <span>{member.email ? `Schedule Call with ${member.name.split(' ')[0]}` : 'Book a Call with VIMS'}</span>
             </button>
           </div>
 

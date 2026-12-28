@@ -1,7 +1,7 @@
 import React from 'react';
 import { ShieldCheck, Award, ExternalLink } from 'lucide-react';
 import { Page } from '../types';
-import { COMPANY_CONTACT, CORE_PILLARS, GROUP_PLATFORMS } from '../constants';
+import { CLINICS_URL, COMPANY_CONTACT, CORE_PILLARS, GROUP_PLATFORMS } from '../constants';
 
 interface FooterProps {
   onNavigate: (page: Page) => void;
@@ -66,6 +66,14 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   </button>
                 </li>
               ))}
+              <li>
+                <a
+                  href={CLINICS_URL}
+                  className="text-sm text-slate-600 dark:text-slate-400 hover:text-[#5B2F98] dark:hover:text-white transition-colors"
+                >
+                  US Dental &amp; Med Spa
+                </a>
+              </li>
               <li>
                 <button
                   type="button"

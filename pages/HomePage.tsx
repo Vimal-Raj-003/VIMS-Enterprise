@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { Page } from '../types';
+import Portrait from '../components/Portrait';
 import {
   CLIENT_FEEDBACK,
+  CLINICS_URL,
   COMPANY_CONTACT,
   GROUP_PLATFORMS,
   SUMMIT_GALLERY,
@@ -223,6 +225,37 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
         </div>
       </section>
 
+      <section className="vm-sec vm-mist" id="clinics">
+        <div className="vm-in vm-clinics">
+          <div className="vm-text">
+            <h2>For US dental clinics and med spas</h2>
+            <p className="vm-lead">
+              Patients look for a clinic after hours, and a missed call goes to a competitor. We build fast clinic
+              websites with 24/7 online booking and AI patient intake.
+            </p>
+            <div className="vm-actions">
+              <a className="vm-btn vm-btn-main" href={CLINICS_URL}>
+                See the clinics page
+              </a>
+            </div>
+          </div>
+          <div className="vm-phones">
+            {[
+              { href: `${CLINICS_URL}/dental`, src: '/clinics/shots/dental-phone.webp', name: 'Dental demo' },
+              { href: `${CLINICS_URL}/med-spa`, src: '/clinics/shots/med-spa-phone.webp', name: 'Med spa demo' },
+            ].map((d) => (
+              <a key={d.href} href={d.href}>
+                <img src={d.src} alt="" width={480} height={960} loading="lazy" />
+                <span>
+                  {d.name}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="vm-sec vm-paper">
         <div className="vm-in vm-flip">
           <div className="vm-text">
@@ -324,7 +357,7 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
                 type="button"
                 onClick={() => (onViewLeader ? onViewLeader(m.id) : onNavigate(Page.About))}
               >
-                <img src={m.imageUrl} alt="" loading="lazy" />
+                <Portrait name={m.name} src={m.imageUrl} loading="lazy" />
                 <span>
                   <strong>{m.name}</strong>
                   {m.badge}
