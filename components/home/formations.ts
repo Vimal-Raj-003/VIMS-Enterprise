@@ -74,8 +74,8 @@ const vShape = (o: Float32Array, w: number, h: number, t: number) => {
   const tall = Math.min(h * 0.43, w * 0.4);
   const floor = Math.min(h / 2, 74 * s);
   person(o, 0, t, { who: 1, x: -58 * s, y: floor, z: 40, s: tall, look: 1, pose: 'point', top: BLUE });
-  person(o, 1, t, { who: 2, x: 47 * s, y: floor, z: 50, s: tall * 0.94, look: -1, pose: 'tablet', top: SILVER, legs: BLUE_DEEP });
-  person(o, 2, t, { who: 8, x: 68 * s, y: floor, z: 30, s: tall, look: 0, pose: 'raise', top: LILAC });
+  person(o, 1, t, { who: 2, x: Math.min(47 * s, w / 2 - tall * 0.52), y: floor, z: 70, s: tall * 0.94, look: -1, pose: 'tablet', top: SILVER, legs: BLUE_DEEP });
+  person(o, 2, t, { who: 8, x: Math.min(68 * s, w / 2 - tall * 0.2), y: floor, z: 10, s: tall, look: 0, pose: 'raise', top: LILAC });
   nothing(o);
   const groove = (row: number, ax: number, ay: number, bx: number, by: number, r: number) =>
     put(

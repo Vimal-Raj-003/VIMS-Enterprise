@@ -168,7 +168,7 @@ const journey: Scene = (o, w, h, t) => {
   for (let i = 0; i < 24; i++) {
     const x = (i / 23 - 0.5) * w * 0.98;
     const done = x < px;
-    put(o, i, x, floor + h * 0.085, w * 0.008, Math.min(w * 0.011, 8), done ? BLUE : PLUM, 0, { z: 60, thick: 0.6, shadow: 0.5 });
+    put(o, i, x, floor - Math.min(w * 0.011, 8) * 0.6, w * 0.008, Math.min(w * 0.011, 8), done ? BLUE : PLUM, 0, { z: 185, thick: 0.6, shadow: 0 });
   }
   STOPS.forEach((s, k) => {
     const x = s * w;
@@ -180,7 +180,7 @@ const journey: Scene = (o, w, h, t) => {
     rod(o, 26 + k * 4, [x + wide * 0.8, y, -10], [x + wide * 0.8, floor, -10], tall * 0.032, STEEL);
     put(o, 27 + k * 4, x + wide * 0.45, y - tall * 0.13, tall * 0.035, tall * 0.05, lit ? LAMP : LILAC, Math.PI / 2, { z: 0, thick: 0.5 });
   });
-  person(o, 0, t, { who: 4, x: px, y: floor + h * 0.06, z: 80, s: tall * fade, look: 1, pose: 'stand', top: LILAC, legs: PLUM, walk: t * 5 });
+  person(o, 0, t, { who: 4, x: px, y: floor, z: 120, s: tall * fade, look: 1, pose: 'stand', top: LILAC, legs: PLUM, walk: t * 5 });
   person(o, 1, t, { who: 3, x: STOPS[1] * w - w * 0.02, y: floor, z: -40, s: tall, look: 0, pose: 'tablet', top: BLUE, legs: BLUE_DEEP });
   person(o, 2, t, { who: 6, x: STOPS[3] * w - w * 0.02, y: floor, z: -40, s: tall, look: 0, pose: 'talk', top: BLUE });
   nothing(o);
@@ -288,7 +288,7 @@ const plans: Scene = (o, w, h, t) => {
       });
     }
   });
-  person(o, 0, t, { who: 7, x: -w * 0.405, y: floor + h * 0.02, z: 50, s: Math.min(h * 0.62, w * 0.36), look: 1, pose: 'point', top: BLUE });
+  person(o, 0, t, { who: 7, x: -w * 0.405, y: floor, z: 50, s: Math.min(h * 0.62, w * 0.36), look: 1, pose: 'point', top: BLUE });
   nobody(o, 1);
   nothing(o);
   hideGroove(o);

@@ -4,6 +4,7 @@
  * where somebody stands, where they look and what they do (see kit.ts); the
  * arms and legs are worked out here, so they always stay joined.
  */
+import { CAST_V, SHADOW_F } from './light';
 import { CAST, CREW, PEOPLE, RGB, SPAN, STRIDE, hex } from './kit';
 
 type Vec = [number, number, number];
@@ -150,7 +151,7 @@ export const pose = (rows: Float32Array, slot: number, out: Float32Array, pills:
     pills[n + 5] = 1;
     pills[n + 6] = Math.atan2(b[1] - a[1], b[0] - a[0]);
     pills[n + 8] = 1e4;
-    pills[n + 10] = 0.5 * rows[k + 10];
+    pills[n + 10] = 0.16 * rows[k + 10];
     pills[n + 11] = rows[k + 11];
     for (let q_ = 0; q_ < 3; q_++) pills[n + 12 + q_] = c < 0 ? PEOPLE[0].skin[q_] : rows[g + c + q_];
   };
@@ -175,6 +176,7 @@ layout(location=3) in float open; // how much light reaches the spot
 uniform vec4 bone[48];
 uniform vec4 root; uniform vec2 tilt; uniform vec2 view; uniform float q; uniform vec3 shape;
 out vec3 n; out vec3 rest; out float ao; flat out int mat; flat out int part;
+${CAST_V}
 void main(){
   int b=int(K.x+.5)*3; vec4 h=vec4(P/q,1.);
   rest=h.xyz; mat=int(K.y+.5); part=b/3; ao=open;
@@ -187,7 +189,7 @@ void main(){
   m=vec3(m.x*cy+m.z*sy,m.y,-m.x*sy+m.z*cy); n=vec3(m.x,m.y*cx-m.z*sx,m.y*sx+m.z*cx);
   float k=${EYE}./(${EYE}.-root.z);
   vec2 at=root.xy+p.xy*k*(1.+p.z/${EYE}.);
-  gl_Position=vec4(at.x/view.x*2.-1.,1.-at.y/view.y*2.,-(root.z+p.z)/2400.,1.);
+  gl_Position=seen(at,root.z+p.z,view,true);
 }`;
 
 /** Each part of a person only runs its own code: a sleeve does not have to work out a face */
@@ -198,7 +200,9 @@ in vec3 n; in vec3 rest; in float ao; flat in int mat; flat in int part;
 uniform vec3 paint[12]; uniform vec3 iris; uniform vec2 extra; /* freckles, knitted */ uniform vec2 light;
 uniform vec4 mood;  // smile, mouth open, eyelids, grey
 uniform vec4 gaze;  // look x y, beard, lashes
+uniform float here; // people fade in as they walk in
 out vec4 o;
+${SHADOW_F}
 float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));}
 void main(){
@@ -291,7 +295,7 @@ void main(){
   base=mix(base,vec3(dot(base,vec3(.3,.55,.15)))*vec3(.98,.95,1.06),mood.w);
   vec3 L=normalize(vec3(light,.95));
   float d=dot(N,L), wrap=mat==0?.42:.25;
-  float lit=smoothstep(-wrap,1.,d);
+  float lit=smoothstep(-wrap,1.,d)*mix(.34,1.,sunlight(1.8));
   float open=mix(.38,1.,ao);
   vec3 sky=mix(vec3(.30,.22,.42),vec3(.62,.60,.70),.5-.5*N.y);
   vec3 col=base*(sky*open*.86+vec3(.98,.94,.90)*lit*mix(.62,1.,ao));
@@ -305,7 +309,7 @@ void main(){
   col+=rim*mix(vec3(.24,.20,.36),base,.35)*(.55-.35*N.y);
   // Bright places keep their colour
   vec3 hi=.72+.28*(1.-exp(-(col-.72)/.28)); col=mix(col,hi,step(.72,col));
-  o=vec4(col,1.);
+  o=vec4(col*here,here);
 }`;
 
 interface Model {
@@ -380,12 +384,14 @@ export const crewPainter = (gl: WebGL2RenderingContext, build: (vs: string, fs: 
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.index, gl.STATIC_DRAW);
   gl.bindVertexArray(null);
-  const names = ['bone', 'root', 'tilt', 'view', 'q', 'paint', 'light', 'mood', 'gaze', 'shape', 'iris', 'extra'];
+  const names = ['bone', 'root', 'tilt', 'view', 'q', 'paint', 'light', 'mood', 'gaze', 'shape', 'iris', 'extra', 'here'];
   const places = programs.map((p) => Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(p, n)])));
   const colours = new Float32Array(36);
   const set = (i: number, c: RGB | Float32Array) => colours.set(c, i * 3);
 
-  return (rows: Float32Array, bones: Float32Array[], grown: number, vw: number, ch: number, lx: number, ly: number) => {
+  const lit = programs.map((p) => ({ p, lamp: gl.getUniformLocation(p, 'lamp'), slope: gl.getUniformLocation(p, 'slope'), rich: gl.getUniformLocation(p, 'rich') }));
+
+  const paint = (rows: Float32Array, bones: Float32Array[], grown: number, vw: number, ch: number, lx: number, ly: number) => {
     gl.bindVertexArray(vao);
     for (let slot = 0; slot < CREW; slot++) {
       const k = (CAST + slot * SPAN) * STRIDE;
@@ -415,6 +421,7 @@ export const crewPainter = (gl: WebGL2RenderingContext, build: (vs: string, fs: 
         gl.uniform2f(at.view, vw, ch);
         gl.uniform2f(at.light, lx, ly);
         gl.uniform1f(at.q, m.q);
+        gl.uniform1f(at.here, Math.min(1, rows[k + 11]));
         gl.uniform3fv(at.shape, who.shape);
         gl.uniform3fv(at.iris, who.eyes);
         gl.uniform2f(at.extra, who.freckles, who.body === 1 || who.body === 5 ? 1 : 0);
@@ -432,4 +439,5 @@ export const crewPainter = (gl: WebGL2RenderingContext, build: (vs: string, fs: 
     }
     gl.bindVertexArray(null);
   };
+  return { lit, paint };
 };

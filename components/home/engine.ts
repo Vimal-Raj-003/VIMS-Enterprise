@@ -3,6 +3,7 @@ import {
   SceneState, SiteLayout, StageName, write,
 } from './formations';
 import { SKELETON, crewPainter, loadPeople, pose } from './people';
+import { CAST_V, SHADOW_F, SHADOW_SIZE } from './light';
 
 /** Same distance as the CSS perspective of the labels, so both tilt together */
 const EYE = 1400;
@@ -20,6 +21,7 @@ layout(location=0) in vec4 a0; // direction, how far out, which end
 layout(location=1) in vec3 a1; // height, normal out, normal up
 ${INST}
 out vec3 n; out vec2 l; flat out vec4 vb; flat out vec4 vd; flat out vec4 ve; flat out float va;
+${CAST_V}
 void main(){
   float r=B.x, h=A.w;
   vec2 core=vec2(a0.w*h,0.), rim=core+a0.xy*r, dir=a0.xy;
@@ -48,7 +50,7 @@ void main(){
   float k=${EYE}./(${EYE}.-A.z);
   vec2 at=A.xy+p.xy*k*(1.+p.z/${EYE}.);
   n=N; vb=vec4(h,r,0.,0.); vd=D; ve=E; va=C.w;
-  gl_Position=vec4(at.x/view.x*2.-1., 1.-at.y/view.y*2., -(A.z+p.z)/2400., 1.);
+  gl_Position=seen(at,A.z+p.z,view,B.x>.05&&C.w>.3);
 }`;
 
 const BODY_F = `#version 300 es
@@ -56,9 +58,18 @@ precision highp float;
 in vec3 n; in vec2 l; flat in vec4 vb; flat in vec4 vd; flat in vec4 ve; flat in float va;
 uniform vec2 light;
 out vec4 o;
+${SHADOW_F}
+/** The room as a shiny surface sees it: a wide soft lamp above, a window at the side, plum below */
+vec3 studio(vec3 R){
+  float up=-R.y;
+  vec3 c=mix(vec3(.17,.10,.30),vec3(.50,.52,.74),smoothstep(-.5,.9,up));
+  float lamp=smoothstep(.46,.74,up)*smoothstep(.95,.55,abs(R.x-light.x*.5))*smoothstep(-.35,.45,R.z+.3);
+  float side=smoothstep(-.50,-.92,R.x)*smoothstep(.75,.05,abs(R.y+.12));
+  return c+lamp*vec3(1.05,1.03,1.08)+side*vec3(.42,.34,.62);
+}
 void main(){
   if(va<.004||vb.y<.05) discard;
-  vec3 N=normalize(n); if(N.z<0.) N=-N;
+  vec3 N=normalize(vec3(n.xy,max(n.z,0.)+1e-4));
   vec3 base=vd.rgb;
   if(vd.a>.01){
     float t=clamp(l.x/(vb.x+vb.y)*.5+.5,0.,1.);
@@ -68,17 +79,18 @@ void main(){
   float g=dot(base,vec3(.3,.55,.15));
   base=mix(base,vec3(.60,.57,.68)*(.62+g*.6),ve.y*.92);
   vec3 L=normalize(vec3(light,.9));
-  float d=dot(N,L);
-  vec3 col=base*(.40+.74*smoothstep(-.35,1.,d));
+  float d=dot(N,L), sun=sunlight(2.2);
+  float open=.5-.5*N.y;
+  vec3 col=base*(mix(vec3(.36,.31,.50),vec3(.60,.59,.63),open)+vec3(.66,.645,.62)*smoothstep(-.35,.92,d)*mix(.44,1.,sun));
+  // Light that has gone through the edge of the capsule
+  col+=base*base*.22*smoothstep(.75,.1,N.z)*open;
   vec3 R=2.*N.z*N-vec3(0.,0.,1.);
-  // a big soft light above, a strip on the left and plum light from below
-  float shine=1.-ve.x*.72;
-  float key=shine*smoothstep(.70,.93,dot(R,normalize(vec3(light.x*.9,light.y-.25,.42))));
-  float strip=shine*smoothstep(.80,.97,dot(R,normalize(vec3(-.93,-.12,.18))));
-  float under=max(N.y,0.);
-  col+=key*mix(vec3(.50),base+.25,.35)+strip*vec3(.34,.26,.50);
-  col+=under*under*vec3(.10,.03,.20)*.8;
-  col+=pow(1.-N.z,3.)*vec3(.16,.13,.24);
+  float shine=1.-ve.x*.80;
+  float edge=.055+.60*pow(1.-N.z,4.);
+  vec3 room=studio(R);
+  col=mix(col,room,edge*shine*.75)+max(room-.60,0.)*shine*.62*mix(.35,1.,sun);
+  // Bright places keep their colour instead of burning out
+  col=mix(col,.80+.20*(1.-exp(-(col-.80)/.20)),step(.80,col));
   o=vec4(col*va,va);
 }`;
 
@@ -109,15 +121,58 @@ void main(){
   o=vec4(.055,.015,.13,1.)*(a*a*.44*vc.z*vc.w/(1.+max(va.z,0.)*.006));
 }`;
 
+/** The floor: a pool of light, the shadows of everything above it, and a dark touch under each foot */
+const FLOOR_V = `#version 300 es
+layout(location=0) in vec2 q;
+uniform vec2 view; uniform vec4 at_; // centre, half width, height of the floor
+uniform vec4 turn; // tilt x, tilt y, distance
+out vec2 w;
+${CAST_V}
+void main(){
+  vec3 p=vec3(q.x*at_.z, at_.w, mix(-300.,230.,q.y*.5+.5)); w=p.xz;
+  float cy=cos(turn.y), sy=sin(turn.y), cx=cos(turn.x), sx=sin(turn.x);
+  p=vec3(p.x*cy+p.z*sy, p.y, -p.x*sy+p.z*cy);
+  p=vec3(p.x, p.y*cx-p.z*sx, p.y*sx+p.z*cx+turn.z);
+  float k=(${EYE}.-p.z)/${EYE}.;
+  gl_Position=seen(at_.xy+p.xy/k,p.z,view,true); gl_Position.xyz*=k; gl_Position.w=k; gl_Position.z=0.;
+}`;
+const FLOOR_F = `#version 300 es
+precision highp float;
+in vec2 w; uniform vec4 at_; uniform vec3 feet[3]; uniform vec3 power; // light, shadow, where the floor begins
+out vec4 o;
+${SHADOW_F}
+void main(){
+  vec2 e=vec2(w.x/at_.z, (w.y+20.)/250.);
+  float far=dot(e,e);
+  if(far>1.) discard;
+  float fade=(1.-far)*(1.-far);
+  float touch=0.;
+  for(int i=0;i<3;i++) if(feet[i].z>1.){ vec2 d=(w-feet[i].xy)/(feet[i].z*vec2(.135,.085)); touch=max(touch,exp(-dot(d,d))); }
+  float here=smoothstep(power.z-30.,power.z+50.,w.y);
+  float dark=here*max((1.-sunlight(7.))*.50*smoothstep(0.,.35,1.-far),touch*.62)*power.y;
+  float glow=here*fade*power.x*(1.-dark);
+  o=vec4(vec3(.055,.015,.13)*dark+vec3(glow),min(1.,dark+glow));
+}`;
+
 const clamp01 = (n: number) => (n < 0 ? 0 : n > 1 ? 1 : n);
-/** Towards the goal at a steady pace, and faster the further the scroll is ahead */
-const follow = (n: number, goal: number, dt: number, seconds: number) => Math.min(goal, n + dt * (1 / seconds + (goal - n) * 3));
+/** A weight on a spring that never overshoots: movement starts and ends softly, however the wheel steps */
+interface Spring { at: number; speed: number }
+const pull = (p: Spring, goal: number, dt: number, stiff: number, lead: number) => {
+  const to = Math.max(p.at - lead, Math.min(p.at + lead, goal));
+  const n = Math.max(1, Math.ceil(dt / 0.012));
+  for (let i = 0; i < n; i++) {
+    p.speed += (stiff * stiff * (to - p.at) - 2 * stiff * p.speed) * (dt / n);
+    p.at += p.speed * (dt / n);
+  }
+  if (Math.abs(goal - p.at) < 0.012 && p.speed < 0.25) Object.assign(p, { at: goal, speed: 0 });
+  return p.at;
+};
 const smooth = (n: number) => n * n * n * (n * (n * 6 - 15) + 10);
 
 /** A pill with a soft, flat top: rings of points from the middle of the top to the middle of the back */
 const buildMesh = () => {
-  const around = 18;
-  const down = 16;
+  const around = 26;
+  const down = 18;
   const verts: number[] = [];
   const index: number[] = [];
   const ring = (around + 1) * 2;
@@ -156,6 +211,29 @@ interface Stage {
   h: number;
 }
 
+/** What this machine can draw smoothly; learned once and kept for every page of the visit */
+const able = { rich: true, quality: 1 };
+
+/** What the drawing has to know about one scene */
+interface Room {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** Height of the floor, or NaN where people stand on something else */
+  floor: number;
+  /** Depth where the floor begins: a web page or a phone stands on it and hides what lies behind */
+  back: number;
+  /** People stand on a floor half-way up, with capsules below it */
+  split: boolean;
+  tilt: [number, number, number];
+  /** Where people stand: x, z, size */
+  feet: Float32Array;
+  dark: boolean;
+  /** 0 while the scene is still coming in */
+  lit: number;
+}
+
 export interface Engine {
   destroy: () => void;
 }
@@ -180,7 +258,7 @@ export const startEngine = (
   let vh = 0;
   let ch = 0;
   let dpr = 1;
-  let quality = 1;
+  let quality = able.quality;
   let wrapH = 0;
   let alive = true;
 
@@ -219,12 +297,14 @@ export const startEngine = (
   const outline = new Float32Array(CREW * SPAN * STRIDE);
   const bones = Array.from({ length: CREW }, () => new Float32Array(SKELETON));
   let paintCrew: ReturnType<typeof crewPainter> | null = null;
-  /** People grow into place once their models have arrived */
+  /** People appear once their models have arrived */
   let grown = 0;
   let crewState: 'loading' | 'models' | 'simple' = 'loading';
   const crewRows = CREW * SPAN;
   let wipe: () => void = () => {};
-  let draw: (lx: number, ly: number) => void = () => {};
+  let draw: (lx: number, ly: number, room: Room) => void = () => {};
+  /** True shadows and the floor's shadow picture; the first thing a slow machine gives up */
+  let rich = able.rich;
 
   const program = (vs: string, fs: string) => {
     const p = gl!.createProgram()!;
@@ -277,6 +357,30 @@ export const startEngine = (
     const u = {
       view: uni(body, 'view'), light: uni(body, 'light'), sview: uni(shade, 'view'),
     };
+    // The lamp's picture: how far away the nearest thing is, seen from the lamp
+    const picture = (size: number) => {
+      const t = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, size, size);
+      for (const [k, v] of [
+        [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+        [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+        [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL],
+      ]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+      return t;
+    };
+    const lampPicture = picture(SHADOW_SIZE);
+    const blank = picture(1);
+    const lampFrame = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, lampFrame);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, lampPicture, 0);
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) rich = false;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+    const floor = program(FLOOR_V, FLOOR_F);
+    const f = Object.fromEntries(['view', 'at_', 'turn', 'feet', 'power'].map((n) => [n, uni(floor, n)]));
+    const lampOf = (p: WebGLProgram) => ({ p, lamp: uni(p, 'lamp'), slope: uni(p, 'slope'), rich: uni(p, 'rich') });
+    const lit = [lampOf(body), lampOf(floor)];
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.clearColor(0, 0, 0, 0);
@@ -286,7 +390,7 @@ export const startEngine = (
       gl.depthMask(true);
       gl.clear(gl.COLOR_BUFFER_BIT);
     };
-    draw = (lx, ly) => {
+    draw = (lx, ly, room) => {
       // The channel first, then people and things, then the forty
       ordered.set(rows.subarray(GROOVE * STRIDE), 0);
       ordered.set(outline, 2 * STRIDE);
@@ -295,13 +399,55 @@ export const startEngine = (
       gl.bindBuffer(gl.ARRAY_BUFFER, inst);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, ordered);
 
-      gl.useProgram(body);
-      gl.uniform2f(u.view, vw, ch);
-      gl.uniform2f(u.light, lx, ly);
+      const half = Math.max(room.w, room.h) * 0.72 + 60;
+      const slope: [number, number] = [lx * 0.95, ly * 1.75];
+      const under = (casting: boolean) => {
+        for (const q of [...lit, ...(paintCrew?.lit ?? [])]) {
+          gl.useProgram(q.p);
+          gl.uniform4f(q.lamp, room.x, room.y, 1 / half, casting ? 1 : 0);
+          gl.uniform2f(q.slope, slope[0], slope[1]);
+          // What hangs below the floor gets no shadow through it
+          gl.uniform1f(q.rich, rich && !casting && !(room.split && q.p === body) ? 1 : 0);
+        }
+        gl.bindTexture(gl.TEXTURE_2D, rich && !casting ? lampPicture : blank);
+      };
+      const solid = crewState === 'simple' ? 2 : 2 + crewRows;
+      const from = (row: number) => {
+        gl.bindVertexArray(bodyVao);
+        gl.bindBuffer(gl.ARRAY_BUFFER, inst);
+        for (let k = 0; k < 5; k++) gl.vertexAttribPointer(k + 2, 4, gl.FLOAT, false, STRIDE * 4, row * STRIDE * 4 + k * 16);
+      };
+      const things = () => {
+        gl.useProgram(body);
+        gl.uniform2f(u.view, vw, ch);
+        gl.uniform2f(u.light, lx, ly);
+        from(solid);
+        gl.drawElementsInstanced(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0, TOTAL - solid);
+        from(0);
+      };
+      const people = () => paintCrew?.paint(rows, bones, 1, vw, ch, lx, ly);
+
       gl.enable(gl.DEPTH_TEST);
       gl.depthFunc(gl.LESS);
-      gl.bindVertexArray(bodyVao);
-      gl.drawElementsInstanced(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0, 2);
+      if (rich) {
+        under(true);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, lampFrame);
+        gl.viewport(0, 0, SHADOW_SIZE, SHADOW_SIZE);
+        gl.clear(gl.DEPTH_BUFFER_BIT);
+        things();
+        people();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      under(false);
+
+      if (rows[GROOVE * STRIDE + 11] > 0.01) {
+        gl.useProgram(body);
+        gl.uniform2f(u.view, vw, ch);
+        gl.uniform2f(u.light, lx, ly);
+        gl.bindVertexArray(bodyVao);
+        gl.drawElementsInstanced(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0, 2);
+      }
 
       gl.disable(gl.DEPTH_TEST);
       gl.useProgram(shade);
@@ -309,17 +455,20 @@ export const startEngine = (
       gl.bindVertexArray(shadeVao);
       gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, TOTAL);
 
-      gl.useProgram(body);
+      if (!Number.isNaN(room.floor)) {
+        gl.useProgram(floor);
+        gl.uniform2f(f.view, vw, ch);
+        gl.uniform4f(f.at_, room.x, room.y, room.w * 0.66, room.floor);
+        gl.uniform4f(f.turn, room.tilt[0], room.tilt[1], room.tilt[2], 0);
+        gl.uniform3fv(f.feet, room.feet);
+        gl.uniform3f(f.power, (room.dark ? 0.13 : 0.34) * room.lit, room.lit, room.back);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
       gl.enable(gl.DEPTH_TEST);
       gl.clear(gl.DEPTH_BUFFER_BIT);
-      gl.bindVertexArray(bodyVao);
-      // The channel is already there, and modelled people are drawn below
-      const skip = crewState === 'simple' ? 2 : 2 + crewRows;
-      gl.bindBuffer(gl.ARRAY_BUFFER, inst);
-      for (let k = 0; k < 5; k++) gl.vertexAttribPointer(k + 2, 4, gl.FLOAT, false, STRIDE * 4, skip * STRIDE * 4 + k * 16);
-      gl.drawElementsInstanced(gl.TRIANGLES, mesh.index.length, gl.UNSIGNED_SHORT, 0, TOTAL - skip);
-      for (let k = 0; k < 5; k++) gl.vertexAttribPointer(k + 2, 4, gl.FLOAT, false, STRIDE * 4, k * 16);
-      paintCrew?.(rows, bones, 1 - Math.pow(1 - grown, 3), vw, ch, lx, ly);
+      things();
+      people();
     };
     loadPeople().then((m) => {
       if (!alive) return;
@@ -373,6 +522,10 @@ export const startEngine = (
     solved: number;
     /** The furthest that scrolling has asked for */
     peak: number;
+    /** Movement of the two above, and of the camera */
+    in: Spring;
+    done: Spring;
+    camera: Spring;
     wasOpen: boolean;
     /** Scroll position of a click that asked for the problem again */
     asked?: number;
@@ -381,6 +534,7 @@ export const startEngine = (
     live?: number;
   }
   const progress: Partial<Record<StageName, Progress>> = {};
+  const room: Room = { x: 0, y: 0, w: 1, h: 1, floor: NaN, back: -900, split: false, tilt: [0, 0, 0], feet: new Float32Array(9), dark: false, lit: 1 };
 
   /** People change as a whole: joints stay joined, and nobody turns into somebody else halfway */
   const blendCrew = (o: Float32Array, p: Float32Array, q: Float32Array, when: (k: number) => number, arc: number) => {
@@ -437,17 +591,26 @@ export const startEngine = (
     blendCrew(o, p, q, when, arc);
   };
 
-  const tiltOf = (s: Stage, t: number): [number, number] => {
-    if (reduced) return s.name === 'v' || s.name === 'close' ? [0.1, -0.26] : [0, 0];
+  /**
+   * The camera. It looks down a little, so the floor can be seen, and travels
+   * from west to east: a scene that rises into the window is seen from the
+   * left and from further away, in the middle from the front, then from the right.
+   */
+  const tiltOf = (s: Stage, t: number, along: number): [number, number, number] => {
+    const pitch = s.name === 'web' || s.name === 'phone' || s.name === 'flow' ? -0.05 : -0.15;
+    if (reduced) return [pitch, s.name === 'v' || s.name === 'close' ? -0.2 : 0, 0];
+    const far = Math.sign(along) * Math.max(0, Math.abs(along) - 0.06);
+    const orbit = far * (vw < 900 ? 0.62 : 0.78);
+    const away = -Math.min(420, far * far * 1500);
     if (s.name === 'v' || s.name === 'close')
-      return [0.08 - py * 0.3 + Math.sin(t * 0.53) * 0.05, -0.2 + px * 0.55 + Math.sin(t * 0.41) * 0.13];
-    const sway = vw < 900 ? 0.07 : 0.035;
-    return [-py * 0.09 + Math.sin(t * 0.5) * sway * 0.6, px * 0.16 + Math.sin(t * 0.37 + s.y) * sway];
+      return [pitch - py * 0.14 + Math.sin(t * 0.43) * 0.02, -0.16 + px * 0.34 + Math.sin(t * 0.37) * 0.09 + orbit, away];
+    const sway = vw < 900 ? 0.05 : 0.028;
+    return [pitch - py * 0.06 + Math.sin(t * 0.5) * 0.012, px * 0.13 + Math.sin(t * 0.37 + s.y) * sway + orbit, away];
   };
 
   /** Turns the arrangement in space and moves it to its place on the canvas */
-  const place = (o: Float32Array, s: Stage, anchor: number, t: number) => {
-    const [rx, ry] = tiltOf(s, t);
+  const place = (o: Float32Array, s: Stage, anchor: number, t: number, along: number) => {
+    const [rx, ry, away] = (room.tilt = tiltOf(s, t, along));
     const cy = Math.cos(ry);
     const sy = Math.sin(ry);
     const cx = Math.cos(rx);
@@ -460,7 +623,7 @@ export const startEngine = (
       const x1 = x * cy + z0 * sy;
       const z1 = -x * sy + z0 * cy;
       const y1 = o[k + 1] * cx - z1 * sx;
-      const z2 = o[k + 1] * sx + z1 * cx;
+      const z2 = o[k + 1] * sx + z1 * cx + away;
       const f = EYE / (EYE - z2);
       o[k] = s.x + x1 * f;
       o[k + 1] = s.y - anchor + y1 * f;
@@ -468,7 +631,7 @@ export const startEngine = (
       o[k + 18] = rx;
       o[k + 19] = ry;
     }
-    const css = `perspective(${EYE}px) rotateX(${rx.toFixed(4)}rad) rotateY(${ry.toFixed(4)}rad)`;
+    const css = `perspective(${EYE}px) translateZ(${away.toFixed(1)}px) rotateX(${rx.toFixed(4)}rad) rotateY(${ry.toFixed(4)}rad)`;
     for (const el of s.tilted) el.style.transform = el.dataset.tilt ? `${css} translateZ(${el.dataset.tilt}px)` : css;
   };
 
@@ -489,22 +652,60 @@ export const startEngine = (
       sweep(whole, s1a, s1b, g.solved, s.w, 26);
     }
     if (g.came < 1) {
-      // Everything starts a little to the left of its own place
+      // Things come out of the depth on the left
       b.set(a);
       for (let i = 0; i < TOTAL; i++) {
+        if (i >= CAST && i < PROPS) continue;
         const k = i * STRIDE;
-        const crew = i >= CAST && i < PROPS;
-        if (crew && (i - CAST) % SPAN) continue;
-        b[k] -= s.w * (crew ? 0.12 : 0.2);
-        if (crew) b[k + 3] = 0;
-        else {
-          b[k + 10] = 0;
-          b[k + 11] = 0;
-        }
+        b[k] -= s.w * 0.24;
+        b[k + 2] -= 300;
+        b[k + 10] = 0;
+        b[k + 11] = 0;
       }
       sweep(o, b, a, g.came, s.w, 0, 0.55);
+      // People walk in, one after the other, and turn to what they do
+      for (let n = 0; n < CREW; n++) {
+        const k = (CAST + n * SPAN) * STRIDE;
+        const g_ = k + STRIDE;
+        for (let i = k; i < k + SPAN * STRIDE; i++) o[i] = a[i];
+        if (a[k + 3] <= 0 || a[g_ + STRIDE + 3] > 0.5) {
+          o[k + 11] = Math.min(o[k + 11], clamp01(g.came * 2 - 0.6));
+          continue;
+        }
+        const m = clamp01((g.came - n * 0.09) / (1 - n * 0.09));
+        const left = Math.pow(1 - m, 1.7) * s.w * 0.36;
+        const step = clamp01(left / (a[k + 3] * 0.12));
+        const phase = left / (a[k + 3] * 0.105);
+        o[k] -= left;
+        o[k + 1] -= Math.abs(Math.cos(phase)) * a[k + 3] * 0.01 * step;
+        o[k + 4] += (1.05 - a[k + 4]) * step;
+        o[k + 14] *= 1 - step;
+        o[k + 11] = clamp01(m * 3.2);
+        for (const side of [0, 1]) {
+          const q = -phase + side * Math.PI;
+          o[g_ + 15 + side * 2] += (Math.sin(q) * 0.42 - a[g_ + 15 + side * 2]) * step;
+          o[g_ + 16 + side * 2] += (Math.max(0, Math.cos(q)) * 0.7 + 0.05 - a[g_ + 16 + side * 2]) * step;
+        }
+      }
     }
-    place(o, s, anchor, t);
+    // The floor lies where people stand; in the lead flow somebody stands on a capsule instead
+    room.floor = NaN;
+    for (let n = 0; n < CREW; n++) {
+      const k = (CAST + n * SPAN) * STRIDE;
+      const stands = o[k + 3] > 0 && o[k + STRIDE * 2 + 3] < 0.5;
+      room.feet[n * 3] = o[k];
+      room.feet[n * 3 + 1] = o[k + 2];
+      room.feet[n * 3 + 2] = stands ? o[k + 3] * Math.min(1, o[k + 11]) : 0;
+      if (stands && s.name !== 'flow') room.floor = Number.isNaN(room.floor) ? o[k + 1] : Math.max(room.floor, o[k + 1]);
+    }
+    room.lit = clamp01(g.came * 1.6 - 0.2) * (crewState === 'models' ? 1 : 0.6);
+    room.back = s.name === 'web' || s.name === 'phone' ? 14 : -900;
+    room.split = s.name === 'modules' || s.name === 'can';
+    room.x = s.x;
+    room.y = s.y - anchor;
+    room.w = s.w;
+    room.h = s.h;
+    place(o, s, anchor, t, g.camera.at);
   };
 
   /**
@@ -518,8 +719,8 @@ export const startEngine = (
     const start = 1 + (0.3 * s.h) / vh;
     const here = Math.max(0.88, start - 0.28);
     const came = i === 0 ? 1 : clamp01((start - at) / (start - here));
-    if (g.asked !== undefined || i === 0) return [came, clamp01((Math.abs(window.scrollY - (g.asked ?? 0)) / vh - 0.03) / Math.min(0.19, Math.max(0.08, s.y / vh - 0.28)))];
-    return [came, clamp01((here - 0.08 - at) / (here - 0.08 - 0.55))];
+    if (g.asked !== undefined || i === 0) return [came, clamp01((Math.abs(window.scrollY - (g.asked ?? 0)) / vh - 0.03) / Math.min(0.17, Math.max(0.07, s.y / vh - 0.3)))];
+    return [came, clamp01((here - 0.08 - at) / (here - 0.08 - 0.58))];
   };
 
   const tick = (ms: number) => {
@@ -527,7 +728,7 @@ export const startEngine = (
     frame = requestAnimationFrame(tick);
     const now = ms / 1000;
     const raw_ = now - last;
-    const dt = Math.min(0.1, raw_ || 0.016);
+    const dt = Math.min(0.4, raw_ || 0.016); // slow machines see fewer pictures, not slow motion
     last = now;
     if (!stages.length || !vw) return;
 
@@ -535,10 +736,11 @@ export const startEngine = (
     if (top > wrapH || top < -vh) return;
 
     // Draw fewer pixels on machines that cannot keep up
-    if (raw_ > 0.04 && raw_ < 4) slow += raw_ > 0.15 ? 5 : 1;
+    if (raw_ > 0.04 && raw_ < 4) slow += raw_ > 0.25 ? 16 : raw_ > 0.12 ? 5 : 1;
     else slow = Math.max(0, slow - 0.5);
-    if (slow > 40 && quality > 0.7) {
-      quality -= 0.2;
+    if (slow > 40 && (rich || quality > 0.7)) {
+      if (rich) able.rich = rich = false;
+      else able.quality = quality -= 0.2;
       slow = 0;
       measure();
     }
@@ -559,10 +761,12 @@ export const startEngine = (
     const size = 1 - Math.pow(1 - grown, 3);
 
     let drawn = 0;
+    const darkGround = (s: Stage) => state.dark || s.sec.matches('.vm-night, .vm-on-plum');
     stages.forEach((s, i) => {
       const open = state.solved[s.name] === false;
       const g = (progress[s.name] ??= {
         came: 0, cameAt: 0, solved: open ? 0 : 1, peak: 0, wasOpen: open, pull: new Float32Array(COUNT * 2),
+        in: { at: 0, speed: 0 }, done: { at: open ? 0 : 1, speed: 0 }, camera: { at: i ? 0.5 : 0, speed: 0 },
       });
       const seen = s.y + s.h * 0.62 > top && s.y - s.h * 0.62 < top + vh;
       const passed = s.y + s.h * 0.62 <= top;
@@ -577,14 +781,23 @@ export const startEngine = (
         // Nothing moves for visitors who asked for that, and what lies behind is finished
         g.came = 1;
         g.solved = open && reduced ? 0 : 1;
+        g.in.at = 1;
+        g.done.at = g.solved;
       } else if (seen) {
         // Forwards only, so a scene cannot stop halfway and fall apart when the page moves back
-        g.came = Math.max(g.came, follow(g.came, came, dt, 0.7));
+        g.came = Math.max(g.came, pull(g.in, came, dt, 13, 0.3));
         if (g.came < 1) g.cameAt = now;
         g.peak = Math.max(g.peak, solve);
         // The problem is always seen for a moment before the answer comes
         const goal = !open ? 1 : now - g.cameAt > 0.3 ? g.peak : 0;
-        g.solved = goal > g.solved ? follow(g.solved, goal, dt, 1.1) : open ? Math.max(goal, g.solved - dt / 0.8) : g.solved;
+        g.solved = goal > g.solved || open ? clamp01(pull(g.done, goal, dt, 17, 0.27)) : g.solved;
+      }
+      // The camera follows the scroll with a little weight
+      if (!reduced) {
+        const at = (s.y - top) / vh;
+        const goal = Math.max(-0.75, Math.min(0.75, i ? at - 0.5 : Math.min(0, at - s.y / vh)));
+        if (!seen) Object.assign(g.camera, { at: goal, speed: 0 });
+        else pull(g.camera, goal, dt, 11, 1);
       }
       if (g.in_ !== g.came) s.sec.style.setProperty('--in', (g.in_ = g.came).toFixed(3));
       if (g.live !== g.solved) s.sec.style.setProperty('--live', (g.live = g.solved).toFixed(3));
@@ -616,8 +829,12 @@ export const startEngine = (
           rows[k + 1] += g.pull[n * 2 + 1];
         }
       }
-      for (let n = 0; n < CREW; n++) pose(rows, n, bones[n], outline, size);
-      draw(0.5 + px * 0.5, -0.62 + py * 0.3);
+      for (let n = 0; n < CREW; n++) {
+        rows[(CAST + n * SPAN) * STRIDE + 11] *= size; // fades in once the models have arrived
+        pose(rows, n, bones[n], outline, 1);
+      }
+      room.dark = darkGround(s);
+      draw(0.5 + px * 0.4, -0.66 + py * 0.22, room);
     });
     if (!drawn && canvas.style.visibility !== 'hidden') canvas.style.visibility = 'hidden';
   };

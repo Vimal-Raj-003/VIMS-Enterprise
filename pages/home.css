@@ -35,6 +35,25 @@
 
 /* Same edges as the top bar */
 .vm-sec { padding: 7.5rem 2rem 5rem; }
+/* Every section is a stage: its front edge curves out over the next one */
+.vm-sec { position: relative; }
+.vm-sec + .vm-sec::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -4%;
+  width: 108%;
+  height: clamp(1.5rem, 4.4vw, 4.5rem);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: var(--before);
+  box-shadow: 0 1.6rem 2.6rem -1.4rem rgba(29, 8, 60, 0.28);
+  pointer-events: none;
+}
+.vm-mist + .vm-sec { --before: var(--mist); }
+.vm-paper + .vm-sec { --before: var(--paper); }
+.vm-sky + .vm-sec { --before: var(--sky); }
+.vm-night + .vm-sec { --before: var(--night); }
+.vm-on-plum + .vm-sec { --before: var(--plum); }
 .vm-mist { background: var(--mist); }
 .vm-paper { background: var(--paper); }
 .vm-sky { background: var(--sky); --soft: #17264a; }
@@ -70,6 +89,10 @@
 }
 .vm h1 { font-size: clamp(2.2rem, 4.3vw, 4.1rem); line-height: 1.04; }
 .vm h2 { font-size: clamp(2.05rem, 3.7vw, 3.5rem); line-height: 1.07; }
+/* The headline comes from the same side as the scene; links and buttons never move, so they can always be clicked */
+.vm-sec .vm-text { opacity: calc(0.15 + var(--in, 1) * 0.85); }
+.vm-sec .vm-text > h1,
+.vm-sec .vm-text > h2 { transform: translate3d(calc((var(--in, 1) - 1) * 1.75rem), 0, 0); }
 .vm-text > p { margin-top: 1.5rem; max-width: 34rem; color: var(--soft); text-wrap: pretty; }
 .vm-text > p + p { margin-top: 0.9rem; }
 .vm-text > .vm-lead { font-size: 1.25rem; line-height: 1.55; }
@@ -139,7 +162,7 @@
 .vm-stage { position: relative; width: 100%; }
 .vm-stage-v { height: min(74svh, 43rem); }
 .vm-hero .vm-in { grid-template-columns: minmax(0, 11fr) minmax(0, 11fr); gap: clamp(2rem, 4vw, 4rem); }
-.vm-hero { padding-top: 7rem; padding-bottom: 4rem; background: radial-gradient(60rem 44rem at 74% 46%, #7a48bd, transparent 72%) var(--plum); }
+.vm-hero { padding-top: 7rem; padding-bottom: 4rem; background: radial-gradient(closest-side, #7a48bd, transparent) 74% 30% / 78rem 88% no-repeat var(--plum); }
 .vm-hero .vm-in { min-height: calc(100svh - 11rem); }
 
 .vm-call p {
