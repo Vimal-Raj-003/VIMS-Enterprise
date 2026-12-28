@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aesthetics and med spa concept demo | VIMS</title>
+<meta name="description" content="A concept website for a med spa, with treatment packages, after-hours booking and chat.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/webp" href="/images/brand/vims-logo.webp">
+<link rel="preload" href="/clinics/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/clinics/demo.css">
+</head>
+<body class="spa">
+<p class="note">Concept demo by VIMS, not a real clinic. <a href="/clinics">Back to VIMS</a></p>
+<header class="top"><div class="wrap"><b>Your Med Spa</b><button class="btn" type="button" data-pick="">Book Consultation</button></div></header>
+<main>
+<div class="hero"><div class="wrap">
+  <h1>Look rested. Feel like you.</h1>
+  <p><span data-hours>Booking is open day and night.</span></p>
+  <button class="btn" type="button" data-pick="">Book a consultation</button><span class="speed" role="status"></span>
+</div><svg class="art" viewBox="0 0 720 620" aria-hidden="true"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7ecee"/><stop offset=".5" stop-color="#d9a9b5"/><stop offset="1" stop-color="#7c3349"/></linearGradient><linearGradient id="b" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#fbf4f5"/><stop offset=".55" stop-color="#c98799"/><stop offset="1" stop-color="#4d1b2c"/></linearGradient></defs><path d="M250 20C420 60 640 40 720 0v620c-90-30-250 0-330-70S470 330 380 240 160 110 250 20Z" fill="url(#a)"/><path d="M430 0c-60 90 40 150 90 240s-30 170 30 260 120 90 170 120V0Z" fill="url(#b)" opacity=".92"/><path d="M600 0c-40 120 40 190 60 300s-10 220 60 320V0Z" fill="url(#a)"/></svg></div>
+<section class="tint"><div class="wrap">
+  <h2>Treatments and packages</h2>
+  <ul class="list">
+    <li><h3>Botox</h3><p>A short consultation first, then a plan made for your face.</p><button class="btn pick" type="button" data-pick="Botox">Book a consult</button></li>
+    <li><h3>Laser hair removal</h3><p>A series of visits, booked together so you never lose your place.</p><button class="btn pick" type="button" data-pick="Laser hair removal">Book a consult</button></li>
+    <li><h3>Laser skin renewal</h3><p>A course for tone and texture, set by your provider.</p><button class="btn pick" type="button" data-pick="Laser skin renewal">Book a consult</button></li>
+  </ul>
+</div></section>
+<section id="book"><div class="wrap book">
+  <div><h2>Book tonight. Come in this week.</h2><p class="soft">The front desk can be closed. Your calendar does not have to be.</p></div>
+  <div><h3 data-about style="margin-bottom:18px">Consultation</h3><div class="days" role="group" aria-label="Day"></div><div class="times" role="group" aria-label="Time"></div><div class="done" role="status" hidden></div></div>
+</div></section>
+<section><div class="wrap">
+  <h2>Results and reviews</h2>
+  <p class="empty">Your own Google reviews and before-and-after photos go here. We never make them up, so this space stays empty in the demo.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Concept demo by VIMS. Please do not enter health information.</div></footer>
+<div class="chat">
+  <div class="panel" id="panel" hidden><header>Clinic assistant<small>Demo with written answers</small></header><div class="log" aria-live="polite"></div><div class="ask"></div><form><input name="q" aria-label="Your question" placeholder="Type a question" autocomplete="off" maxlength="200"><button class="btn">Send</button></form></div>
+  <button class="btn" type="button" aria-expanded="false" aria-controls="panel">Ask a question</button>
+</div>
+<script src="/clinics/demo.js" defer></script>
+</body>
+</html>

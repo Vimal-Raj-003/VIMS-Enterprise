@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmetic dental concept demo | VIMS</title>
+<meta name="description" content="A concept website for a cosmetic dental clinic, with instant consult booking and chat.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/webp" href="/images/brand/vims-logo.webp">
+<link rel="preload" href="/clinics/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/clinics/demo.css">
+</head>
+<body class="dental">
+<p class="note">Concept demo by VIMS, not a real clinic. <a href="/clinics">Back to VIMS</a></p>
+<header class="top"><div class="wrap"><b>Your Dental Studio</b><button class="btn" type="button" data-pick="">Book Consultation</button></div></header>
+<main>
+<div class="hero"><div class="wrap">
+  <h1>A smile you want to show.</h1>
+  <p>Invisalign, implants and whitening. Pick a time now; no phone call needed.</p>
+  <button class="btn" type="button" data-pick="Invisalign">Book an Invisalign consult</button><span class="speed" role="status"></span>
+</div><svg class="art" viewBox="0 0 720 640" aria-hidden="true"><defs><radialGradient id="e" cx=".34" cy=".24" r=".95"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f1faf8"/><stop offset=".8" stop-color="#b9dcd6"/><stop offset="1" stop-color="#7fb9b1"/></radialGradient><radialGradient id="g" cx=".5" cy=".45" r=".5"><stop stop-color="#cfe9e5"/><stop offset="1" stop-color="#e6f3f1"/></radialGradient><filter id="f" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter></defs><circle cx="380" cy="320" r="300" fill="url(#g)"/><g transform="translate(110 40) scale(5.300)"><path d="M50 24c-9-7-27-7-29 10-1 11 5 17 7 28 2 9 3 20 8 20 6 0 5-22 14-22s8 22 14 22c5 0 6-11 8-20 2-11 8-17 7-28-2-17-20-17-29-10Z" fill="url(#e)"/><path d="M27 33c1-7 8-10 14-7" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round"/></g><ellipse cx="382" cy="520" rx="150" ry="20" fill="#0f766e" opacity=".22" filter="url(#f)"/></svg></div>
+<section><div class="wrap">
+  <h2>What would you like to change?</h2>
+  <ul class="list">
+    <li><h3>Invisalign</h3><p>Clear aligners, planned around your week.</p><button class="btn pick" type="button" data-pick="Invisalign">Book a consult</button></li>
+    <li><h3>Dental implants</h3><p>A fixed tooth that looks like the others.</p><button class="btn pick" type="button" data-pick="Dental implants">Book a consult</button></li>
+    <li><h3>Whitening</h3><p>A brighter shade, chosen with your dentist.</p><button class="btn pick" type="button" data-pick="Whitening">Book a consult</button></li>
+  </ul>
+</div></section>
+<section class="tint" id="book"><div class="wrap book">
+  <div><h2>Your visit, in two taps</h2><p class="soft">Pick a day and a time. No forms, no waiting for a call back.</p></div>
+  <div><h3 data-about style="margin-bottom:18px">Consultation</h3><div class="days" role="group" aria-label="Day"></div><div class="times" role="group" aria-label="Time"></div><div class="done" role="status" hidden></div></div>
+</div></section>
+<section><div class="wrap">
+  <h2>What patients say</h2>
+  <p class="empty">Your own Google reviews and before-and-after photos go here. We never make them up, so this space stays empty in the demo.</p>
+</div></section>
+</main>
+<footer><div class="wrap">Concept demo by VIMS. Please do not enter health information.</div></footer>
+<div class="chat">
+  <div class="panel" id="panel" hidden><header>Clinic assistant<small>Demo with written answers</small></header><div class="log" aria-live="polite"></div><div class="ask"></div><form><input name="q" aria-label="Your question" placeholder="Type a question" autocomplete="off" maxlength="200"><button class="btn">Send</button></form></div>
+  <button class="btn" type="button" aria-expanded="false" aria-controls="panel">Ask a question</button>
+</div>
+<script src="/clinics/demo.js" defer></script>
+</body>
+</html>
