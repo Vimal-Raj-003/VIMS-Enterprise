@@ -42,7 +42,7 @@ const Scene: React.FC<SceneProps> = ({ name, solved = true, layout = 0 }) => {
             >
               <div className="vm-layer vm-front" data-tilt="70">
                 <b
-                  className={`vm-tag vm-slot ${solved ? 'is-on' : ''}`}
+                  className="vm-tag vm-slot"
                   style={{
                     left: pct(0.5 + SLOTS.x + ((SLOTS.pick % 6) - 2.5) * SLOTS.col),
                     top: pct(0.5 + SLOTS.y + (Math.floor(SLOTS.pick / 6) - 1) * SLOTS.row),
@@ -108,7 +108,7 @@ const Scene: React.FC<SceneProps> = ({ name, solved = true, layout = 0 }) => {
             role="img"
             aria-label="A doctor beside a patient, with 21 outpatient and 19 inpatient modules lined up below them"
           >
-            <div className={`vm-layer vm-front vm-counts ${solved ? 'is-on' : ''}`} data-tilt="10" aria-hidden="true">
+            <div className="vm-layer vm-front vm-counts" data-tilt="10" aria-hidden="true">
               <p style={{ bottom: pct(1 - MODULES.opTop) }}>
                 <strong>21</strong> outpatient modules
               </p>
@@ -127,7 +127,7 @@ const Scene: React.FC<SceneProps> = ({ name, solved = true, layout = 0 }) => {
               role="img"
               aria-label="Two students beside a car, with the signal on its CAN high and CAN low wires below"
             >
-              <div className={`vm-layer vm-front vm-bits ${solved ? 'is-on' : ''}`} data-tilt="0" aria-hidden="true">
+              <div className="vm-layer vm-front vm-bits" data-tilt="0" aria-hidden="true">
                 {FRAME.map((bit, i) => (
                   <b key={i} style={{ left: pct((i + 0.5) / FRAME.length), top: pct(CAN.mid + CAN.swing + 0.09) }}>
                     {bit}
@@ -145,7 +145,7 @@ const Scene: React.FC<SceneProps> = ({ name, solved = true, layout = 0 }) => {
     case 'orb':
       return stage(
         'A caller speaks to Jill-Jill, drawn as a ball of moving capsules',
-        <Words list={[['தமிழ்', -0.09, -0.36, 'ta'], ['English', 0.42, -0.4], ['हिन्दी', 0.42, 0.38, 'hi']]} depth={60} />
+        <Words list={[['English', -0.09, -0.36], ['தமிழ்', 0.42, -0.4, 'ta'], ['हिन्दी', 0.42, 0.38, 'hi']]} depth={60} />
       );
     case 'handover':
       return stage('Jill-Jill passes the call and its transcript to a member of the team');

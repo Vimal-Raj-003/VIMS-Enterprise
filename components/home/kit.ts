@@ -127,31 +127,42 @@ export const rod = (o: Float32Array, i: number, p: P3, q: P3, r: number, c: RGB,
 };
 
 interface Look {
-  /** Models in people.bin: hair 0 to 5; body 0 shirt, 1 hoodie, 2 kurta, 3 doctor's coat */
+  /** Models in people.bin: hair 0 short, 1 curls, 2 long, 3 plait, 4 bun, 5 older, 6 afro, 7 bob, 8 head scarf, 9 puff, 10 crop */
   hair: number;
+  /** 0 shirt, 1 hoodie, 2 tunic, 3 doctor's coat, 4 jacket, 5 jumper */
   body: number;
   sleeves: boolean;
-  glasses?: boolean;
+  /** Small things from people.bin */
+  wears: string[];
   /** 0 none, 1 full */
   beard: number;
   lashes: number;
+  freckles: number;
+  /** Width of the head, length of the head, width of the body */
+  shape: RGB;
   skin: RGB;
   hairColour: RGB;
-  /** Scarf, trim or stethoscope */
+  eyes: RGB;
+  /** Trim, badge ribbon or stethoscope */
   accent: RGB;
+  scarf: RGB;
 }
-const BLACK = hex('#2A1A22');
-const man = { beard: 0, lashes: 0, hairColour: BLACK, accent: BLUE };
-const woman = { beard: 0, lashes: 1, hairColour: hex('#2B1720'), accent: LAMP };
-/** Seven people who play every part on the site */
+const BROWN = hex('#4A2817');
+const man = { beard: 0, lashes: 0, freckles: 0, sleeves: true, wears: [] as string[], shape: [1.02, 1.02, 1.04] as RGB, hairColour: hex('#241820'), eyes: BROWN, accent: BLUE, scarf: PLUM };
+const woman = { ...man, lashes: 1, shape: [0.965, 1, 0.93] as RGB, hairColour: hex('#231519'), wears: ['rings'] };
+/** The cast: people from all over the world who play every part on the site */
 export const PEOPLE: Look[] = [
-  { ...man, hair: 0, body: 0, sleeves: false, beard: 0.55, skin: hex('#C68A62') },
-  { ...man, hair: 1, body: 1, sleeves: true, glasses: true, skin: hex('#9A6243') },
-  { ...woman, hair: 2, body: 2, sleeves: true, skin: hex('#D29B74') },
-  { ...woman, hair: 3, body: 3, sleeves: true, skin: hex('#B97C58'), accent: PLUM_DEEP },
-  { ...man, hair: 5, body: 0, sleeves: true, glasses: true, skin: hex('#BD835E'), hairColour: hex('#A9A3AE') },
-  { ...woman, hair: 4, body: 2, sleeves: true, skin: hex('#A56B4A'), accent: BLUE },
-  { ...man, hair: 0, body: 3, sleeves: true, skin: hex('#A87050'), accent: PLUM_DEEP },
+  { ...man, hair: 0, body: 0, sleeves: false, wears: ['watch'], beard: 0.6, skin: hex('#D3A17B'), hairColour: hex('#3A2318'), eyes: hex('#6A4A22') },
+  { ...man, hair: 1, body: 1, wears: ['glasses'], skin: hex('#7C4B32') },
+  { ...woman, hair: 2, body: 4, freckles: 1, skin: hex('#F0C7AC'), hairColour: hex('#8C3F20'), eyes: hex('#4F7A4A') },
+  { ...woman, hair: 3, body: 3, wears: ['rings', 'steth'], skin: hex('#B97C58'), accent: PLUM_DEEP },
+  { ...man, hair: 5, body: 5, wears: ['glasses'], shape: [1.04, 1, 1.09], skin: hex('#EDC4A8'), hairColour: hex('#C9C5CC'), eyes: hex('#4A7FA8') },
+  { ...woman, hair: 6, body: 5, shape: [0.98, 1, 0.95], skin: hex('#6C402B') },
+  { ...man, hair: 10, body: 3, wears: ['steth'], shape: [1, 1, 1], skin: hex('#EAC19C'), hairColour: hex('#1B1620'), accent: PLUM_DEEP },
+  { ...woman, hair: 8, body: 2, wears: [], skin: hex('#DDAE86'), scarf: PLUM, accent: SILVER },
+  { ...woman, hair: 7, body: 4, skin: hex('#F1CAA8'), hairColour: hex('#1C141C'), eyes: hex('#3A2114') },
+  { ...man, hair: 0, body: 0, wears: ['watch'], shape: [0.99, 1.03, 1], skin: hex('#F3CFB6'), hairColour: hex('#C9964A'), eyes: hex('#3F7FB0') },
+  { ...woman, hair: 9, body: 2, wears: ['rings', 'badge'], shape: [0.99, 1, 0.98], skin: hex('#8A5638'), accent: BLUE_DEEP },
 ];
 
 export type Pose = 'stand' | 'phone' | 'worry' | 'point' | 'raise' | 'tablet' | 'talk' | 'lie';

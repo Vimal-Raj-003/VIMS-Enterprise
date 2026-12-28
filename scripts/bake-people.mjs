@@ -49,7 +49,7 @@ const flip = (f) => (x, y, z) => f(-x, y, z);
 const above = (h) => (x, y) => h - y;
 
 // Mesh -------------------------------------------------------------------
-const MAT = { skin: 0, hair: 1, top: 2, legs: 3, shoe: 4, white: 5, accent: 6, screen: 7, frame: 8, sleeve: 9 };
+const MAT = { skin: 0, hair: 1, top: 2, legs: 3, shoe: 4, white: 5, accent: 6, screen: 7, frame: 8, sleeve: 9, metal: 10, scarf: 11 };
 const BONE = { pelvis: 0, chest: 1, head: 2, uaA: 3, faA: 4, haA: 5, uaB: 6, faB: 7, haB: 8, thA: 9, shA: 10, ftA: 11, thB: 12, shB: 13, ftB: 14, prop: 15 };
 
 const grad = (f, x, y, z, e = 0.0012) => {
@@ -58,7 +58,7 @@ const grad = (f, x, y, z, e = 0.0012) => {
   return [g[0] / l, g[1] / l, g[2] / l, l / (2 * e)];
 };
 
-const FINE = +(process.env.FINE || 1.45);
+const FINE = +(process.env.FINE || 1.3);
 const solid = (f, box, cell, mat, bone, shade = f, inside) => {
   cell *= FINE;
   shade ??= f;
@@ -145,13 +145,20 @@ const merge = (...m) => {
   return { out, index };
 };
 /** Front of a solid at x, y */
+const LB_ = (y0, r, y1) => [-r, y0, -r, r, y1, r];
 const front = (f, x, y) => { let z = 0.2; for (let i = 0; i < 60; i++) z -= f(x, y, z) * 0.8; return z; };
 
 // Head -------------------------------------------------------------------
 const CY = 0.862;
-const skull = join(0.05, egg(0, CY, 0, 0.112, 0.121, 0.111), egg(0, 0.812, 0.018, 0.08, 0.068, 0.084));
-const ear = (s) => without(0.008, egg(s * 0.112, 0.852, -0.004, 0.014, 0.026, 0.02), egg(s * 0.13, 0.852, 0.006, 0.012, 0.016, 0.011));
-const face = join(0.014, skull, egg(0, 0.836, 0.112, 0.0145, 0.016, 0.017), ear(1), ear(-1));
+const skullBase = join(0.05, egg(0, CY, 0, 0.11, 0.121, 0.111), egg(0, 0.812, 0.018, 0.078, 0.068, 0.084));
+const both = (f) => join(0.01, f(1), f(-1));
+const skull = without(0.03,
+  join(0.03, skullBase, egg(0, 0.762, 0.062, 0.03, 0.022, 0.026), both((s) => egg(s * 0.058, 0.826, 0.066, 0.03, 0.024, 0.026))),
+  both((s) => egg(s * 0.0455, 0.8625, 0.135, 0.03, 0.021, 0.032)));
+const lips = join(0.006, egg(0, 0.7985, 0.0985, 0.021, 0.0055, 0.0065), egg(0, 0.7885, 0.0975, 0.018, 0.006, 0.0065));
+const ear = (s) => without(0.006, join(0.008, egg(s * 0.113, 0.855, -0.006, 0.012, 0.027, 0.02), ball(s * 0.11, 0.832, 0.0, 0.009)), join(0.006, egg(s * 0.127, 0.857, 0.003, 0.009, 0.017, 0.011), ball(s * 0.122, 0.845, 0.008, 0.006)));
+const nose = join(0.012, limb([0, 0.866, 0.103], [0, 0.838, 0.118], 0.0065, 0.0105), egg(0, 0.833, 0.119, 0.0115, 0.0095, 0.0105), both((s) => ball(s * 0.0115, 0.8305, 0.109, 0.0068)));
+const face = join(0.01, skull, nose, lips, ear(1), ear(-1));
 const HEAD = [-0.15, 0.71, -0.15, 0.15, 1.01, 0.16];
 const neck = limb([0, 0.64, -0.006], [0, 0.78, -0.004], 0.044, 0.039);
 
@@ -184,10 +191,21 @@ const parted = [];
 for (const s of [1, -1]) parted.push(
   strand(s, 0.008, 0.982, 0.05, 0.062, 0.955, 0.082, 0.02, 0.02), strand(s, 0.062, 0.955, 0.082, 0.108, 0.888, 0.052, 0.02, 0.02),
   strand(s, 0.01, 0.99, 0.01, 0.085, 0.955, 0.02, 0.022, 0.022), strand(s, 0.01, 0.985, -0.04, 0.085, 0.94, -0.045, 0.024, 0.024));
-const longHair = join(0.014, cap(0.011, 0.94, 0.78, 0.1), egg(0, 0.79, -0.068, 0.118, 0.15, 0.055), ...locks(parted), ...locks([1, -1].flatMap((s) => [
-  strand(s, 0.108, 0.9, 0.045, 0.124, 0.79, 0.028, 0.02, 0.021), strand(s, 0.124, 0.79, 0.028, 0.108, 0.655, 0.05, 0.021, 0.013),
-  strand(s, 0.118, 0.88, -0.01, 0.13, 0.75, -0.02, 0.024, 0.024), strand(s, 0.13, 0.75, -0.02, 0.112, 0.64, -0.005, 0.024, 0.013),
-])));
+/** Locks that fall from the head in soft waves */
+const falling = (n, bottom, wave, r0, r1, spread) => {
+  const list = [];
+  for (let i = 0; i < n; i++) {
+    const u = i / (n - 1), a = -0.42 + u * (PI + 0.84); // from one temple around the back to the other
+    const x = cos(a), z = -sin(a);
+    const long = bottom + 0.018 * sin(i * 2.4);
+    const pts = curve([[x * 0.108, 0.905, z * 0.1 + 0.004], [x * 0.121, 0.83, z * 0.112], [x * (0.12 + wave), 0.765, z * 0.112 - 0.004], [x * (0.113 + spread), (long + 0.765) / 2, z * 0.092], [x * (0.106 + spread * 1.4), long, z * 0.08 + (z > -0.2 ? 0.02 : 0)]], 7);
+    for (let k = 0; k < 7; k++) { const w = (q) => r0 + (r1 - r0) * (q / 7) ** 1.6; list.push(limb(pts[k], pts[k + 1], w(k), w(k + 1))); }
+  }
+  return list;
+};
+const longHair = join(0.007, cap(0.011, 0.94, 0.8, 0.1), join(0.02, egg(0, 0.8, -0.06, 0.1, 0.13, 0.05), egg(0, 0.86, -0.06, 0.1, 0.1, 0.05)), ...locks(parted), ...falling(17, 0.62, 0.012, 0.0215, 0.009, 0.006));
+const bobHair = join(0.007, cap(0.011, 0.925, 0.79, 0.092), egg(0, 0.835, -0.05, 0.108, 0.085, 0.062), ...falling(21, 0.742, 0.006, 0.0195, 0.0165, -0.002),
+  ...[-0.066, -0.044, -0.022, 0, 0.022, 0.044, 0.066].map((x) => limb([x * 0.5, 0.982, 0.05], [x * 1.1, 0.916 - abs(x) * 0.12, sqrt(max(0, 1 - (x / 0.115) ** 2)) * 0.108 + 0.006], 0.02, 0.0135)));
 const pulled = join(0.012, cap(0.007, 0.94, 0.8, 0.1), ...locks(parted.map(([p, q, a, b]) => [p, q, a * 0.82, b * 0.82])), egg(0, 0.86, -0.07, 0.1, 0.1, 0.055));
 const plait = [];
 const path = curve([[0.02, 0.8, -0.115], [0.075, 0.745, -0.085], [0.118, 0.7, -0.005], [0.112, 0.65, 0.07], [0.092, 0.58, 0.1], [0.082, 0.51, 0.1]], 13);
@@ -202,6 +220,25 @@ const seniorHair = join(0.012, cap(0.009, 0.965, 0.835, 0.108), ...locks([
   [[-0.06, 0.962, 0.0], [0.05, 0.984, 0.012], 0.02, 0.02], [[-0.055, 0.96, -0.05], [0.06, 0.965, -0.045], 0.024, 0.024],
   [[-0.112, 0.9, 0.012], [-0.112, 0.86, 0.022], 0.012, 0.008], [[0.112, 0.9, 0.012], [0.112, 0.86, 0.022], 0.012, 0.008],
 ]));
+// Tight curls, rounded all the way
+const afro = [];
+for (let i = 0; i < 210; i++) {
+  const v = 1 - (2 * (i + 0.5)) / 210, a = i * 2.399963, q = sqrt(1 - v * v), p = [cos(a) * q, v, sin(a) * q];
+  const line = p[2] > 0.1 ? 0.44 - 0.12 * abs(p[0]) : p[2] > -0.2 ? 0.02 : -0.55;
+  if (p[1] > line) afro.push(ball(p[0] * 0.138, CY + 0.014 + p[1] * 0.145, p[2] * 0.138 - 0.014, 0.0215 + 0.004 * sin(i * 3.7)));
+}
+const afroHair = join(0.007, cap(0.02, 0.935, 0.8, 0.1), without(0.01, egg(0, CY + 0.014, -0.014, 0.136, 0.143, 0.136), egg(0, 0.8, 0.12, 0.118, 0.15, 0.125)), ...afro);
+const puffHair = join(0.006, cap(0.006, 0.94, 0.815, 0.105), ...afro.slice(0, 0), ...Array.from({ length: 90 }, (_, i) => { const v = 1 - (2 * (i + 0.5)) / 90, a = i * 2.399963, q = sqrt(1 - v * v); return ball(cos(a) * q * 0.058, 1.012 + v * 0.045, sin(a) * q * 0.055 - 0.035, 0.0155 + 0.003 * sin(i * 3.1)); }));
+// Straight and short, combed forward
+const cropHair = join(0.007, without(0.01, without(0.012, cap(0.008, 0.936, 0.835, 0.12), both((s) => egg(s * 0.118, 0.85, 0.006, 0.03, 0.036, 0.03))), slab(0, 0.8, 0.09, 0.2, 0.08, 0.085, 0.02)),
+  ...Array.from({ length: 13 }, (_, i) => { const u = i / 12 - 0.5, x = u * 0.17; return limb([x * 0.75 - 0.012, 0.986 - abs(u) * 0.045, 0.012], [x + 0.012, 0.945 - abs(u) * 0.03 + 0.006 * sin(i * 2.2), sqrt(max(0, 1 - (x / 0.115) ** 2)) * 0.108 + 0.004], 0.0185, 0.0105); }),
+  ...Array.from({ length: 9 }, (_, i) => { const u = i / 8 - 0.5; return limb([u * 0.13, 0.984 - abs(u) * 0.04, 0.02], [u * 0.17, 0.945, -0.075], 0.019, 0.018); }));
+// A head scarf in soft folds, over head, neck and shoulders
+const scarfCut = egg(0, 0.852, 0.13, 0.086, 0.1, 0.12);
+const folds = (y) => 0.0028 * sin(y * 95);
+const scarf = join(0.02,
+  without(0.012, join(0.03, egg(0, CY + 0.006, -0.008, 0.129, 0.136, 0.128), egg(0, 0.8, 0.0, 0.1, 0.09, 0.1)), scarfCut),
+  (x, y, z) => without(0.012, join(0.03, egg(0, 0.72, 0.0, 0.082, 0.062, 0.078), egg(0, 0.672, 0.004, 0.126, 0.05, 0.094)), scarfCut)(x, y, z) + folds(y + abs(x) * 0.6 + z * 0.35));
 const moustache = join(0.006, ...[1, -1].map((s) => limb([s * 0.006, 0.816, front(skull, 0.006, 0.816) + 0.002], [s * 0.034, 0.808, front(skull, 0.034, 0.808) + 0.001], 0.0095, 0.004)));
 const hairBox = [-0.17, 0.61, -0.18, 0.17, 1.07, 0.16];
 const headShade = (f) => (x, y, z) => min(f(x, y, z), face(x, y, z) + 0.012);
@@ -216,7 +253,9 @@ const trunk = join(0.045, egg(0, 0.598, 0, 0.104, 0.1, 0.072), egg(0, 0.485, 0.0
 const bare = (x, y, z) => min(neck(x, y, z), face(x, y, z));
 const seen = (f) => (x, y, z) => min(f(x, y, z), bare(x, y, z), trunk(x, y, z) + 0.004);
 const hollow = without(0.01, trunk, egg(0, 0.725, 0.012, 0.05, 0.05, 0.05));
-const shirt = keep(0.012, hollow, above(0.418));
+/** Cloth gathers a little at the waist and under the arms */
+const crease = (f, k = 1) => (x, y, z) => f(x, y, z) + k * 0.0024 * sin(y * 88 + x * 26 + sin(x * 30) * 1.2) * max(0, 1 - abs(y - 0.462) / 0.05) + k * 0.0018 * sin((y - abs(x) * 0.9) * 105) * max(0, 1 - hypot(abs(x) - 0.085, y - 0.585) / 0.05);
+const shirt = keep(0.012, crease(hollow), above(0.418));
 const TB = [-0.17, 0.27, -0.14, 0.17, 0.76, 0.15];
 const ch = BONE.chest;
 const flap = (s) => {
@@ -230,6 +269,10 @@ const pocket = keep(0.004, (x, y, z) => shirt(x, y, z) - 0.004, slab(0.045, 0.59
 const hoodie = join(0.02, keep(0.014, (x, y, z) => hollow(x, y, z) - 0.006, above(0.412)), ring(0.692, -0.02, 0.056, 0.021, 0.42), egg(0, 0.665, -0.082, 0.062, 0.05, 0.028));
 const pouch = keep(0.006, (x, y, z) => hollow(x, y, z) - 0.0125, slab(0, 0.485, 0.06, 0.056, 0.034, 0.06, 0.012));
 const band = keep(0.006, (x, y, z) => trunk(x, y, z) - 0.009, slab(0, 0.422, 0, 0.2, 0.014, 0.2, 0.006));
+// A round neck jumper: ribs at the neck and hem, a shirt collar above
+const jumper = join(0.008, keep(0.016, crease((x, y, z) => hollow(x, y, z) - 0.007, 1.3), above(0.408)), ring(0.7, 0.002, 0.052, 0.0115, 0.32));
+const belt = keep(0.004, (x, y, z) => trunk(x, y, z) - 0.0065, slab(0, 0.427, 0, 0.2, 0.0085, 0.2, 0.003));
+const buckle = solid(slab(0, 0.427, front((x, y, z) => trunk(x, y, z) - 0.0065, 0, 0.427), 0.013, 0.0105, 0.004, 0.003), [-0.02, 0.41, 0.06, 0.02, 0.445, 0.1], 0.0045, MAT.frame, ch);
 const strings = [1, -1].map((s) => tube(curve([[s * 0.024, 0.672, 0.066], [s * 0.028, 0.64, 0.083], [s * 0.026, 0.6, 0.087]], 8), 0.0042, MAT.white, ch));
 
 const skirt = (r) => (x, y, z) => { const t = max(0, min(1, (0.52 - y) / 0.22)); return (hypot(x, z / 0.78) - (r + 0.022 * t)) * 0.8; };
@@ -241,6 +284,16 @@ const drape = join(0.01, ring(0.69, -0.006, 0.062, 0.0165, 0.34),
 const gownBody = join(0.03, (x, y, z) => trunk(x, y, z) - 0.011, keep(0.02, keep(0.02, skirt(0.1), above(0.275)), (x, y) => y - 0.52));
 const gown = without(0.008, keep(0.008, gownBody, above(0.28)), join(0.01, (x, y, z) => max(abs(x) - 0.012 - max(0, y - 0.52) * 0.24, -z), egg(0, 0.735, 0.0, 0.056, 0.055, 0.056)));
 const lapel = (s) => keep(0.004, (x, y, z) => gownBody(x, y, z) - 0.0065, (x, y, z) => { const u = s * x, m = 0.016 + max(0, y - 0.53) * 0.25; return max(m - u, u - m - 0.024 + max(0, 0.6 - y) * 0.3, 0.53 - y, y - 0.69, -z); });
+// A jacket with lapels over a blouse
+const jacketBody = join(0.03, crease((x, y, z) => trunk(x, y, z) - 0.0095, 1.2), keep(0.02, keep(0.02, skirt(0.101), above(0.37)), (x, y) => y - 0.5));
+const jacket = without(0.007, keep(0.009, jacketBody, above(0.383)), join(0.01, (x, y, z) => max(abs(x) - 0.003 - max(0, y - 0.515) * 0.36, -z), egg(0, 0.735, 0.0, 0.058, 0.055, 0.058)));
+const jacketLapel = (s) => keep(0.004, (x, y, z) => jacketBody(x, y, z) - 0.0065, (x, y, z) => { const u = s * x, m = 0.006 + max(0, y - 0.52) * 0.37; return max(m - u, u - m - 0.031 + max(0, 0.625 - y) * 0.27, 0.52 - y, y - 0.695, -z); });
+const flapPocket = (s) => keep(0.003, (x, y, z) => jacketBody(x, y, z) - 0.0045, slab(s * 0.06, 0.462, 0.06, 0.024, 0.0095, 0.06, 0.003));
+const badge = merge(
+  tube(curve([[-0.045, 0.69, 0.052], [-0.03, 0.61, 0.094], [0.0, 0.535, 0.099], [0.03, 0.61, 0.094], [0.045, 0.69, 0.052]], 20), 0.0034, MAT.accent, ch),
+  solid(slab(0, 0.508, 0.1, 0.021, 0.027, 0.0035, 0.003), [-0.03, 0.475, 0.09, 0.03, 0.54, 0.11], 0.005, MAT.white, ch), solid(slab(0, 0.517, 0.1035, 0.0095, 0.009, 0.0022, 0.002), [-0.016, 0.5, 0.098, 0.016, 0.532, 0.11], 0.0038, MAT.accent, ch));
+const rings = merge(...[1, -1].map((s) => solid(ball(s * 0.1125, 0.8225, 0.003, 0.0062), [s * 0.1125 - 0.012, 0.81, -0.01, s * 0.1125 + 0.012, 0.835, 0.016], 0.0036, MAT.metal, hd)));
+const watch = merge(solid(ring(-0.128, 0, 0.0215, 0.0048), LB_(-0.145, 0.035, -0.11), 0.0046, MAT.frame, BONE.faA), solid(egg(-0.0235, -0.128, 0.004, 0.0048, 0.0115, 0.0115), [-0.035, -0.146, -0.014, -0.014, -0.11, 0.022], 0.0042, MAT.metal, BONE.faA));
 const steth = merge(
   tube(curve([[-0.052, 0.55, 0.103], [-0.058, 0.62, 0.095], [-0.05, 0.688, 0.052], [0, 0.712, -0.056], [0.05, 0.688, 0.052], [0.058, 0.62, 0.095], [0.05, 0.53, 0.103]], 34), 0.0055, MAT.accent, ch),
   solid(egg(0.05, 0.517, 0.104, 0.017, 0.017, 0.009), [0.025, 0.49, 0.085, 0.075, 0.545, 0.122], 0.0055, MAT.frame, ch));
@@ -249,12 +302,14 @@ const steth = merge(
 const pair = (fn) => merge(fn('A', -1), fn('B', 1));
 const cuffRing = (y, R, r) => ring(y, 0, R, r);
 const LB = (y0, r) => [-r, y0, -r, r, r, r];
+const sleeveFold = (f) => (x, y, z) => f(x, y, z) + 0.0018 * sin(y * 150 + x * 45 + z * 30) * max(0, 1 - abs(y + 0.03) / 0.045);
+const upperFold = (f) => (x, y, z) => f(x, y, z) + 0.0018 * sin(y * 140 + x * 50) * max(0, 1 - abs(y + 0.118) / 0.04);
 const armsLong = pair((k) => merge(
-  solid(limb([0, 0, 0], [0, -0.15, 0], 0.043, 0.035), LB(-0.2, 0.056), 0.009, MAT.sleeve, BONE['ua' + k]),
-  solid(join(0.006, limb([0, 0, 0], [0, -0.112, 0], 0.035, 0.029), cuffRing(-0.118, 0.0225, 0.0105)), LB(-0.155, 0.048), 0.008, MAT.sleeve, BONE['fa' + k]),
+  solid(upperFold(limb([0, 0, 0], [0, -0.15, 0], 0.043, 0.035)), LB(-0.2, 0.056), 0.009, MAT.sleeve, BONE['ua' + k]),
+  solid(join(0.006, sleeveFold(limb([0, 0, 0], [0, -0.112, 0], 0.035, 0.029)), cuffRing(-0.118, 0.0225, 0.0105)), LB(-0.155, 0.048), 0.008, MAT.sleeve, BONE['fa' + k]),
   solid(limb([0, -0.1, 0], [0, -0.15, 0], 0.021, 0.019), LB(-0.18, 0.035), 0.009, MAT.skin, BONE['fa' + k])));
 const armsRolled = pair((k) => merge(
-  solid(limb([0, 0, 0], [0, -0.15, 0], 0.043, 0.036), LB(-0.2, 0.056), 0.009, MAT.sleeve, BONE['ua' + k]),
+  solid(upperFold(limb([0, 0, 0], [0, -0.15, 0], 0.043, 0.036)), LB(-0.2, 0.056), 0.009, MAT.sleeve, BONE['ua' + k]),
   solid(join(0.006, limb([0, 0, 0], [0, -0.016, 0], 0.036, 0.034), cuffRing(-0.03, 0.028, 0.0105)), LB(-0.062, 0.05), 0.008, MAT.sleeve, BONE['fa' + k]),
   solid(limb([0, -0.01, 0], [0, -0.148, 0], 0.028, 0.02), LB(-0.18, 0.04), 0.009, MAT.skin, BONE['fa' + k])));
 const handOf = (s) => join(0.009, egg(0, -0.026, 0, 0.0145, 0.028, 0.0235),
@@ -262,13 +317,17 @@ const handOf = (s) => join(0.009, egg(0, -0.026, 0, 0.0145, 0.028, 0.0235),
   limb([0, -0.018, 0.016], [-s * 0.004, -0.044, 0.035], 0.0088, 0.0068));
 const hands = pair((k, s) => solid(handOf(s), [-0.03, -0.095, -0.036, 0.03, 0.015, 0.052], 0.0052, MAT.skin, BONE['ha' + k]));
 const hips = keep(0.02, join(0.04, egg(0, 0.43, 0, 0.088, 0.062, 0.066), ball(-0.046, 0.405, 0, 0.055), ball(0.046, 0.405, 0, 0.055)), (x, y) => y - 0.452);
+const shin = limb([0, 0, 0], [0, -0.17, 0], 0.043, 0.036);
+const wrinkled = (x, y, z) => shin(x, y, z) + 0.0022 * sin(y * 150 + z * 40 + x * 25) * max(0, 1 - abs(y + 0.118) / 0.035) + 0.0016 * sin(y * 120 + x * 40) * max(0, 1 - abs(y + 0.012) / 0.03);
+const lace = [0.012, 0.024, 0.036].map((z, i) => limb([-0.012, 0.0125 - i * 0.0042, z], [0.012, 0.0125 - i * 0.0042, z], 0.0032, 0.0032));
 const legs = merge(
   solid(hips, [-0.12, 0.32, -0.09, 0.12, 0.49, 0.09], 0.01, MAT.legs, BONE.pelvis),
   pair((k) => merge(
     solid(limb([0, 0, 0], [0, -0.185, 0], 0.054, 0.043), LB(-0.25, 0.07), 0.0105, MAT.legs, BONE['th' + k]),
-    solid(join(0.008, keep(0.012, limb([0, 0, 0], [0, -0.17, 0], 0.043, 0.036), above(-0.146)), cuffRing(-0.143, 0.0305, 0.0085)), LB(-0.18, 0.06), 0.0075, MAT.legs, BONE['sh' + k]),
+    solid(join(0.008, keep(0.012, wrinkled, above(-0.146)), cuffRing(-0.143, 0.0305, 0.0085)), LB(-0.18, 0.06), 0.0075, MAT.legs, BONE['sh' + k]),
     solid(limb([0, -0.12, -0.002], [0, -0.17, -0.002], 0.021, 0.022), LB(-0.2, 0.035), 0.01, MAT.skin, BONE['sh' + k]),
     solid(keep(0.006, join(0.02, limb([0, -0.012, -0.012], [0, -0.024, 0.045], 0.03, 0.025), egg(0, 0.0, -0.01, 0.029, 0.026, 0.032)), above(-0.035)), [-0.05, -0.05, -0.06, 0.05, 0.045, 0.09], 0.0085, MAT.shoe, BONE['ft' + k]),
+    solid(join(0.002, ...lace), [-0.02, -0.004, 0.002, 0.02, 0.022, 0.046], 0.0036, MAT.white, BONE['ft' + k]),
     solid((x, y, z) => { const t = max(0, min(1, (z + 0.018) / 0.066)); return max(hypot(x, z + 0.018 - t * 0.066) - 0.0325 + t * 0.003, abs(y + 0.037) - 0.0075) ; }, [-0.05, -0.055, -0.065, 0.05, -0.02, 0.095], 0.0075, MAT.white, BONE['ft' + k]))));
 
 const P = BONE.prop;
@@ -281,14 +340,20 @@ const neckMesh = solid(neck, [-0.06, 0.6, -0.06, 0.06, 0.83, 0.06], 0.0095, MAT.
 const hair = (f, box = hairBox, cell = 0.0078) => solid(f, box, cell, H, hd, headShade(f), face);
 const T = MAT.top;
 const parts = {
-  head: solid(face, HEAD, 0.0085, MAT.skin, hd, face),
+  head: solid(face, HEAD, 0.0058, MAT.skin, hd, face),
   hair0: hair(shortHair), hair1: hair(curlyHair), hair2: hair(longHair),
   hair3: merge(hair(braidHair, [-0.17, 0.46, -0.18, 0.17, 1.04, 0.16]), solid(braidEnd, [0.05, 0.44, 0.07, 0.11, 0.52, 0.13], 0.006, MAT.accent, hd)),
-  hair4: hair(bunHair), hair5: merge(hair(seniorHair), solid(moustache, [-0.05, 0.79, 0.07, 0.05, 0.835, 0.14], 0.0045, H, hd)),
-  glasses, steth, hands, legs, armsLong, armsRolled, phone, tablet,
-  body0: merge(neckMesh, solid(shirt, TB, 0.0098, T, ch, seen(shirt)), solid(collar, [-0.09, 0.62, -0.09, 0.09, 0.76, 0.12], 0.0042, MAT.white, ch, seen(collar)), solid(pocket, TB, 0.0085, T, ch, undefined, trunk), ...buttons),
+  hair4: hair(bunHair), hair6: hair(afroHair, [-0.18, 0.7, -0.19, 0.18, 1.06, 0.16]), hair7: hair(bobHair), hair8: solid(scarf, [-0.16, 0.6, -0.16, 0.16, 1.03, 0.16], 0.0085, MAT.scarf, hd, headShade(scarf), face),
+  hair9: hair(puffHair, [-0.16, 0.76, -0.16, 0.16, 1.1, 0.16]), hair10: hair(cropHair), hair5: merge(hair(seniorHair), solid(moustache, [-0.05, 0.79, 0.07, 0.05, 0.835, 0.14], 0.0045, H, hd)),
+  glasses, steth, badge, rings, watch, hands, legs, armsLong, armsRolled, phone, tablet,
+  body0: merge(neckMesh, solid(shirt, TB, 0.0098, T, ch, seen(shirt)), solid(collar, [-0.09, 0.62, -0.09, 0.09, 0.76, 0.12], 0.0042, MAT.white, ch, seen(collar)), solid(pocket, TB, 0.0085, T, ch, undefined, trunk), solid(belt, [-0.13, 0.4, -0.11, 0.13, 0.45, 0.11], 0.0055, MAT.shoe, ch, undefined, trunk), buckle, ...buttons),
   body1: merge(neckMesh, solid(hoodie, TB, 0.0098, T, ch, seen(hoodie)), solid(pouch, TB, 0.009, T, ch, (x, y, z) => min(pouch(x, y, z), hoodie(x, y, z) + 0.002), trunk), solid(band, TB, 0.0085, T, ch, undefined, trunk), ...strings),
-  body2: merge(neckMesh, solid(kurta, TB, 0.0098, T, ch, seen(kurta)), solid(hem, [-0.15, 0.27, -0.12, 0.15, 0.34, 0.12], 0.0055, MAT.accent, ch, undefined, trunk), solid(drape, TB, 0.0078, MAT.accent, ch, seen(drape))),
+  body2: merge(neckMesh, solid(kurta, TB, 0.0098, T, ch, seen(kurta)), solid(hem, [-0.15, 0.27, -0.12, 0.15, 0.34, 0.12], 0.0055, MAT.accent, ch, undefined, trunk)),
+  drape: solid(drape, TB, 0.0078, MAT.accent, ch, seen(drape), trunk),
+  body4: merge(neckMesh, solid(keep(0.012, without(0.01, trunk, egg(0, 0.722, 0.022, 0.05, 0.062, 0.06)), above(0.418)), TB, 0.0098, MAT.white, ch, (x, y, z) => min(shirt(x, y, z), jacket(x, y, z) + 0.002), jacket), solid(jacket, TB, 0.0085, T, ch, seen(jacket), trunk),
+    ...[1, -1].flatMap((s) => [solid(jacketLapel(s), TB, 0.0066, T, ch, (x, y, z) => min(jacketLapel(s)(x, y, z), jacket(x, y, z) + 0.001), trunk), solid(flapPocket(s), TB, 0.0066, T, ch, undefined, trunk)]),
+    ...[0.508, 0.462].map((y) => { const z = front(jacketBody, 0.004, y); return solid(egg(0.006, y, z, 0.0066, 0.0066, 0.004), [-0.008, y - 0.013, z - 0.01, 0.02, y + 0.013, z + 0.01], 0.0036, MAT.frame, ch); })),
+  body5: merge(neckMesh, solid(jumper, TB, 0.0092, T, ch, seen(jumper), trunk), solid(collar, [-0.09, 0.62, -0.09, 0.09, 0.76, 0.12], 0.0044, MAT.white, ch, seen(collar)), solid(band, TB, 0.0085, T, ch, undefined, trunk)),
   body3: merge(neckMesh, solid(shirt, TB, 0.0098, T, ch, (x, y, z) => min(shirt(x, y, z), gown(x, y, z) + 0.002), gown), solid(gown, TB, 0.0085, MAT.white, ch, seen(gown), trunk), solid(lapel(1), TB, 0.0075, MAT.white, ch, undefined, trunk), solid(lapel(-1), TB, 0.0075, MAT.white, ch, undefined, trunk)),
 };
 // Pack: every kind of number together, stored as the step from the one before, so it zips small

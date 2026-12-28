@@ -48,7 +48,7 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
   }
   if (/(voice|call|inbound|outbound|tamil|multilingual|jill)/i.test(q)) {
     sections.push(
-      'Our **Voice AI** (**Jill-Jill** · jilljill.in) handles 24/7 multilingual calls in Tamil, English & Hindi—answering FAQs, checking live calendar slots, handing off VIP callers, and syncing your CRM.'
+      'Our **Voice AI** (**Jill-Jill** · jilljill.in) handles 24/7 multilingual calls in English, Tamil & Hindi—answering FAQs, checking live calendar slots, handing off VIP callers, and syncing your CRM.'
     );
     suggestedPage = { label: 'Open Voice AI', page: Page.VoiceAgents };
   }

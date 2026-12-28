@@ -54,7 +54,7 @@ export const CORE_PILLARS: SolutionPillarMeta[] = [
     platformName: 'Jill-Jill',
     externalUrl: GROUP_PLATFORMS.jilljill.url,
     bullets: [
-      'Natural Tamil, English & Hindi conversations',
+      'Natural English, Tamil & Hindi conversations',
       'Live Google Calendar & Cal.com slot booking',
       'Warm human transfer & instant CRM transcripts',
     ],
@@ -315,7 +315,7 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
   [Page.Home]: {
     title: 'VIMS: voice AI, websites, AI automation, hospital software and engineering academy',
     description:
-      'One team in Tamil Nadu for voice AI in Tamil, English and Hindi, custom websites, AI automation, MediCore hospital software and the Embedded Skills engineering academy.',
+      'One team for multilingual voice AI, custom websites, AI automation, MediCore hospital software and the Embedded Skills engineering academy.',
   },
   [Page.VoiceAgents]: {
     title: 'Voice AI · Powered by Jill-Jill | VIMS',

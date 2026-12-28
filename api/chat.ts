@@ -17,7 +17,7 @@ OFFICIAL VIMS ENTERPRISE GROUP KNOWLEDGE BASE:
 
 FIVE SPECIALIZED B2B NICHES:
 1. Voice AI (/ai-voice-agents · Powered by Jill-Jill: https://www.jilljill.in/):
-   - Multilingual 24/7 inbound & outbound voice agents (Tamil, English, Hindi & regional languages).
+   - Multilingual 24/7 inbound & outbound voice agents (English, Tamil, Hindi & regional languages).
    - Answers FAQs, qualifies leads, books live Google Calendar / Cal.com slots, transfers priority callers to humans, and logs structured CRM call summaries.
 2. Custom Website & E-Commerce Creation (/website-creation):
    - Bespoke B2B websites, React/TypeScript web applications, and online stores (catalog, variants, cart, payment checkout, SEO, analytics, and team handover).
@@ -52,7 +52,7 @@ function buildGroundedReply(userText: string): string {
 
   if (/(voice|call|reception|inbound|outbound|telephony|tamil|jill)/i.test(q)) {
     sections.push(
-      'Our **Voice AI** platform (**Jill-Jill**, https://www.jilljill.in/) handles 24/7 inbound and outbound conversations in Tamil, English, Hindi & regional languages—with verified calendar booking, human handoff, and automatic CRM sync.'
+      'Our **Voice AI** platform (**Jill-Jill**, https://www.jilljill.in/) handles 24/7 inbound and outbound conversations in English, Tamil, Hindi & regional languages—with verified calendar booking, human handoff, and automatic CRM sync.'
     );
   }
 

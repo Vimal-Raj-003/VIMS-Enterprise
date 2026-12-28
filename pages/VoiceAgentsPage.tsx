@@ -25,10 +25,10 @@ const SIMULATION_CHIPS = [
   {
     id: 'clinic',
     label: 'Book a clinic consultation',
-    detectedLang: 'Tamil + English Detected',
-    transcript: '"Vanakkam, can I book a cardiology visit for tomorrow morning at 10:30?"',
+    detectedLang: 'English Detected',
+    transcript: '"Hello, can I book a cardiology visit for tomorrow morning at 10:30?"',
     agentReply:
-      'Confirmed! Dr. Karthik has 10:30 AM open tomorrow. Slot locked on Google Calendar and WhatsApp directions sent.',
+      'Confirmed! The cardiologist has 10:30 AM open tomorrow. Slot locked on Google Calendar and WhatsApp directions sent.',
     actions: ['Slot Verified on Calendar', 'Patient Profile Created', 'WhatsApp Reminder Sent'],
   },
   {
@@ -55,7 +55,7 @@ const JILL_CAPABILITIES = [
   {
     icon: <Globe2 size={18} />,
     title: 'Multilingual Conversations',
-    desc: 'Natural Tamil, English, Hindi & regional speech with quick turn-taking.',
+    desc: 'Natural English, Tamil, Hindi & regional speech with quick turn-taking.',
   },
   {
     icon: <Calendar size={18} />,
@@ -122,7 +122,8 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
 
     try {
       const rec = new SpeechRec();
-      rec.lang = 'en-IN';
+      // English, in the visitor's own variety when the browser names one
+      rec.lang = /^en-/i.test(navigator.language) ? navigator.language : 'en-US';
       rec.interimResults = true;
       rec.maxAlternatives = 1;
 
@@ -178,7 +179,7 @@ const VoiceAgentsPage: React.FC<VoiceAgentsPageProps> = ({ onOpenBooking }) => {
             scene: 'orb',
             ground: 'night',
             title: 'Callers speak the way they always do',
-            text: 'Tamil, English, Hindi and regional speech, with quick turn-taking.',
+            text: 'English, Tamil, Hindi and regional speech, with quick turn-taking.',
           },
           {
             scene: 'handover',

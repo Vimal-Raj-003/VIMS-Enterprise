@@ -25,7 +25,7 @@ const ScrollProgressBar: React.FC<ScrollProgressBarProps> = ({ activePage }) => 
   }, [activePage]);
 
   return (
-    <div className="fixed top-20 left-0 right-0 h-[2px] z-40 pointer-events-none bg-transparent">
+    <div className="fixed top-0 left-0 right-0 h-[2px] z-[60] pointer-events-none bg-transparent">
       <div
         className="h-full bg-[#5B2F98] transition-[width] duration-100 ease-out"
         style={{ width: `${progress}%` }}

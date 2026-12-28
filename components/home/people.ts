@@ -173,11 +173,13 @@ layout(location=1) in vec3 N;
 layout(location=2) in vec2 K; // bone, material
 layout(location=3) in float open; // how much light reaches the spot
 uniform vec4 bone[48];
-uniform vec4 root; uniform vec2 tilt; uniform vec2 view; uniform float q;
+uniform vec4 root; uniform vec2 tilt; uniform vec2 view; uniform float q; uniform vec3 shape;
 out vec3 n; out vec3 rest; out float ao; flat out int mat; flat out int part;
 void main(){
   int b=int(K.x+.5)*3; vec4 h=vec4(P/q,1.);
   rest=h.xyz; mat=int(K.y+.5); part=b/3; ao=open;
+  // No two people are built the same
+  if(part==2){ h.x*=shape.x; h.y=.755+(h.y-.755)*shape.y; } else if(part<2) h.x*=shape.z;
   vec3 p=vec3(dot(bone[b],h),-dot(bone[b+1],h),dot(bone[b+2],h))*root.w;
   vec3 m=vec3(dot(bone[b].xyz,N),-dot(bone[b+1].xyz,N),dot(bone[b+2].xyz,N));
   float cy=cos(tilt.y), sy=sin(tilt.y), cx=cos(tilt.x), sx=sin(tilt.x);
@@ -188,19 +190,23 @@ void main(){
   gl_Position=vec4(at.x/view.x*2.-1.,1.-at.y/view.y*2.,-(root.z+p.z)/2400.,1.);
 }`;
 
-const FRAG = `#version 300 es
+/** Each part of a person only runs its own code: a sleeve does not have to work out a face */
+const frag = (parts: string) => `#version 300 es
+${parts.split(' ').map((x) => `#define ${x}`).join('\n')}
 precision highp float; precision highp int;
 in vec3 n; in vec3 rest; in float ao; flat in int mat; flat in int part;
-uniform vec3 paint[10]; uniform vec2 light;
+uniform vec3 paint[12]; uniform vec3 iris; uniform vec2 extra; /* freckles, knitted */ uniform vec2 light;
 uniform vec4 mood;  // smile, mouth open, eyelids, grey
 uniform vec4 gaze;  // look x y, beard, lashes
 out vec4 o;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float seg(vec2 p,vec2 a,vec2 b){vec2 d=b-a;return length(p-a-d*clamp(dot(p-a,d)/dot(d,d),0.,1.));}
 void main(){
   vec3 N=normalize(n);
   vec3 base=paint[mat];
   float gloss=0., wet=0.;
   if(mat==0){
+#ifdef FACE
     if(part==2&&rest.z>.015){
       vec2 f=(rest.xy-vec2(0.,.862))/.112;
       float px=max(fwidth(f.x),fwidth(f.y))+.004;
@@ -209,51 +215,79 @@ void main(){
       // Warm cheeks, nose and ears
       base=mix(base,base*vec3(1.10,.80,.76),.42*exp(-dot((m-vec2(.60,-.34))*vec2(1.,1.25),(m-vec2(.60,-.34))*vec2(1.,1.25))*13.));
       base=mix(base,base*vec3(1.05,.86,.82),.35*exp(-dot(f-vec2(0.,-.24),f-vec2(0.,-.24))*40.));
+      if(extra.x>.5){
+        vec2 c=f*17.; vec2 id=floor(c); vec2 r=vec2(hash(id),hash(id+7.3)); float at_=exp(-dot((m-vec2(.36,-.24))*vec2(1.3,2.6),(m-vec2(.36,-.24))*vec2(1.3,2.6))*3.);
+        base=mix(base,base*vec3(.80,.62,.52),(1.-smoothstep(.10,.24,length(fract(c)-.25-.5*r)))*step(.42,hash(id+3.1))*at_*.75);
+      }
       // Beard shadow
       float jaw=smoothstep(-.34,-.62,f.y+.22*m.x*m.x-.05)*(1.-smoothstep(.0,.05,.15-length((f-vec2(0.,-.60))*vec2(.62,1.2))));
       vec2 th=(f-vec2(0.,-.43+m.x*-.14))*vec2(3.4,11.); float tash=exp(-dot(th,th));
       base=mix(base,base*.45+paint[1]*.35,gaze.z*max(jaw,tash*.8)*smoothstep(.015,.075,rest.z));
       // Eyes
-      vec2 e=m-vec2(.405,-.005); float open=1.-mood.z;
-      float white=length(e/vec2(.178,.205*max(open,.02)))-1.; white*=.18*max(open,.12);
-      vec2 g=vec2(f.x-sd*.405,f.y+.005)-gaze.xy*vec2(.055,.05);
+      vec2 e=m-vec2(.405,.005); float open=1.-mood.z;
+      float rx=.168, top_=.165*open, low=.118*open;
+      // An almond: a higher curve above than below, a little lifted outside
+      float k=e.x/rx, arch=max(0.,1.-k*k), y=e.y-k*.018;
+      float up_=top_*pow(arch,.62), dn=low*pow(arch,.72);
+      float white=max(y-up_,-y-dn); white=max(white,abs(e.x)-rx);
+      vec2 g=vec2(f.x-sd*.405,f.y-.012)-gaze.xy*vec2(.05,.045);
       float inn=ON(white);
-      base=mix(base,base*.62,(1.-smoothstep(0.,.10,white))*.42*(1.-inn));
-      vec3 eye=vec3(.97,.96,.98)*(.80+.20*smoothstep(.17,-.02,e.y));
-      float ir=length(g/vec2(1.,1.06));
-      eye=mix(eye,mix(vec3(.30,.16,.09),vec3(.12,.055,.035),smoothstep(.05,.135,ir)),ON(ir-.132));
-      eye=mix(eye,vec3(.03,.02,.03),ON(ir-.068));
-      eye=mix(eye,vec3(1.),ON(length(g-vec2(-.045,.055))-.036)+.6*ON(length(g-vec2(.05,-.055))-.018));
+      // Soft hollow around the eye, crease above the lid
+      base=mix(base,base*vec3(.74,.62,.62),exp(-pow(max(white,0.)*13.,2.))*.62*(1.-inn));
+      float fold=abs(y-up_-.055)-.006; base=mix(base,base*vec3(.62,.50,.50),ON(fold)*smoothstep(1.,.55,abs(k))*.5*open);
+      vec3 eye=vec3(.965,.955,.97)*(.72+.28*smoothstep(.16,-.03,y));
+      eye=mix(eye,vec3(.86,.62,.60),smoothstep(-.80,-1.05,k)*.7);
+      float ir=length(g), ang=atan(g.y,g.x);
+      vec3 ring_=iris*(.72+.55*smoothstep(.03,-.10,g.y)+.10*sin(ang*17.)*smoothstep(.05,.09,ir));
+      ring_=mix(ring_,iris*.28,smoothstep(.088,.118,ir));
+      eye=mix(eye,ring_,ON(ir-.118)); eye=mix(eye,vec3(.025,.015,.025),ON(ir-.056));
+      eye=mix(eye,vec3(1.),ON(length(g-vec2(-.04,.05))-.031)+.55*ON(length(g-vec2(.044,-.05))-.015));
       base=mix(base,eye,inn); wet=inn*.5;
-      // Upper lid and lashes
-      float lidY=.205*open*sqrt(max(0.,1.-pow(e.x/.185,2.)))-.0*open;
-      float lid=abs(e.y-lidY+ (1.-open)*.03*(1.-pow(e.x/.185,2.)))-(.020+gaze.w*.014);
-      lid=max(lid,abs(e.x)-.182);
-      lid=min(lid,mix(9.,seg(e,vec2(.155,.085*open),vec2(.235,.145*open+.01))-.017,step(.5,gaze.w)));
-      base=mix(base,vec3(.09,.045,.06),ON(lid)*.94);
+      // Lids and lashes
+      float lid=max(abs(y-up_)-(.013+gaze.w*.011)*(.55+.45*smoothstep(-1.,.6,k)),abs(e.x)-rx-.004);
+      lid=mix(lid,max(abs(y+dn)-.013,abs(e.x)-rx),step(.93,mood.z));
+      if(gaze.w>.5) lid=min(lid,min(seg(e,vec2(.140,.075*open),vec2(.222,.128*open+.012))-.013,seg(e,vec2(.105,.115*open),vec2(.168,.178*open+.008))-.010));
+      base=mix(base,mix(vec3(.10,.05,.06),paint[1]*.5,.25),ON(lid)*.95);
+      base=mix(base,base*vec3(.66,.52,.52),ON(max(abs(y+dn)-.006,abs(e.x)-rx*.9))*.55*open);
       // Brows show the feeling
       float up=mood.x<0.?-mood.x:0.; float glad=max(mood.x,0.);
-      vec2 b0=vec2(.23,.345+up*.10+glad*.055), b1=vec2(.41,.385+glad*.06+up*.01), b2=vec2(.585,.30-up*.055+glad*.03);
-      float br=min(seg(m,b0,b1),seg(m,b1,b2))-mix(.040,.026,step(.5,gaze.w))*(1.-.45*smoothstep(.38,.60,m.x));
-      base=mix(base,mix(paint[1],base,.10),ON(br));
+      vec2 b0=vec2(.215,.310+up*.10+glad*.045), b1=vec2(.40,.362+glad*.055+up*.01), b2=vec2(.59,.288-up*.055+glad*.03);
+      float br=min(seg(m,b0,b1),seg(m,b1,b2))-mix(.036,.024,step(.5,gaze.w))*(1.-.6*smoothstep(.36,.60,m.x));
+      float hairs=.80+.20*sin((m.x*1.3+m.y)*150.)*smoothstep(1.6,.5,px*150.);
+      base=mix(base,mix(paint[1]*mix(.72,.95,step(.5,dot(paint[1],vec3(.34)))),base,.12)*hairs,ON(br)*.95);
       // Mouth
       vec2 c=f-vec2(0.,-.615-.02*glad); float half_=.215+.075*glad-.05*mood.y; float w=c.x/half_;
       float bow=mood.x*(mood.x>0.?.115:.085)*(w*w-.55);
       float gapH=(.018+.135*mood.y+.075*smoothstep(.75,1.,glad))*max(0.,1.-w*w);
       float line=max(abs(c.y-bow+gapH*.35)-gapH-.013,abs(c.x)-half_);
       float lipD=max(abs(c.y-bow+gapH*.35)-gapH-mix(.022,.05,gaze.w)*max(0.,1.-w*w)-.004,abs(c.x)-half_*.94);
-      base=mix(base,mix(base*vec3(.86,.60,.58),vec3(.70,.22,.28),gaze.w*.55),ON(lipD)*.75);
+      vec3 lip=mix(base*vec3(.86,.62,.60),base*vec3(.92,.40,.44),gaze.w*.8)*(c.y>bow?.86:1.08);
+      base=mix(base,lip,ON(lipD)*.82); gloss=.10*ON(lipD);
       vec3 mouth=mix(vec3(.24,.06,.09),vec3(.80,.36,.38),smoothstep(-.02,-.11,c.y-bow+gapH*.3)*step(.03,gapH));
       mouth=mix(mouth,vec3(.97,.95,.94),ON(-(c.y-bow-gapH*.12))*step(.028,gapH)*ON(abs(c.x)-half_*.86));
       base=mix(base,mouth,ON(line));
     }
-    gloss=.16;
+#endif
+    gloss+=.13;
   } else if(mat==1){
-    // Fine strands
-    float a=atan(rest.x,rest.z+.02);
-    base*=.90+.16*sin(a*46.+rest.y*30.)*sin(a*17.-rest.y*60.);
-    gloss=.55;
-  } else if(mat==4||mat==8) gloss=.7; else if(mat==6) gloss=.25; else gloss=.07;
+#ifdef HAIR
+    // Fine strands that follow the head, and light that runs across them
+    float a=atan(rest.x,rest.z+.02), fine=smoothstep(1.5,.4,fwidth(a*70.));
+    base*=.93+fine*(.10*sin(a*70.+rest.y*26.)+.07*sin(a*31.-rest.y*44.));
+    vec3 T=normalize(vec3(.12,1.,0.)-N*dot(N,vec3(.12,1.,0.))); float th=dot(T,normalize(vec3(light.x,light.y,1.6)));
+    base+=paint[1]*pow(max(0.,1.-pow(th+.06*sin(a*31.),2.)),26.)*.85*ao;
+#endif
+    gloss=.22;
+  } else if(mat==4||mat==8) gloss=.55; else if(mat==10) gloss=1.3; else if(mat==6) gloss=.25; else gloss=.07;
+#ifdef CLOTH
+  if((mat==2||mat==9||mat==11||mat==3)&&part!=15){
+    // Cloth: a knit for jumpers, a fine weave for the rest
+    vec2 c=vec2(part<2?rest.x:atan(rest.x,rest.z)*.035,rest.y);
+    float knit=(mat==2||mat==9)?extra.y:0.;
+    float ph=mix((c.x+c.y)*900.,c.y*520.+abs(fract(c.x*42.)-.5)*7.,knit);
+    base*=1.+mix(.030,.085,knit)*sin(ph)*smoothstep(2.4,.9,fwidth(ph));
+  }
+#endif
   base=mix(base,vec3(dot(base,vec3(.3,.55,.15)))*vec3(.98,.95,1.06),mood.w);
   vec3 L=normalize(vec3(light,.95));
   float d=dot(N,L), wrap=mat==0?.42:.25;
@@ -269,6 +303,8 @@ void main(){
   col+=key*(gloss*(mat==1?base*1.6+.10:vec3(.55))+wet);
   float rim=pow(1.-clamp(N.z,0.,1.),2.6)*open;
   col+=rim*mix(vec3(.24,.20,.36),base,.35)*(.55-.35*N.y);
+  // Bright places keep their colour
+  vec3 hi=.72+.28*(1.-exp(-(col-.72)/.28)); col=mix(col,hi,step(.72,col));
   o=vec4(col,1.);
 }`;
 
@@ -325,9 +361,10 @@ export const loadPeople = () => {
 const WHITE = hex('#F4F1FA');
 const DARK = hex('#1D1230');
 const SCREEN = hex('#8FD0F7');
+const GOLD = hex('#E7B85C');
 
 export const crewPainter = (gl: WebGL2RenderingContext, build: (vs: string, fs: string) => WebGLProgram, m: Model) => {
-  const program = build(VERT, FRAG);
+  const programs = ['FACE', 'HAIR CLOTH', 'CLOTH'].map((x) => build(VERT, frag(x)));
   const vao = gl.createVertexArray();
   gl.bindVertexArray(vao);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -343,18 +380,13 @@ export const crewPainter = (gl: WebGL2RenderingContext, build: (vs: string, fs: 
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.index, gl.STATIC_DRAW);
   gl.bindVertexArray(null);
-  const at = Object.fromEntries(
-    ['bone', 'root', 'tilt', 'view', 'q', 'paint', 'light', 'mood', 'gaze'].map((n) => [n, gl.getUniformLocation(program, n)])
-  );
-  const colours = new Float32Array(30);
+  const names = ['bone', 'root', 'tilt', 'view', 'q', 'paint', 'light', 'mood', 'gaze', 'shape', 'iris', 'extra'];
+  const places = programs.map((p) => Object.fromEntries(names.map((n) => [n, gl.getUniformLocation(p, n)])));
+  const colours = new Float32Array(36);
   const set = (i: number, c: RGB | Float32Array) => colours.set(c, i * 3);
 
   return (rows: Float32Array, bones: Float32Array[], grown: number, vw: number, ch: number, lx: number, ly: number) => {
-    gl.useProgram(program);
     gl.bindVertexArray(vao);
-    gl.uniform2f(at.view, vw, ch);
-    gl.uniform2f(at.light, lx, ly);
-    gl.uniform1f(at.q, m.q);
     for (let slot = 0; slot < CREW; slot++) {
       const k = (CAST + slot * SPAN) * STRIDE;
       const g = k + STRIDE;
@@ -372,21 +404,31 @@ export const crewPainter = (gl: WebGL2RenderingContext, build: (vs: string, fs: 
       set(7, SCREEN);
       set(8, DARK);
       set(9, who.body === 3 ? WHITE : top);
-      gl.uniform4fv(at.bone, bones[slot]);
-      gl.uniform4f(at.root, rows[k], rows[k + 1], rows[k + 2], s);
-      gl.uniform2f(at.tilt, rows[k + 18], rows[k + 19]);
-      gl.uniform3fv(at.paint, colours);
-      gl.uniform4f(at.mood, rows[g + 12], rows[g + 13], rows[g + 14], rows[k + 12]);
-      gl.uniform4f(at.gaze, rows[k + 6], rows[k + 7], who.beard, who.lashes);
+      set(10, GOLD);
+      set(11, who.scarf);
       const prop = Math.round(rows[g + STRIDE + 1]);
-      const list = ['head', `hair${who.hair}`, `body${who.body}`, who.sleeves ? 'armsLong' : 'armsRolled', 'hands', 'legs'];
-      if (who.glasses) list.push('glasses');
-      if (who.body === 3) list.push('steth');
-      if (prop) list.push(prop === 2 ? 'tablet' : 'phone');
-      for (const name of list) {
-        const [from, count] = m.parts.get(name)!;
-        gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, from * 4);
-      }
+      const rest = [`body${who.body}`, who.sleeves ? 'armsLong' : 'armsRolled', 'hands', 'legs', ...who.wears];
+      if (prop) rest.push(prop === 2 ? 'tablet' : 'phone');
+      [['head'], [`hair${who.hair}`], rest].forEach((list, i) => {
+        const at = places[i];
+        gl.useProgram(programs[i]);
+        gl.uniform2f(at.view, vw, ch);
+        gl.uniform2f(at.light, lx, ly);
+        gl.uniform1f(at.q, m.q);
+        gl.uniform3fv(at.shape, who.shape);
+        gl.uniform3fv(at.iris, who.eyes);
+        gl.uniform2f(at.extra, who.freckles, who.body === 1 || who.body === 5 ? 1 : 0);
+        gl.uniform4fv(at.bone, bones[slot]);
+        gl.uniform4f(at.root, rows[k], rows[k + 1], rows[k + 2], s);
+        gl.uniform2f(at.tilt, rows[k + 18], rows[k + 19]);
+        gl.uniform3fv(at.paint, colours);
+        gl.uniform4f(at.mood, rows[g + 12], rows[g + 13], rows[g + 14], rows[k + 12]);
+        gl.uniform4f(at.gaze, rows[k + 6], rows[k + 7], who.beard, who.lashes);
+        for (const name of list) {
+          const [from, count] = m.parts.get(name)!;
+          gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, from * 4);
+        }
+      });
     }
     gl.bindVertexArray(null);
   };

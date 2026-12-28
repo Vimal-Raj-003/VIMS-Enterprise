@@ -24,18 +24,18 @@ interface HomePageProps {
 
 const CALLS = [
   {
-    code: 'ta',
-    label: 'தமிழ்',
-    name: 'Tamil',
-    caller: 'வணக்கம், நாளை காலை 10:30 மணிக்கு இதய மருத்துவரைப் பார்க்க முடியுமா?',
-    agent: 'நாளை காலை 10:30 மணி காலியாக உள்ளது. பதிவு செய்யட்டுமா?',
-  },
-  {
     code: 'en',
     label: 'English',
     name: 'English',
     caller: 'Hello, can I see the heart doctor tomorrow at 10:30 in the morning?',
     agent: '10:30 tomorrow morning is free. Shall I book it for you?',
+  },
+  {
+    code: 'ta',
+    label: 'தமிழ்',
+    name: 'Tamil',
+    caller: 'வணக்கம், நாளை காலை 10:30 மணிக்கு இதய மருத்துவரைப் பார்க்க முடியுமா?',
+    agent: 'நாளை காலை 10:30 மணி காலியாக உள்ளது. பதிவு செய்யட்டுமா?',
   },
   {
     code: 'hi',
@@ -113,7 +113,7 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
       <section className="vm-sec vm-hero vm-on-plum">
         <div className="vm-in">
           <div className="vm-text">
-            <h1>One team in Tamil&nbsp;Nadu for voice&nbsp;AI, websites, automation and hospital software</h1>
+            <h1>One team for voice&nbsp;AI, websites, automation and hospital software</h1>
             <p className="vm-lead">
               VIMS builds it, launches it and stays on to support it. Since March 2022 we have served 30+
               organizations in healthcare, manufacturing and commerce.
@@ -134,10 +134,10 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
       <section className="vm-sec vm-mist" id="services">
         <div className="vm-in vm-flip">
           <div className="vm-text">
-            <h2>A receptionist that speaks Tamil, English and Hindi</h2>
+            <h2>A receptionist that speaks your caller’s language</h2>
             {solve('voice', 'You are with a customer. The phone rings out.', 'Jill-Jill picks up and books the slot.')}
             {points([
-              'Natural conversation, day and night',
+              'English, Tamil, Hindi and regional languages, day and night',
               'Books in Google Calendar and Cal.com',
               'Hands over to a person, with the transcript in your CRM',
             ])}
@@ -165,7 +165,7 @@ const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenBooking, onViewLe
               ))}
             </div>
             <Scene name="voice" solved={!!solved.voice} />
-            <div className={`vm-call ${solved.voice ? '' : 'is-missed'}`}>
+            <div className="vm-call">
               <p className={turn === 0 ? 'is-on' : ''}>
                 <span>Caller</span>
                 <q lang={call.code}>{call.caller}</q>

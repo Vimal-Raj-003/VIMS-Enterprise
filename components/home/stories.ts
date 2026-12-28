@@ -30,7 +30,7 @@ const orb: Scene = (o, w, h, t, st) => {
   const R = Math.min(h * 0.33, w * 0.24);
   ball(o, 0, COUNT, w * 0.18, -h * 0.02, R, t, (i) => [BLUE, st.dark ? LILAC : PLUM, BLUE_DEEP][i % 3], 1.2);
   const tall = Math.min(h * 0.72, w * 0.42);
-  person(o, 0, t, { who: 2, x: -w * 0.34, y: h * 0.46, s: tall, look: 1, pose: 'phone', top: LILAC, legs: PLUM });
+  person(o, 0, t, { who: 7, x: -w * 0.34, y: h * 0.46, s: tall, look: 1, pose: 'phone', top: LILAC, legs: PLUM });
   nobody(o, 1);
   nothing(o);
   hideGroove(o);
@@ -92,7 +92,7 @@ const phone: Scene = (o, w, h, t) => {
       z: 8 + (r > 10 ? Math.sin(t * 1.3 + i) * 5 : 0), thick: 0.45, shadow: r > 6 ? 0.55 : 0,
     });
   }
-  person(o, 0, t, { who: 1, x: cx + pw / 2 + Math.min(h * 0.62, w * 0.42) * 0.36, y: h / 2 + 10, z: 60, s: Math.min(h * 0.62, w * 0.42), look: -1, pose: 'point', top: BLUE_DEEP });
+  person(o, 0, t, { who: 8, x: cx + pw / 2 + Math.min(h * 0.62, w * 0.42) * 0.36, y: h / 2 + 10, z: 60, s: Math.min(h * 0.62, w * 0.42), look: -1, pose: 'point', top: BLUE_DEEP });
   nobody(o, 1);
   nothing(o);
   hideGroove(o);
@@ -109,7 +109,7 @@ const gauge: Scene = (o, w, h, t) => {
     const p = [Math.cos(a), Math.sin(a)];
     rod(o, i, [p[0] * R * 0.8, cy + p[1] * R * 0.8, 10], [p[0] * R * (lit ? 0.99 : 0.93), cy + p[1] * R * (lit ? 0.99 : 0.93), 10], R * 0.026, lit ? (u < 0.5 ? LILAC : BLUE) : PLUM);
   }
-  person(o, 0, t, { who: 5, x: 0, y: cy + R * 0.1, z: 60, s: R * 0.76, look: 1, pose: 'raise', top: PLUM });
+  person(o, 0, t, { who: 10, x: 0, y: cy + R * 0.1, z: 60, s: R * 0.76, look: 1, pose: 'raise', top: PLUM });
   nobody(o, 1);
   const a = Math.PI * (1 + reach);
   rod(o, PROPS, [Math.cos(a) * R * 0.42, cy + Math.sin(a) * R * 0.42, 6], [Math.cos(a) * R * 0.7, cy + Math.sin(a) * R * 0.7, 6], R * 0.022, SILVER);
@@ -149,7 +149,7 @@ const belt: Scene = (o, w, h, t) => {
     const edge = clamp01(Math.min(u, 1 - u) * 14);
     put(o, i, x, y - r * 1.05 - Math.abs(Math.sin(t * 3 + n)) * 2, r * 0.7, r * edge, c, 0, { z: lane ? 34 : -4, thick: 0.9 });
   }
-  person(o, 0, t, { who: 0, x: GATES[2] * w + w * 0.15, y: h * 0.47, z: 90, s: Math.min(h * 0.56, w * 0.38), look: -1, pose: 'raise', top: BLUE_DEEP });
+  person(o, 0, t, { who: 5, x: GATES[2] * w + w * 0.15, y: h * 0.47, z: 90, s: Math.min(h * 0.56, w * 0.38), look: -1, pose: 'raise', top: BLUE_DEEP });
   nobody(o, 1);
   nothing(o);
   hideGroove(o);
@@ -204,7 +204,7 @@ const apps: Scene = (o, w, h, t) => {
     put(o, i, x1 * back, by + (y1 - by) * back * back, r * 0.6, r, [BLUE, LILAC, LAMP][lane], 0, { z: 40 + Math.sin(Math.PI * back) * 50, thick: 1, shadow: 0.4 });
   }
   person(o, 0, t, { who: 6, x: USERS[0] * w, y: floor, s: tall, look: 1, pose: 'tablet', top: BLUE, legs: BLUE_DEEP });
-  person(o, 1, t, { who: 5, x: 0, y: floor, z: 50, s: tall, look: 1, pose: 'tablet', top: LILAC, legs: BLUE_DEEP });
+  person(o, 1, t, { who: 10, x: 0, y: floor, z: 50, s: tall, look: 1, pose: 'tablet', top: LILAC, legs: BLUE_DEEP });
   person(o, 2, t, { who: 2, x: USERS[2] * w, y: floor, s: tall, look: -1, pose: 'phone', top: LILAC, legs: PLUM });
   nothing(o);
   hideGroove(o);
@@ -242,7 +242,7 @@ const loop: Scene = (o, w, h, t, st, solved) => {
     const u = (i - 12) / 28;
     rod(o, i, at(u), at(u + 1 / 28), Math.min(h * 0.014, 7), st.dark ? BLUE : BLUE_DEEP, { grey: grey * 0.6 });
   }
-  person(o, 0, t, { who: 1, x: w * 0.38, y: h * 0.47, z: 40, s: Math.min(h * 0.58, w * 0.36), look: -1, pose: solved ? 'point' : 'worry', top: BLUE });
+  person(o, 0, t, { who: 9, x: w * 0.38, y: h * 0.47, z: 40, s: Math.min(h * 0.58, w * 0.36), look: -1, pose: solved ? 'point' : 'worry', top: BLUE });
   nobody(o, 1);
   rod(o, PROPS, [-w / 2, target, -8], [-w / 2 + wide, target, -8], 2.5, LILAC, { shadow: 0.2 });
   nothing(o, 1);
@@ -288,7 +288,7 @@ const plans: Scene = (o, w, h, t) => {
       });
     }
   });
-  person(o, 0, t, { who: 2, x: -w * 0.405, y: floor + h * 0.02, z: 50, s: Math.min(h * 0.62, w * 0.36), look: 1, pose: 'point', top: BLUE });
+  person(o, 0, t, { who: 7, x: -w * 0.405, y: floor + h * 0.02, z: 50, s: Math.min(h * 0.62, w * 0.36), look: 1, pose: 'point', top: BLUE });
   nobody(o, 1);
   nothing(o);
   hideGroove(o);

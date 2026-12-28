@@ -71,11 +71,11 @@ const vShape = (o: Float32Array, w: number, h: number, t: number) => {
     }
   });
   // One team, standing next to what it builds
-  const tall = Math.min(h * 0.36, w * 0.36);
+  const tall = Math.min(h * 0.43, w * 0.4);
   const floor = Math.min(h / 2, 74 * s);
-  person(o, 0, t, { who: 0, x: -58 * s, y: floor, z: 40, s: tall, look: 1, pose: 'point', top: BLUE });
-  person(o, 1, t, { who: 5, x: 47 * s, y: floor, z: 50, s: tall * 0.94, look: -1, pose: 'tablet', top: SILVER, legs: BLUE_DEEP });
-  person(o, 2, t, { who: 1, x: 68 * s, y: floor, z: 30, s: tall, look: 0, pose: 'raise', top: LILAC });
+  person(o, 0, t, { who: 1, x: -58 * s, y: floor, z: 40, s: tall, look: 1, pose: 'point', top: BLUE });
+  person(o, 1, t, { who: 2, x: 47 * s, y: floor, z: 50, s: tall * 0.94, look: -1, pose: 'tablet', top: SILVER, legs: BLUE_DEEP });
+  person(o, 2, t, { who: 8, x: 68 * s, y: floor, z: 30, s: tall, look: 0, pose: 'raise', top: LILAC });
   nothing(o);
   const groove = (row: number, ax: number, ay: number, bx: number, by: number, r: number) =>
     put(
@@ -104,8 +104,8 @@ const voice = (o: Float32Array, w: number, h: number, t: number, st: SceneState,
   person(o, 0, t, { who: 4, x: callerX, y: floor, s: tall, look: 1, pose: 'phone', top: BLUE_DEEP });
   // The owner is with a customer, and can stay with them
   const small = Math.min(tall * 0.68, w * 0.36);
-  person(o, 1, t, { who: 0, x: w * 0.2, y: floor, s: small, look: 1, pose: 'talk', top: PLUM });
-  person(o, 2, t, { who: 2, x: w * 0.2 + small * 0.62, y: floor, s: small * 0.96, look: -1, pose: 'stand', top: st.dark ? LILAC : MIST, legs: BLUE_DEEP });
+  person(o, 1, t, { who: 5, x: w * 0.2, y: floor, s: small, look: 1, pose: 'talk', top: PLUM });
+  person(o, 2, t, { who: 9, x: w * 0.2 + small * 0.62, y: floor, s: small * 0.96, look: -1, pose: 'stand', top: st.dark ? LILAC : MIST, legs: BLUE_DEEP });
   nothing(o);
 
   const left = callerX + tall * 0.24;
@@ -213,7 +213,7 @@ const web = (o: Float32Array, w: number, h: number, t: number, layout: SiteLayou
   const top = -h / 2 + PANEL_BAR;
   const ph = h - PANEL_BAR;
   const tall = Math.min(h * 0.56, w * 0.44);
-  person(o, 0, t, { who: 5,
+  person(o, 0, t, { who: 8,
     x: w / 2 - tall * 0.27, y: h / 2 + 22, z: 70, s: tall, look: -1, pose: solved ? 'point' : 'worry',
     top: PLUM, legs: PLUM_DEEP,
   });
@@ -276,7 +276,7 @@ const flow = (o: Float32Array, w: number, h: number, t: number, st: SceneState, 
   put(o, 4, 0, 0, h * 0.17 * hub, Math.min(w * 0.105, h * 0.13) * hub, BLUE, Math.PI / 2, { thick: 0.42, grey, z: solved ? 10 : -10 });
   FLOW.out.forEach((y, k) => put(o, 5 + k, FLOW.x * w, y * h, half, r, PLUM, 0, { z: 8, grey }));
   const tall = Math.min(h * 0.42, box * 1.5);
-  person(o, 0, t, { who: 1,
+  person(o, 0, t, { who: 0,
     x: FLOW.x * w, y: (FLOW.out[2] - 0.075) * h, z: 16, s: tall, look: -1, pose: solved ? 'raise' : 'worry',
     top: st.dark ? LILAC : BLUE_DEEP,
   });
@@ -406,7 +406,7 @@ const can = (o: Float32Array, w: number, h: number, t: number, st: SceneState, s
   const tall = Math.min(h * 0.44, w * 0.42);
   car(o, -w * 0.17, floor, Math.min(w * 0.6, h * 0.95), t, solved);
   person(o, 0, t, { who: 1, x: Math.min(w * 0.29, w / 2 - tall * 0.67), y: floor, z: 40, s: tall, look: -1, pose: 'tablet', top: BLUE });
-  person(o, 1, t, { who: 2, x: Math.min(w * 0.43, w / 2 - tall * 0.25), y: floor, z: 20, s: tall * 0.95, look: -1, pose: solved ? 'raise' : 'worry', top: LILAC, legs: BLUE_DEEP });
+  person(o, 1, t, { who: 8, x: Math.min(w * 0.43, w / 2 - tall * 0.25), y: floor, z: 20, s: tall * 0.95, look: -1, pose: solved ? 'raise' : 'worry', top: LILAC, legs: BLUE_DEEP });
   nobody(o, 2);
   for (let i = 0; i < COUNT; i++) {
     const wire = i < 20 ? -1 : 1;
@@ -440,23 +440,6 @@ const can = (o: Float32Array, w: number, h: number, t: number, st: SceneState, s
 };
 
 /* ------------------------------------------------------------ scatter --- */
-
-/** Where the capsules start before they build the V: just in front of their own place */
-export const scatter = (o: Float32Array, w: number, h: number) => {
-  vShape(o, w, h, 0);
-  for (let i = 0; i < TOTAL; i++) {
-    const k = i * STRIDE;
-    if (i >= CAST && i < PROPS) {
-      if ((i - CAST) % SPAN === 0) o[k + 3] = 0;
-      continue;
-    }
-    o[k] *= 1.22;
-    o[k + 1] = o[k + 1] * 1.22 - h * 0.05;
-    o[k + 2] += 190;
-    o[k + 10] = 0;
-    o[k + 11] = 0;
-  }
-};
 
 export const write = (
   name: StageName,
