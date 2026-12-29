@@ -115,10 +115,19 @@ const App = () => {
     const meta = PAGE_META[activePage];
     if (meta) {
       document.title = meta.title;
-      const descriptionTag = document.querySelector('meta[name="description"]');
-      if (descriptionTag) {
-        descriptionTag.setAttribute('content', meta.description);
-      }
+      const path = PAGE_PATHS[activePage] || '/';
+      const canonicalUrl = `https://www.vimsenterprise.com${path === '/' ? '/' : path}`;
+      const setMeta = (selector: string, attr: string, value: string) => {
+        const el = document.querySelector(selector);
+        if (el) el.setAttribute(attr, value);
+      };
+      setMeta('meta[name="description"]', 'content', meta.description);
+      setMeta('link[rel="canonical"]', 'href', canonicalUrl);
+      setMeta('meta[property="og:url"]', 'content', canonicalUrl);
+      setMeta('meta[property="og:title"]', 'content', meta.title);
+      setMeta('meta[property="og:description"]', 'content', meta.description);
+      setMeta('meta[name="twitter:title"]', 'content', meta.title);
+      setMeta('meta[name="twitter:description"]', 'content', meta.description);
     }
   }, [activePage]);
 

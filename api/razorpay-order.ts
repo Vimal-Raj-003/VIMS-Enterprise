@@ -8,6 +8,7 @@ const PLAN_BASE_INR: Record<string, { name: string; baseInr: number; baseUsd: nu
   'website-plus-app': { name: 'SAAS + App', baseInr: 49999, baseUsd: 4500 },
 };
 
+const MAX_BODY_BYTES = 16_384;
 const ADVANCE_RATIO = 0.4; // 40% initial kickoff payment
 const INTL_MARKUP = 3.0; // 3x India pricing for international (USD) clients
 
@@ -53,7 +54,20 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
-    const body = await request.json().catch(() => ({}));
+    const contentLength = Number(request.headers.get('content-length') || 0);
+    if (contentLength > MAX_BODY_BYTES) {
+      return Response.json({ ok: false, error: 'Payload too large.' }, { status: 413 });
+    }
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return Response.json({ ok: false, error: 'Payload too large.' }, { status: 413 });
+    }
+    let body: Record<string, unknown> = {};
+    try {
+      body = raw ? JSON.parse(raw) : {};
+    } catch {
+      return Response.json({ ok: false, error: 'Invalid JSON payload.' }, { status: 400 });
+    }
     const planId = String(body?.planId || '').trim();
     const requestedCurrency = String(body?.currency || 'INR').toUpperCase();
     const customerName = String(body?.customerName || '').trim().slice(0, 120);

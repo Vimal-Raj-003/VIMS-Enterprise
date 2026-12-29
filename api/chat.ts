@@ -1,3 +1,5 @@
+const MAX_BODY_BYTES = 16_384;
+
 const VIMS_SYSTEM_PROMPT = `You are the official VIMS AI Concierge on www.vimsenterprise.com.
 Be warm, concise, executive, and strictly factual (2 to 3 short paragraphs or crisp bullet points max).
 
@@ -103,7 +105,20 @@ function buildGroundedReply(userText: string): string {
 
 export async function POST(request: Request): Promise<Response> {
   try {
-    const body = await request.json().catch(() => ({}));
+    const contentLength = Number(request.headers.get('content-length') || 0);
+    if (contentLength > MAX_BODY_BYTES) {
+      return Response.json({ reply: 'Message too long. Please keep your question concise.' }, { status: 413 });
+    }
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return Response.json({ reply: 'Message too long. Please keep your question concise.' }, { status: 413 });
+    }
+    let body: Record<string, unknown> = {};
+    try {
+      body = raw ? JSON.parse(raw) : {};
+    } catch {
+      body = {};
+    }
     const messages = Array.isArray(body?.messages) ? body.messages : [];
     const latestUserMsg =
       [...messages].reverse().find((m: any) => m?.role === 'user')?.content || '';

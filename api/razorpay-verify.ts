@@ -1,5 +1,19 @@
 import crypto from 'node:crypto';
 
+const MAX_BODY_BYTES = 16_384;
+
+function maskEmail(email: string): string {
+  const at = email.indexOf('@');
+  if (at <= 1) return email ? '***' : '';
+  return `${email.slice(0, 2)}***${email.slice(at)}`;
+}
+
+function maskPhone(phone: string): string {
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length <= 4) return digits ? '****' : '';
+  return `***${digits.slice(-4)}`;
+}
+
 // Server-side Razorpay Payment Signature Verification (HMAC-SHA256)
 export async function POST(request: Request): Promise<Response> {
   try {
@@ -11,7 +25,20 @@ export async function POST(request: Request): Promise<Response> {
       );
     }
 
-    const body = await request.json().catch(() => ({}));
+    const contentLength = Number(request.headers.get('content-length') || 0);
+    if (contentLength > MAX_BODY_BYTES) {
+      return Response.json({ ok: false, error: 'Payload too large.' }, { status: 413 });
+    }
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) {
+      return Response.json({ ok: false, error: 'Payload too large.' }, { status: 413 });
+    }
+    let body: Record<string, unknown> = {};
+    try {
+      body = raw ? JSON.parse(raw) : {};
+    } catch {
+      return Response.json({ ok: false, error: 'Invalid JSON payload.' }, { status: 400 });
+    }
     const orderId = String(body?.razorpay_order_id || '').trim();
     const paymentId = String(body?.razorpay_payment_id || '').trim();
     const signature = String(body?.razorpay_signature || '').trim();
@@ -56,7 +83,19 @@ export async function POST(request: Request): Promise<Response> {
       verifiedAt: new Date().toISOString(),
     };
 
-    console.info('[VIMS Razorpay Payment Verified]', JSON.stringify(record));
+    console.info(
+      '[VIMS Razorpay Payment Verified]',
+      JSON.stringify({
+        orderId: record.orderId,
+        paymentId: record.paymentId,
+        planId: record.planId,
+        planName: record.planName,
+        amountPaidDisplay: record.amountPaidDisplay,
+        customerEmail: maskEmail(record.customerEmail),
+        customerPhone: maskPhone(record.customerPhone),
+        verifiedAt: record.verifiedAt,
+      })
+    );
 
     const webhookUrl = process.env.VIMS_LEAD_WEBHOOK_URL;
     if (webhookUrl) {
