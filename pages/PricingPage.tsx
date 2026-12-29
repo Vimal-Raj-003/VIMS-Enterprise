@@ -753,6 +753,29 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
   }, []);
   const [customer, setCustomer] = useState({ name: '', phone: '', email: '' });
   const [paying, setPaying] = useState(false);
+  const [estPlanId, setEstPlanId] = useState<string>('static-website');
+  const [estAddons, setEstAddons] = useState<string[]>([]);
+
+  const ESTIMATOR_ADDONS = [
+    { id: 'ai-booking', label: '24/7 Online Booking & AI Intake', inr: 4000, usd: 300 },
+    { id: 'voice-ai', label: 'Multilingual Voice AI (Jill-Jill)', inr: 8000, usd: 500 },
+    { id: 'crm-sync', label: 'Zoho / HubSpot CRM & WhatsApp Sync', inr: 5000, usd: 350 },
+    { id: 'security-audit', label: 'Enterprise Security & SEO Pack', inr: 3000, usd: 250 },
+  ];
+
+  const toggleEstAddon = (id: string) =>
+    setEstAddons((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+
+  const estimatorSummary = useMemo(() => {
+    const basePlan = PRICING_PLANS.find((p) => p.id === estPlanId) || PRICING_PLANS[0];
+    const addonInr = ESTIMATOR_ADDONS.filter((a) => estAddons.includes(a.id)).reduce((s, a) => s + a.inr, 0);
+    const addonUsd = ESTIMATOR_ADDONS.filter((a) => estAddons.includes(a.id)).reduce((s, a) => s + a.usd, 0);
+    const totalInr = basePlan.baseInr + addonInr;
+    const totalUsd = (basePlan.baseUsd || 1200) + addonUsd;
+    const price = formatCurrencyPrice(totalInr, currency, totalUsd);
+    const selectedLabels = ESTIMATOR_ADDONS.filter((a) => estAddons.includes(a.id)).map((a) => a.label);
+    return { basePlan, price, selectedLabels };
+  }, [estPlanId, estAddons, currency]);
   const [paymentError, setPaymentError] = useState('');
   const [paymentSuccess, setPaymentSuccess] = useState<{
     paymentId: string;
@@ -1375,6 +1398,116 @@ const PricingPage: React.FC<PricingPageProps> = ({ onOpenBooking }) => {
                     />
                   );
                 })}
+              </div>
+            </section>
+
+            {/* Interactive Scope Estimator */}
+            <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+              <div className="rounded-3xl bg-[#F6F3FC] dark:bg-[#1D1036] border border-[#5B2F98]/20 dark:border-violet-500/25 p-6 sm:p-8 shadow-sm">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200/80 dark:border-slate-800">
+                  <div>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#5B2F98] dark:text-violet-300">
+                      Interactive Scope Estimator
+                    </span>
+                    <h2 className="mt-1 text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
+                      Build Your Exact Package in 10 Seconds
+                    </h2>
+                  </div>
+                  <div className="text-left md:text-right">
+                    <div className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                      Estimated Total ({currency.code})
+                    </div>
+                    <div className="text-3xl sm:text-4xl font-display font-bold text-[#5B2F98] dark:text-white">
+                      {estimatorSummary.price.main}{' '}
+                      <span className="text-sm font-semibold text-slate-500 dark:text-slate-400">
+                        {estimatorSummary.price.note}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <div className="lg:col-span-6 space-y-3">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      1. Choose Core Build
+                    </div>
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {PRICING_PLANS.filter((p) => !p.isCustomQuote).map((p) => {
+                        const active = p.id === estPlanId;
+                        const pFmt = formatCurrencyPrice(p.baseInr, currency, p.baseUsd);
+                        return (
+                          <button
+                            key={p.id}
+                            type="button"
+                            onClick={() => setEstPlanId(p.id)}
+                            className={`rounded-2xl p-3.5 text-left border transition-all ${
+                              active
+                                ? 'bg-[#5B2F98] text-white border-[#5B2F98] shadow-md'
+                                : 'bg-white dark:bg-[#130926] text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-800 hover:border-[#5B2F98]/50'
+                            }`}
+                          >
+                            <div className="text-sm font-display font-bold">{p.name}</div>
+                            <div className={`text-xs mt-0.5 ${active ? 'text-violet-100' : 'text-slate-500 dark:text-slate-400'}`}>
+                              {pFmt.main} &middot; {p.timeline}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="lg:col-span-6 space-y-3">
+                    <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      2. Optional Power Add-Ons
+                    </div>
+                    <div className="space-y-2">
+                      {ESTIMATOR_ADDONS.map((addon) => {
+                        const checked = estAddons.includes(addon.id);
+                        const aFmt = formatCurrencyPrice(addon.inr, currency, addon.usd);
+                        return (
+                          <button
+                            key={addon.id}
+                            type="button"
+                            onClick={() => toggleEstAddon(addon.id)}
+                            className={`w-full rounded-xl px-4 py-3 text-left border flex items-center justify-between gap-3 transition-all ${
+                              checked
+                                ? 'bg-violet-50 dark:bg-violet-500/20 border-[#5B2F98] text-slate-900 dark:text-white'
+                                : 'bg-white dark:bg-[#130926] border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-[#5B2F98]/40'
+                            }`}
+                          >
+                            <span className="text-sm font-medium">{addon.label}</span>
+                            <span className="text-xs font-bold text-[#5B2F98] dark:text-violet-300 shrink-0">
+                              +{aFmt.main}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                    Estimated delivery: <strong>{estimatorSummary.basePlan.timeline}</strong> &middot; 100% source code ownership
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenBooking(
+                        `Free 15-Min Audit: ${estimatorSummary.basePlan.name}${
+                          estimatorSummary.selectedLabels.length
+                            ? ' + ' + estimatorSummary.selectedLabels.join(', ')
+                            : ''
+                        } (${estimatorSummary.price.main})`
+                      )
+                    }
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#5B2F98] hover:bg-[#4A2480] text-white font-semibold text-sm shadow-sm transition-all"
+                  >
+                    <Calendar size={15} />
+                    <span>Book Free 15-Min Audit for This Scope</span>
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
               </div>
             </section>
 

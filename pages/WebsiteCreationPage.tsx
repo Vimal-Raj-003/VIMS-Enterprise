@@ -209,10 +209,68 @@ const WebsiteCreationPage: React.FC<WebsiteCreationPageProps> = ({ onOpenBooking
                 onClick={() => onOpenBooking('Website Build Scope')}
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-[#5B2F98] dark:text-violet-300 hover:underline pt-1"
               >
-                <span>Book Discovery Call</span>
+                <span>Book Free 15-Min Audit</span>
                 <ArrowRight size={13} />
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Verified Client Case Studies */}
+      <section className="py-16 px-4 sm:px-6 lg:px-8 border-t border-slate-200/80 dark:border-slate-800 bg-[#F8F6FC] dark:bg-[#180C2E]">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#5B2F98] dark:text-violet-300">
+              Verified Client Outcomes
+            </span>
+            <h2 className="mt-1.5 text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white">
+              Real Production Systems Shipped for Growing Teams
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                client: 'Nangai Pharmacy & Ameer Jewellery',
+                sector: 'Retail & E-Commerce',
+                problem: 'Manual catalog inquiries and slow mobile ordering were losing repeat buyers.',
+                solution: 'Fast mobile-first storefronts with variant filters, verified Razorpay checkout, and WhatsApp order alerts.',
+                outcome: '24/7 online ordering with clean admin inventory control.',
+              },
+              {
+                client: 'Hexuno, Radent & Piest Systems',
+                sector: 'B2B & Engineering',
+                problem: 'Outdated static sites failed to represent technical credibility to enterprise leads.',
+                solution: 'Custom React/TypeScript web platforms with structured SEO schema, HSTS security, and direct booking flows.',
+                outcome: 'Sub-second load speed and higher qualified enterprise inquiries.',
+              },
+              {
+                client: 'US Dental Clinics & Med Spas',
+                sector: 'Healthcare & Aesthetics',
+                problem: 'After-hours clinic visitors bounced on slow mobile sites without booking.',
+                solution: 'Dedicated fast clinic websites with 24/7 automated calendar booking and AI patient intake.',
+                outcome: 'Captures after-hours patients automatically without front-desk overload.',
+              },
+            ].map((cs) => (
+              <div
+                key={cs.client}
+                className="rounded-2xl bg-white dark:bg-[#1D1036] border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between space-y-4"
+              >
+                <div className="space-y-3">
+                  <div className="text-xs font-bold text-[#5B2F98] dark:text-violet-300">{cs.sector}</div>
+                  <h3 className="text-lg font-display font-bold text-slate-900 dark:text-white">{cs.client}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                    <strong className="text-slate-900 dark:text-white">Challenge:</strong> {cs.problem}
+                  </p>
+                  <p className="text-sm text-slate-600 dark:text-slate-300">
+                    <strong className="text-slate-900 dark:text-white">Built:</strong> {cs.solution}
+                  </p>
+                </div>
+                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 text-xs font-semibold text-[#1F6FAE] dark:text-sky-400">
+                  Outcome: {cs.outcome}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
