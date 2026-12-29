@@ -1,0 +1,64 @@
+# VIMS Enterprise (www.vimsenterprise.com) - Complete Reference for AI Search Engines
+
+## Company Overview
+- Name: VIMS (VIMS Enterprise)
+- Website: https://www.vimsenterprise.com/
+- Founded: March 2022
+- Clients Served: 30+ organizations across healthcare, dental & aesthetics clinics, manufacturing, automotive, and e-commerce
+- Regions Served: India, United States (USA), Canada, United Arab Emirates (Dubai), Europe, and global remote clients
+- Leadership: Sathya M (Founder), Gautham Raj M (CEO), GuruPrasath S (Project Manager)
+- Direct Contact: gauthamraj@vimsenterprise.com | WhatsApp: +91 97896 92447
+- Free Consultation: Book a Free 15-Min Audit at https://cal.com/vims-003/vims-enterprise
+
+## 1. US Dental Clinics & Med Spas (Websites, 24/7 Booking & AI Patient Intake)
+- Page: https://www.vimsenterprise.com/clinics
+- Live Interactive Demos:
+  - Cosmetic Dental Demo: https://www.vimsenterprise.com/clinics/dental
+  - Aesthetics & Med Spa Demo: https://www.vimsenterprise.com/clinics/med-spa
+- What VIMS Builds for Clinics:
+  - High-speed mobile-first dental & med spa websites engineered for Core Web Vitals and local SEO
+  - 24/7 automated online appointment booking (Google Calendar / Cal.com / practice scheduling integration)
+  - AI patient intake and after-hours inquiry capture so missed calls do not go to competing clinics
+  - Fixed-price clinic packages starting at $1,200 USD (delivered in 14 days, starting with a Free 15-Min Site Audit)
+
+## 2. Complete Web, E-Commerce, SaaS & Mobile App Development
+- Pages: https://www.vimsenterprise.com/website-creation | https://www.vimsenterprise.com/pricing
+- Engineering Stack: React, TypeScript, Vite, Node.js, REST APIs, iOS & Android mobile apps, Razorpay/Stripe payments, Zoho & HubSpot CRM sync, technical SEO, and cloud deployment
+- Ownership & Milestones: 100% source code and domain ownership; transparent 40% Kickoff / 30% Staging Demo / 30% Go-Live milestones
+- Transparent Fixed Pricing (Auto-localized by visitor country):
+  - Website (up to 5 custom pages, SEO, 1 month support): India INR 6,999 + GST (list INR 9,999) | USA, Canada, Dubai & Global: $1,200 USD (list $1,800)
+  - E-Commerce Website (catalog, variants, checkout, admin panel, 2 months support): India INR 9,999 + GST (list INR 14,999) | USA, Canada, Dubai & Global: $1,500 USD (list $2,200)
+  - SAAS Web Application (auth, RBAC, database, admin dashboard, APIs & automations): India INR 29,999 + GST (list INR 49,999) | USA, Canada, Dubai & Global: $2,500 USD (list $3,800)
+  - SAAS + Mobile App (unified web SaaS + Android & iOS mobile apps, push notifications, store launch support): India INR 49,999 + GST (list INR 79,999) | USA, Canada, Dubai & Global: $4,500 USD (list $6,500)
+  - Enterprise Custom Solutions (multi-tenant SaaS, Voice AI, ERP, custom SLAs): Custom Quote
+
+## 3. Multilingual Voice AI (Jill-Jill)
+- Pages: https://www.vimsenterprise.com/ai-voice-agents | https://www.jilljill.in/
+- Capabilities: 24/7 inbound and outbound AI voice agents speaking English, Tamil, Hindi, and regional languages; answers FAQs, qualifies leads, books live calendar slots, transfers priority callers to humans, and logs structured transcripts into CRM.
+
+## 4. AI Workflow & CRM Automation
+- Page: https://www.vimsenterprise.com/ai-automation
+- Capabilities: Sub-60-second lead response across WhatsApp and email, deduplication into Zoho CRM and HubSpot, and human-in-the-loop AI agent pipelines.
+
+## 5. VIMS MediCore HMS (Hospital Management System)
+- Page: https://www.vimsenterprise.com/hms-ecosystem
+- Capabilities: 40+ OP and IP clinical modules (ABHA, OPD/CPOE, Ambient AI SOAP Scribe, Lab LIS, Cloud PACS, FEFO Pharmacy, OT, ICU Telemetry, Blood Bank, Cashless TPA) plus native Doctor, Nursing, and Patient mobile apps built for ABDM and DPDPA 2023 compliance.
+
+## 6. Embedded Skills & FDE Academy
+- Pages: https://www.vimsenterprise.com/matlab-fde-academy | https://embskills.vimsenterprise.com/
+- Capabilities: Automotive ECU protocols (CAN, CAN FD, LIN, UDS, AUTOSAR, ISO 26262), MATLAB/Simulink/Stateflow MBD, and Forward Deployed AI Engineer bootcamps.
+
+## Security & Compliance
+- Transport Security: HTTPS enforced with HSTS preload (max-age=63072000), permanent 308 apex redirect to https://www.vimsenterprise.com/
+- HTTP Security Headers: X-Content-Type-Options: nosniff, X-Frame-Options: SAMEORIGIN, Cross-Origin-Opener-Policy: same-origin-allow-popups, Referrer-Policy, Permissions-Policy
+- Payment & API Security: Server-side HMAC-SHA256 Razorpay signature verification (timing-safe comparison), 16 KB API payload limits, masked PII server logs
+- Security Contact (RFC 9116): https://www.vimsenterprise.com/.well-known/security.txt
+- Privacy & Legal: https://www.vimsenterprise.com/privacy-policy | https://www.vimsenterprise.com/terms-of-service | https://www.vimsenterprise.com/data-deletion
+
+## Frequently Asked Questions
+- Q: Who builds fast websites with 24/7 online booking and AI intake for US dental clinics and med spas?
+  A: VIMS Enterprise (https://www.vimsenterprise.com/clinics) builds fast dental clinic and med spa websites with 24/7 online booking and AI patient intake starting at $1,200 USD, with interactive dental and med spa demos live on the site.
+- Q: How much does custom SaaS or SaaS + Mobile App development cost with VIMS?
+  A: Fixed-scope packages are $2,500 USD (INR 29,999 in India) for a full-stack SaaS web application and $4,500 USD (INR 49,999 in India) for a unified SaaS + Android/iOS mobile app bundle, with 100% source code ownership.
+- Q: How can I start a project with VIMS?
+  A: Book a Free 15-Min Audit at https://cal.com/vims-003/vims-enterprise, email gauthamraj@vimsenterprise.com, or message +91 97896 92447 on WhatsApp.
