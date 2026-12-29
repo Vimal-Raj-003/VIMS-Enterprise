@@ -25,5 +25,11 @@
     "tailwindcss": "^3.4.19",
     "typescript": "~5.8.2",
     "vite": "^6.2.0"
+  },
+  "description": "Official web platform for VIMS Enterprise: Voice AI (Jill-Jill), Custom Websites, AI Automation, MediCore HMS, and Embedded Skills Academy.",
+  "homepage": "https://www.vimsenterprise.com/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Vimal-Raj-003/VIMS-Enterprise.git"
   }
 }
