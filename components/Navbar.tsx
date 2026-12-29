@@ -32,6 +32,7 @@ const PILLAR_SHORT_TAGS: Record<Page, string> = {
   [Page.MatlabAcademy]: 'Embedded Skills & FDE Cohort',
   [Page.About]: '',
   [Page.Pricing]: '',
+  [Page.Blog]: '',
   [Page.Contact]: '',
   [Page.TeamProfile]: '',
   [Page.PrivacyPolicy]: '',
@@ -224,6 +225,7 @@ const Navbar: React.FC<NavbarProps> = ({ activePage, onNavigate, onOpenBooking }
 
             {[
               { page: Page.Pricing, label: 'Pricing' },
+              { page: Page.Blog, label: 'Blog' },
               { page: Page.About, label: 'About' },
               { page: Page.Contact, label: 'Contact' },
             ].map((item) => {

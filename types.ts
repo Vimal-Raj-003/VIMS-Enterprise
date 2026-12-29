@@ -9,6 +9,7 @@ export enum Page {
   MatlabAcademy = 'Academy',
   About = 'About',
   Pricing = 'Pricing',
+  Blog = 'Blog',
   Contact = 'Contact',
   TeamProfile = 'Leadership Profile',
   PrivacyPolicy = 'Privacy Policy',
@@ -54,4 +55,35 @@ export interface SummitPhoto {
   badge: string;
   title: string;
   caption: string;
+}
+
+export interface BlogSection {
+  heading: string;
+  paragraphs: string[];
+  callout?: string;
+}
+
+export interface BlogLinkRef {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  category: 'Cybersecurity' | 'SaaS & App Security' | 'Payment Security' | 'IoT & Healthcare';
+  readTime: string;
+  publishedAt: string;
+  author: string;
+  authorRole: string;
+  coverImage: string;
+  coverAlt: string;
+  excerpt: string;
+  takeaways: string[];
+  sections: BlogSection[];
+  checklist: string[];
+  internalLinks: BlogLinkRef[];
+  externalRefs: BlogLinkRef[];
+  relatedSlugs: string[];
 }

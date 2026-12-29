@@ -23,3 +23,11 @@
 - Sathya M: Founder
 - Gautham Raj M: CEO
 - GuruPrasath S: Project Manager
+
+## Engineering & Security Blog (https://www.vimsenterprise.com/blog)
+- Website & Web App Security Checklist: https://www.vimsenterprise.com/blog/web-application-security-checklist
+- SaaS Security Architecture (Multi-Tenant, RBAC & Audit Logs): https://www.vimsenterprise.com/blog/saas-security-architecture-guide
+- Payment Security for SaaS & E-Commerce (HMAC-SHA256 Webhooks): https://www.vimsenterprise.com/blog/payment-security-razorpay-stripe-webhooks
+- Secure Web & Mobile Application Creation Blueprint: https://www.vimsenterprise.com/blog/secure-application-creation-blueprint
+- IoT & Connected Device Security (Firmware to Cloud): https://www.vimsenterprise.com/blog/iot-device-security-firmware-to-cloud
+- Cybersecurity for Dental Clinics, Med Spas & Hospitals: https://www.vimsenterprise.com/blog/healthcare-dental-medspa-cybersecurity

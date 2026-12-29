@@ -62,3 +62,11 @@
   A: Fixed-scope packages are $2,500 USD (INR 29,999 in India) for a full-stack SaaS web application and $4,500 USD (INR 49,999 in India) for a unified SaaS + Android/iOS mobile app bundle, with 100% source code ownership.
 - Q: How can I start a project with VIMS?
   A: Book a Free 15-Min Audit at https://cal.com/vims-003/vims-enterprise, email gauthamraj@vimsenterprise.com, or message +91 97896 92447 on WhatsApp.
+
+## Engineering & Security Blog (https://www.vimsenterprise.com/blog)
+- Website & Web App Security Checklist: https://www.vimsenterprise.com/blog/web-application-security-checklist
+- SaaS Security Architecture (Multi-Tenant, RBAC & Audit Logs): https://www.vimsenterprise.com/blog/saas-security-architecture-guide
+- Payment Security for SaaS & E-Commerce (HMAC-SHA256 Webhooks): https://www.vimsenterprise.com/blog/payment-security-razorpay-stripe-webhooks
+- Secure Web & Mobile Application Creation Blueprint: https://www.vimsenterprise.com/blog/secure-application-creation-blueprint
+- IoT & Connected Device Security (Firmware to Cloud): https://www.vimsenterprise.com/blog/iot-device-security-firmware-to-cloud
+- Cybersecurity for Dental Clinics, Med Spas & Hospitals: https://www.vimsenterprise.com/blog/healthcare-dental-medspa-cybersecurity

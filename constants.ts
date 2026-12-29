@@ -139,6 +139,7 @@ export const PAGE_PATHS: Record<Page, string> = {
   [Page.MatlabAcademy]: '/matlab-fde-academy',
   [Page.About]: '/about',
   [Page.Pricing]: '/pricing',
+  [Page.Blog]: '/blog',
   [Page.Contact]: '/contact',
   [Page.TeamProfile]: '/leadership',
   [Page.PrivacyPolicy]: '/privacy-policy',
@@ -385,6 +386,11 @@ export const PAGE_META: Record<Page, { title: string; description: string }> = {
     title: 'About VIMS | Leadership, Story & Summit Recognition',
     description:
       'Meet Founder Sathya M, CEO Gautham Raj M and Project Manager GuruPrasath S, and explore our Social Eagle Award & TN Digital Summit moments.',
+  },
+  [Page.Blog]: {
+    title: 'Engineering & Security Blog | VIMS Enterprise',
+    description:
+      'Practical engineering guides on website security, SaaS architecture, payment verification, IoT device hardening, and dental/med-spa clinic cybersecurity.',
   },
   [Page.Pricing]: {
     title: 'Pricing & Packages | VIMS',

@@ -91,6 +91,18 @@ const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   Pricing &amp; Packages
                 </button>
               </li>
+              <li>
+                <a
+                  href="/blog"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(Page.Blog);
+                  }}
+                  className="text-slate-600 dark:text-slate-400 hover:text-[#5B2F98] dark:hover:text-white transition-colors text-left"
+                >
+                  Security &amp; Engineering Blog
+                </a>
+              </li>
             </ul>
           </div>
 

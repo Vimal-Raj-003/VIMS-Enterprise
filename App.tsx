@@ -36,6 +36,7 @@ const HospitalManagementPage = lazy(() => loadPage(() => import('./pages/Hospita
 const MatlabAcademyPage = lazy(() => loadPage(() => import('./pages/MatlabAcademyPage')));
 const AboutPage = lazy(() => loadPage(() => import('./pages/AboutPage')));
 const PricingPage = lazy(() => loadPage(() => import('./pages/PricingPage')));
+const BlogPage = lazy(() => loadPage(() => import('./pages/BlogPage')));
 const ContactPage = lazy(() => loadPage(() => import('./pages/ContactPage')));
 const TeamProfilePage = lazy(() => loadPage(() => import('./pages/TeamProfilePage')));
 const PrivacyPolicyPage = lazy(() => loadPage(() => import('./pages/PrivacyPolicyPage')));
@@ -46,6 +47,8 @@ const getPageFromLocation = (): Page => {
   if (typeof window === 'undefined') return Page.Home;
   const path = window.location.pathname.toLowerCase().replace(/\/+$/, '').replace(/\.html$/, '') || '/';
   const hash = window.location.hash.toLowerCase().replace(/^#\/?/, '');
+
+  if (path === '/blog' || path.startsWith('/blog/')) return Page.Blog;
 
   const matchByPath = (Object.entries(PAGE_PATHS) as [Page, string][]).find(
     ([, p]) => p.toLowerCase() === path
@@ -62,6 +65,7 @@ const getPageFromLocation = (): Page => {
   if (hash === 'matlab-fde-academy') return Page.MatlabAcademy;
   if (hash === 'about') return Page.About;
   if (hash === 'pricing') return Page.Pricing;
+  if (hash === 'blog' || hash.startsWith('blog/')) return Page.Blog;
   if (hash === 'contact') return Page.Contact;
 
   return Page.Home;
@@ -70,6 +74,11 @@ const getPageFromLocation = (): Page => {
 const App = () => {
   const [activePage, setActivePage] = useState<Page>(() => getPageFromLocation());
   const [selectedMemberId, setSelectedMemberId] = useState<string>(() => window.history.state?.memberId || TEAM_MEMBERS[0].id);
+  const [selectedBlogSlug, setSelectedBlogSlug] = useState<string | undefined>(() => {
+    if (typeof window === 'undefined') return undefined;
+    const p = window.location.pathname.replace(/\/+$/, '');
+    return p.startsWith('/blog/') ? p.slice('/blog/'.length) : undefined;
+  });
   const [bookingOpen, setBookingOpen] = useState<boolean>(false);
   const [bookingTopic, setBookingTopic] = useState<string>('');
 
@@ -80,6 +89,7 @@ const App = () => {
 
   const handleNavigate = useCallback((page: Page) => {
     setActivePage(page);
+    if (page !== Page.Blog) setSelectedBlogSlug(undefined);
     if (typeof window !== 'undefined') {
       const targetPath = PAGE_PATHS[page] || '/';
       if (window.location.pathname !== targetPath) {
@@ -97,9 +107,23 @@ const App = () => {
       } else {
         setActivePage(getPageFromLocation());
       }
+      const p = window.location.pathname.replace(/\/+$/, '');
+      setSelectedBlogSlug(p.startsWith('/blog/') ? p.slice('/blog/'.length) : undefined);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const handleSelectBlogPost = useCallback((slug: string | null) => {
+    setSelectedBlogSlug(slug || undefined);
+    setActivePage(Page.Blog);
+    if (typeof window !== 'undefined') {
+      const targetPath = slug ? `/blog/${slug}` : '/blog';
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({ page: Page.Blog, blogSlug: slug }, '', targetPath);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, []);
 
   const handleViewProfile = useCallback((memberId: string) => {
@@ -155,6 +179,15 @@ const App = () => {
         return <AboutPage onProfileClick={handleViewProfile} onOpenBooking={handleOpenBooking} />;
       case Page.Pricing:
         return <PricingPage onOpenBooking={handleOpenBooking} />;
+      case Page.Blog:
+        return (
+          <BlogPage
+            slug={selectedBlogSlug}
+            onSelectPost={handleSelectBlogPost}
+            onNavigate={handleNavigate}
+            onOpenBooking={handleOpenBooking}
+          />
+        );
       case Page.Contact:
         return <ContactPage onOpenBooking={handleOpenBooking} />;
       case Page.TeamProfile:
