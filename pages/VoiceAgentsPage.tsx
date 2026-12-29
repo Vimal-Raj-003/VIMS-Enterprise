@@ -37,7 +37,7 @@ const SIMULATION_CHIPS = [
     detectedLang: 'English · Sales SDR Mode',
     transcript: '"We receive ~150 leads/day on Meta Ads and need Zoho CRM voice follow-up."',
     agentReply:
-      'High-volume Zoho integration is a fit. I have scheduled a 30-min architecture review on Thursday at 4 PM and logged your brief.',
+      'High-volume Zoho integration is a fit. I have scheduled a free 15-min audit on Thursday at 4 PM and logged your brief.',
     actions: ['BANT Qualification Scored', 'Google Meet Invite Sent', 'Zoho Lead Summary Pushed'],
   },
   {

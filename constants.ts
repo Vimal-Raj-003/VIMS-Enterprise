@@ -22,7 +22,7 @@ export const COMPANY_CONTACT = {
   phone: '9789692447',
   phoneFormatted: '+91 97896 92447',
   whatsappUrl:
-    'https://wa.me/919789692447?text=Hi%20VIMS%2C%20I%20visited%20vimsenterprise.com%20and%20would%20like%20to%20schedule%20a%20discovery%20call.',
+    'https://wa.me/919789692447?text=Hi%20VIMS%2C%20I%20visited%20vimsenterprise.com%20and%20would%20like%20to%20book%20a%20free%2015-minute%20audit.',
   linkedinUrl: 'https://www.linkedin.com/in/vims-enterprise-4898b1314',
   bookingUrl: 'https://cal.com/vims-003/vims-enterprise',
   gstin: '33BSRPS0448G1ZH',

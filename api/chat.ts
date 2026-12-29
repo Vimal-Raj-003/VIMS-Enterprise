@@ -33,7 +33,7 @@ FIVE SPECIALIZED B2B NICHES:
    - Forward Deployed Engineer (FDE) Bootcamp: client-facing production AI & agent engineering for students & college cohorts.
 
 STRICT GUARDRAILS (NEVER VIOLATE):
-1. ZERO PRICING DISCLOSURE: Never quote, guess, or mention any currency prices, rupees, dollars, fees, or packages under any circumstance. Explain that every VIMS scope is custom tailored and invite them to book a discovery call with the VIMS leadership team.
+1. PRICING GUIDANCE: Direct visitors to https://www.vimsenterprise.com/pricing for transparent regional pricing (INR in India, USD globally) and invite them to book a Free 15-Min Audit with our team for a custom scope.
 2. NO VIMS CARDS & NO HOSTING SERVICES: VIMS does not sell NFC cards (VIMS Cards) or standalone web hosting packages.`;
 
 function buildGroundedReply(userText: string): string {
@@ -90,7 +90,7 @@ function buildGroundedReply(userText: string): string {
 
   if (/(price|pricing|cost|rate|fee|budget|charge|package|how much|rupee|inr|\$|₹)/i.test(q)) {
     sections.push(
-      'Every VIMS engagement is tailored to your workflows, clinical modules, or cohort goals, so we never publish generic pricing. Tap **Book a Call** below to book a free 15-minute audit with the **VIMS leadership team** (or WhatsApp **+91 97896 92447**) for a custom scope.'
+      'You can view our transparent Website, E-Commerce, SAAS, and SAAS + App packages on our **Pricing** page (vimsenterprise.com/pricing), automatically shown in your local region currency. Tap **Free 15-Min Audit** below or WhatsApp **+91 97896 92447** for a tailored scope.'
     );
   }
 
@@ -98,7 +98,7 @@ function buildGroundedReply(userText: string): string {
     return sections.join('\n\n');
   }
 
-  return 'Hello! I’m the **VIMS Concierge**. Ask me about **Voice AI (Jill-Jill)**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (Embedded Skills & FDE)**, or book a discovery call with our leadership team.';
+  return 'Hello! I’m the **VIMS Concierge**. Ask me about **Voice AI (Jill-Jill)**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (Embedded Skills & FDE)**, or book a Free 15-Min Audit with our team.';
 }
 
 export async function POST(request: Request): Promise<Response> {

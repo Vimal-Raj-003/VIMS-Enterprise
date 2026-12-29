@@ -83,7 +83,7 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
   }
   if (/(price|pricing|cost|rate|fee|budget|package|how much|rupee|inr|\$|₹)/i.test(q)) {
     sections.push(
-      'Every VIMS engagement is tailored around your exact workflows, modules, or cohort goals, so we never publish fixed price tags.\n\nTap **Book a Call** below to meet the **VIMS leadership team** for a custom scope.'
+      'You can see our full Website, E-Commerce, SAAS, and SAAS + App packages on the **Pricing** page (/pricing).\n\nTap **Free 15-Min Audit** below to get an exact scope for your project.'
     );
   }
 
@@ -92,7 +92,7 @@ function localSmartReply(input: string): { reply: string; suggestedPage?: { labe
   }
 
   return {
-    reply: `Ask me about **Voice AI (${GROUP_PLATFORMS.jilljill.name})**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (${GROUP_PLATFORMS.embskills.name})**, or tap **Book a Call** below.`,
+    reply: `Ask me about **Voice AI (${GROUP_PLATFORMS.jilljill.name})**, **Web Creation**, **AI Automations**, **MediCore HMS**, or **Academy (${GROUP_PLATFORMS.embskills.name})**, or tap **Free 15-Min Audit** below.`,
   };
 }
 
@@ -310,7 +310,7 @@ const VimsChatbot: React.FC<VimsChatbotProps> = ({ onNavigate, onOpenBooking }) 
                 className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#5B2F98] dark:text-violet-300 hover:underline"
               >
                 <Calendar size={12} />
-                <span>Book a Call</span>
+                <span>Free 15-Min Audit</span>
               </button>
               <a
                 href={COMPANY_CONTACT.whatsappUrl}
